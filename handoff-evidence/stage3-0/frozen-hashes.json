@@ -1,0 +1,32 @@
+{
+ "source_file": "src/App.jsx",
+ "source_sha256": "e992d799d625a2b22869517ccc2f1fee5afe57d21ce8bb94e07f6e4c6b740674",
+ "logo_sha256": "efa35b306e8e2ecc192e84cb484061a203283c9b4430ca8ea0d02a79f0a4716e",
+ "regions": {
+  "diagram_engine": {
+   "start_marker": "// ─── DIAGRAM ASSETS (SVG) ───────────────────────────────────────────────────",
+   "end_marker_next_section": "function NotesView",
+   "lines": [
+    17202,
+    20157
+   ],
+   "sha256": "97e05ddd14dc173e960139e7378e9d4dfe87dab2f0a0678b5e2226b7b9ffd0ba",
+   "covers": "diagram SVG assets, mode components (incl. ExamMode, IdentifyMode), DiagramGame, DiagramCenter"
+  },
+  "DIAGRAM_DATA": {
+   "lines": [
+    106,
+    923
+   ],
+   "sha256": "7ff4a81db2716c9b6ba09918ad672b144f9f634bbe7b97e126f2caf7e91d247b"
+  },
+  "normalizeDiagram": {
+   "lines": [
+    931,
+    951
+   ],
+   "sha256": "1c928d686378197ab10c47a40ee1f36c67cea66e69937e25884f765c57b92ca9"
+  }
+ },
+ "how_to_verify": "Recompute with the same markers on the candidate src/App.jsx. Line numbers WILL shift after edits above the region; the sha256 of the marker-delimited text must not."
+}

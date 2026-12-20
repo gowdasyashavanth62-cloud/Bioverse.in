@@ -1,0 +1,494 @@
+{
+  "browser": "chrome (160.0.8195.44)",
+  "UI-1_questions_widths": {
+    "1280": {
+      "vw": 1280,
+      "sw": 1280,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 1160,
+        "right": 1190,
+        "scrollW": 1160
+      },
+      "culprits": []
+    },
+    "1024": {
+      "vw": 1024,
+      "sw": 1024,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 964,
+        "right": 994,
+        "scrollW": 964
+      },
+      "culprits": []
+    },
+    "768": {
+      "vw": 768,
+      "sw": 768,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 708,
+        "right": 738,
+        "scrollW": 708
+      },
+      "culprits": []
+    },
+    "700": {
+      "vw": 700,
+      "sw": 700,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 640,
+        "right": 670,
+        "scrollW": 640
+      },
+      "culprits": []
+    },
+    "641": {
+      "vw": 641,
+      "sw": 641,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 581,
+        "right": 611,
+        "scrollW": 581
+      },
+      "culprits": []
+    },
+    "640": {
+      "vw": 640,
+      "sw": 640,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 580,
+        "right": 610,
+        "scrollW": 580
+      },
+      "culprits": []
+    },
+    "390": {
+      "vw": 390,
+      "sw": 390,
+      "overflow": 0,
+      "cols": 1,
+      "gridRect": {
+        "w": 330,
+        "right": 360,
+        "scrollW": 330
+      },
+      "culprits": []
+    },
+    "360": {
+      "vw": 360,
+      "sw": 360,
+      "overflow": 0,
+      "cols": 1,
+      "gridRect": {
+        "w": 300,
+        "right": 330,
+        "scrollW": 300
+      },
+      "culprits": []
+    }
+  },
+  "UI-1_questions_revealed_widths": {
+    "1280": {
+      "vw": 1280,
+      "sw": 1280,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 1160,
+        "right": 1190,
+        "scrollW": 1160
+      },
+      "culprits": []
+    },
+    "1024": {
+      "vw": 1024,
+      "sw": 1024,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 964,
+        "right": 994,
+        "scrollW": 964
+      },
+      "culprits": []
+    },
+    "768": {
+      "vw": 768,
+      "sw": 768,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 708,
+        "right": 738,
+        "scrollW": 708
+      },
+      "culprits": []
+    },
+    "700": {
+      "vw": 700,
+      "sw": 700,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 640,
+        "right": 670,
+        "scrollW": 640
+      },
+      "culprits": []
+    },
+    "641": {
+      "vw": 641,
+      "sw": 641,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 581,
+        "right": 611,
+        "scrollW": 581
+      },
+      "culprits": []
+    },
+    "640": {
+      "vw": 640,
+      "sw": 640,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 580,
+        "right": 610,
+        "scrollW": 580
+      },
+      "culprits": []
+    },
+    "390": {
+      "vw": 390,
+      "sw": 390,
+      "overflow": 0,
+      "cols": 1,
+      "gridRect": {
+        "w": 330,
+        "right": 360,
+        "scrollW": 330
+      },
+      "culprits": []
+    },
+    "360": {
+      "vw": 360,
+      "sw": 360,
+      "overflow": 0,
+      "cols": 1,
+      "gridRect": {
+        "w": 300,
+        "right": 330,
+        "scrollW": 300
+      },
+      "culprits": []
+    }
+  },
+  "UI-1_interactions": {
+    "allCount": 6,
+    "puCount": 2,
+    "kcetCount": 2,
+    "neetCount": 2,
+    "restoredAllCount": 6,
+    "revealWorked": true
+  },
+  "UI-1_siblings_overflow": {
+    "Home": {
+      "1280": 0,
+      "768": 0,
+      "390": 0,
+      "360": 0
+    },
+    "Chapters": {
+      "1280": 0,
+      "768": 0,
+      "390": 0,
+      "360": 0
+    },
+    "PYQ's": {
+      "1280": 0,
+      "768": 0,
+      "390": 0,
+      "360": 0
+    },
+    "Flashcards": {
+      "1280": 0,
+      "768": 0,
+      "390": 0,
+      "360": 0
+    },
+    "Quiz": {
+      "1280": 0,
+      "768": 0,
+      "390": 0,
+      "360": 0
+    },
+    "Progress": {
+      "1280": 0,
+      "768": 0,
+      "390": 0,
+      "360": 0
+    },
+    "Profile": {
+      "1280": 0,
+      "768": 0,
+      "390": 0,
+      "360": 0
+    },
+    "AITutor": {
+      "1280": 0,
+      "1024": 0,
+      "768": 0,
+      "390": 0,
+      "360": 0
+    }
+  },
+  "UI-2_questions_widths": {
+    "1280": {
+      "vw": 1280,
+      "sw": 1280,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 964,
+        "right": 1250,
+        "scrollW": 964
+      },
+      "culprits": []
+    },
+    "1024": {
+      "vw": 1024,
+      "sw": 1024,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 708,
+        "right": 994,
+        "scrollW": 708
+      },
+      "culprits": []
+    },
+    "768": {
+      "vw": 768,
+      "sw": 768,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 452,
+        "right": 738,
+        "scrollW": 452
+      },
+      "culprits": []
+    },
+    "700": {
+      "vw": 700,
+      "sw": 700,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 640,
+        "right": 670,
+        "scrollW": 640
+      },
+      "culprits": []
+    },
+    "641": {
+      "vw": 641,
+      "sw": 641,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 581,
+        "right": 611,
+        "scrollW": 581
+      },
+      "culprits": []
+    },
+    "640": {
+      "vw": 640,
+      "sw": 640,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 580,
+        "right": 610,
+        "scrollW": 580
+      },
+      "culprits": []
+    },
+    "390": {
+      "vw": 390,
+      "sw": 390,
+      "overflow": 0,
+      "cols": 1,
+      "gridRect": {
+        "w": 330,
+        "right": 360,
+        "scrollW": 330
+      },
+      "culprits": []
+    },
+    "360": {
+      "vw": 360,
+      "sw": 360,
+      "overflow": 0,
+      "cols": 1,
+      "gridRect": {
+        "w": 300,
+        "right": 330,
+        "scrollW": 300
+      },
+      "culprits": []
+    }
+  },
+  "UI-2_questions_revealed_widths": {
+    "1280": {
+      "vw": 1280,
+      "sw": 1280,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 964,
+        "right": 1250,
+        "scrollW": 964
+      },
+      "culprits": []
+    },
+    "1024": {
+      "vw": 1024,
+      "sw": 1024,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 708,
+        "right": 994,
+        "scrollW": 708
+      },
+      "culprits": []
+    },
+    "768": {
+      "vw": 768,
+      "sw": 768,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 452,
+        "right": 738,
+        "scrollW": 452
+      },
+      "culprits": []
+    },
+    "700": {
+      "vw": 700,
+      "sw": 700,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 640,
+        "right": 670,
+        "scrollW": 640
+      },
+      "culprits": []
+    },
+    "641": {
+      "vw": 641,
+      "sw": 641,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 581,
+        "right": 611,
+        "scrollW": 581
+      },
+      "culprits": []
+    },
+    "640": {
+      "vw": 640,
+      "sw": 640,
+      "overflow": 0,
+      "cols": 3,
+      "gridRect": {
+        "w": 580,
+        "right": 610,
+        "scrollW": 580
+      },
+      "culprits": []
+    },
+    "390": {
+      "vw": 390,
+      "sw": 390,
+      "overflow": 0,
+      "cols": 1,
+      "gridRect": {
+        "w": 330,
+        "right": 360,
+        "scrollW": 330
+      },
+      "culprits": []
+    },
+    "360": {
+      "vw": 360,
+      "sw": 373,
+      "overflow": 13,
+      "cols": 1,
+      "gridRect": {
+        "w": 313,
+        "right": 343,
+        "scrollW": 313
+      },
+      "culprits": [
+        {
+          "tag": "DIV",
+          "w": 373,
+          "right": 373,
+          "text": "Question Bank BioVerse \u00b7 Karnataka PU Biology \ud83e\udd16 Ask AI \ud83d\udd25 D"
+        },
+        {
+          "tag": "DIV",
+          "w": 373,
+          "right": 373,
+          "text": "Question Bank BioVerse \u00b7 Karnataka PU Biology \ud83e\udd16 Ask AI \ud83d\udd25 D"
+        },
+        {
+          "tag": "DIV",
+          "w": 373,
+          "right": 373,
+          "text": "\u2753 Question Bank  6 questions available across PU, KCET & NEE"
+        }
+      ]
+    }
+  },
+  "UI-2_interactions": {
+    "allCount": 6,
+    "puCount": 2,
+    "kcetCount": 2,
+    "neetCount": 2,
+    "restoredAllCount": 6,
+    "revealWorked": true
+  },
+  "UI-2_legacy_styles": {
+    "hasUI1Root": false,
+    "kcetTag": {
+      "color": "rgb(99, 102, 241)",
+      "bg": "rgb(238, 242, 255)"
+    },
+    "q1Badge": {
+      "color": "rgb(156, 163, 175)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "puCardBg": "rgb(236, 253, 245)"
+  },
+  "errors": []
+}

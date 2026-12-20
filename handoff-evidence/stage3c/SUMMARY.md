@@ -1,0 +1,58 @@
+# Stage 3c Evidence Summary
+
+- **Source file:** `Bioverse.in-main/src/App.jsx` (`26,939` → `26,982` lines; SHA-256 `69e0aa1f72a21ebe38c5c316114af14b20dd2003cda3fec66e02a0ecc8194dd3`)
+- **Frozen hashes & logo (`hash-verification.txt`):** `diagram_engine` (`L17254–20209`, `97e05ddd14dc173e…`), `DIAGRAM_DATA` (`L106–923`, `7ff4a81db2716c9b…`), `normalizeDiagram` (`L931–951`, `1c928d686378197a…`), source logo (`efa35b306e8e2ecc192e84cb484061a203283c9b4430ca8ea0d02a79f0a4716e`), built `dist_logo` (`efa35b306e8e2ecc192e84cb484061a203283c9b4430ca8ea0d02a79f0a4716e`) — **all UNCHANGED**.
+- **Production build (`build-result-stage3c.txt`):** `vite build` succeeded (`built in 9.98s`, PWA precache `16 entries (4086.13 KiB)`).
+- **445-state Windows Chromium comparison vs `handoff-evidence/stage3b/candidate/` (`comparison-results.txt`):**
+  - **UI-2 (`current`, EMPTY allowlist):** `identical: 270 | with unexpected differences: 0 | baseline-skipped: 0` (`exit=0`)
+  - **UI-1 (`biovision`, `allowlist.stage3c.json`):** `identical: 175 | with unexpected differences: 0 | baseline-skipped: 0` (`exit=0`)
+    - Frozen diagram states (`diagram-.*` `root/div[0]/div[1]`): enforced with `kind: "dy", scroll_normalised: true` — `0` structure diffs, `0` computed-style diffs, `0` non-zero-size geometry diffs across all 10 diagram states (`diagram-center` + `diagram-opened` × 5 widths).
+    - Header allowlist restricted strictly to the two `XPBadge` span nodes (`div[2]/span[1]` desktop, `div[1]/span[1]` mobile).
+    - `root` / `root/div[0]` restricted to `height_only` + `allow_y: true`.
+  - **Overflow across all 445 states:** `OVERFLOW_DIFFS=0` (zero new overflow, zero regressions).
+  - **Console errors across all 445 states:** `CONSOLE_ERRORS=0`.
+- **Live browser checks (`browser-checks.json`):**
+  - **Computed WCAG AA contrast (all 9 checked elements PASS, `5.581:1`–`18.41:1`):**
+    - `heroH1`: `16.602:1` (`rgb(18, 20, 26)` on `rgb(245, 243, 238)`)
+    - `heroSub`: `6.525:1` (`rgb(82, 87, 99)` on `rgb(245, 243, 238)`)
+    - `primaryCta` (`Continue Learning →`): `7.893:1` (`rgb(18, 20, 26)` on `rgb(255, 140, 0)`)
+    - `secondaryCta` (`Take a Quiz`): `18.41:1` (`rgb(18, 20, 26)` on `rgb(255, 255, 255)`)
+    - `xpBadge` (`⚡ 2,750 XP`): `5.581:1` (`rgb(154, 75, 0)` on `rgb(255, 241, 220)`)
+    - `quickActionLink` (`Browse →`): `6.212:1` (`rgb(154, 75, 0)` on `rgb(255, 255, 255)`)
+    - `footerTagline`: `8.939:1` (`rgba(245, 243, 238, 0.72)` on `rgb(18, 20, 26)`)
+    - `footerRight` (`Karnataka PU · KCET · NEET`): `7.893:1` (`rgb(255, 140, 0)` on `rgb(18, 20, 26)`)
+    - `levelPill` (`Biology Explorer · Level 3`): `6.392:1` (`rgb(22, 101, 52)` on `rgb(232, 246, 236)`)
+  - **FloatingAIButton restyle:** charcoal gradient `linear-gradient(135deg, rgb(18, 20, 26), rgb(39, 42, 51))`, orange border (`1.5px solid #FF8C00`, rounded `1px` at 1x DPR), charcoal shadow `rgba(18, 20, 26, 0.35)`.
+  - **FloatingAIButton / BioVisionFooter overlap (all 5 widths):** `ok: true, hits: [], scrollOverflowPx: 0` at `1280`, `1024`, `768`, `390`, `360`.
+  - **Live DiagramCenter isolation:** all 20 checked `--bv-*` variables active on `[data-ui="biovizzion"]` and reset to exact legacy values on `[data-diagram-isolated="true"]` (`--bv-orange: ""`, `--bv-serif: ""`, `--bv-t-g600: #0A5C36`, `--bv-t-border: #E5F7EF`, `--bv-t-text: #0D1F17`, `--bv-xp-bg: #FEF3C7`, `--bv-xp-color: #D97706`, `--bv-level4-bg: #EDE9FE`, `--bv-level4-color: #7C3AED`, `--bv-ai-border: none`, `h1Color: rgb(13, 31, 23)`).
+  - **UI-mode persistence:** `biovision` ↔ `current` reload persistence verified both ways.
+  - **Console/page errors:** `0`.
+- **Screenshots (`screenshots/`):** `ui1_1280_top.png`, `ui1_1280_footer.png`, `ui1_1280_practice.png`, `ui1_1280_diagrams.png`, `ui1_768_top.png`, `ui1_390_top.png`, `ui1_390_footer.png`, `ui2_1280_top.png`.
+- **Vitest (94 files / 2,476 tests in 4 chunks; `vitest-chunk1.txt`..`vitest-chunk4.txt`):**
+  - Focused Stage 3c checks: `diagramEngineFrozen.test.jsx` (`6/6`), `myvizzionLogo.test.jsx` (`20/20`), `bioVizzionShellDesign.test.jsx` (`18/18`).
+  - Chunk 1: `22/24` files, `636/638` tests passed (2 pre-existing Windows `settle()` timer-tick failures, kept separate below).
+  - Chunk 2: `24/24` files, `707/707` tests passed.
+  - Chunk 3: `24/24` files, `632/632` tests passed.
+  - Chunk 4: `22/22` files, `499/499` tests passed.
+- **Pre-existing Windows baseline failures (unchanged, not weakened):**
+  - `test-src/backNavigation.test.jsx`: `Back closes an open overlay first and keeps the parent screen` (`expected 'notes|-|open' to be 'notes|-|closed'`). Same pre-existing Windows `settle(40ms)` timing file reproduced on unmodified Stage 3a (`0/10 PASS` on Stage 3a vs `2/10 PASS` on Stage 3b).
+  - `test-src/backNavigationSession.test.jsx`: `Back never restores screens from a previous session` (`expected 1 to be +0`). Same pre-existing Windows `settle(60ms)` timing failure reproduced on unmodified Stage 3a.
+- **Limitations (stated honestly):**
+  - Mocked Supabase fixtures only (no live DB/auth/AI calls).
+  - Headless Chromium on Windows only (no Safari/iOS/Firefox/real-device PWA verification).
+  - 11+ pages unreachable via UI-1 nav were verified via UI-2 snapshots + token/unit checks, not browser-navigated in UI-1.
+  - Document-level `::-webkit-scrollbar` on `html`/`body` is left untouched to avoid leaking into UI-2 (inner scrollable containers inside `[data-ui="biovizzion"]` are styled).
+  - `BioVisionHome` Level 3 progress card retains `userLevel.color` blue (`#2563EB`) and `S.pFill` retains its trailing emerald gradient (`#34D399`), as `S.pFill` was intentionally left untouched in Stage 3c.
+  - Pre-existing `dg10–dg13` documentation gap in `BIOVERSE_HANDOFF.md` §3 remains noted only.
+  - Vitest ran in 4 file chunks (not one `npm test` call), and `prokaryoticCellExam.test.jsx` passed in this run without re-running in isolation.
+
+- **Evidence-only pre-approval audit (`audit-report.md`, `audit-vars-and-contrast.json`, `audit-live-contrast.json`):**
+  - **`--bv-*` coverage:** `BV_CSS_VARS` = `46` (`16` Patch 2 + `22` Stage 3b + `8` Stage 3c NEW: `--bv-role-accent-text`, `--bv-role-ai-shadow`, `--bv-role-ai-ripple`, `--bv-ai-border`, `--bv-xp-bg`, `--bv-xp-color`, `--bv-level4-bg`, `--bv-level4-color`); `BV_LEGACY_RESET_VARS` = `46`; **`0` missing**, **`0` extra**; `45/46` exact fallback match (sole intentional difference: `--bv-serif` fallback `inherit` vs reset `"initial"`).
+  - **Normal-text contrast coverage:** The original 9 checks did **not** cover all Stage 3c combinations. Full audit checked `61` static pairings + `50` live solid + `12` live gradient pairings across all 8 reachable UI-1 pages. All Stage 3c-authored solid pairings pass WCAG AA `>= 4.5:1`.
+  - **One Stage 3c regression caught (fixed below):** `Quiz` (`GameHub`) `Daily Challenge` card gradient end stop (`#FFFFFF` on `--bv-t-g600-80` `rgba(21,128,61,0.8)` over `#F5F3EE`) dropped from **`5.111:1` (Stage 3b)** to **`3.604:1` (FAIL < 4.5:1)** (`3.508:1` over `#FFFFFF`).
+  - **Approved 1-line contrast fix applied (`src/App.jsx` L26431, SHA-256 `2b1cf6dd057dccfa54a77f1b93e8794cfe8973e0fa25ddc9feeed50940e75ddf`):**
+    - Changed `BV_CSS_VARS["--bv-t-g600-80"]` from `"rgba(21, 128, 61, 0.8)"` → `"#166534"`.
+    - Kept `BV_LEGACY_RESET_VARS["--bv-t-g600-80"]` (L1124) = `"rgba(10, 92, 54, 0.8)"` and `MODE_META.daily_challenge.colorEnd` (L16402) unchanged.
+    - Synced `test-src/AppUnderTest.jsx`; production build passed (`build-result-stage3c-fix.txt`, `built in 11.23s`, PWA precache `16 entries`, `4086.11 KiB`); frozen diagram hashes & logo SHA-256 unchanged.
+    - Targeted Chromium check: UI-1 `Daily Challenge` = `linear-gradient(135deg, rgb(21, 128, 61), rgb(22, 101, 52))` (`5.016:1` / **`7.130:1` PASS AA**); `[data-diagram-isolated="true"]` `--bv-t-g600-80` = `rgba(10, 92, 54, 0.8)`; UI-2 `Daily Challenge` = `linear-gradient(135deg, rgb(10, 92, 54), rgba(10, 92, 54, 0.8))` (unaffected).
+  - **Pre-existing failures documented separately (unchanged):** `Flashcards` `"👆 Tap to flip"` (`rgba(255,255,255,0.4)` on `T.g800 → T.g900`, improved from `2.903/3.568:1` to `3.741/3.832:1`), `BioVisionNav` avatar (`3.296:1`), `T.g600 → T.g400` worst end (`2.537:1`), `Quiz` `Speed Quiz` (`3.186:1`), `#F59E0B` on `#FFFFFF` (`2.148:1`), `#10B981` on `#ECFDF5`/`#FFFFFF` (`2.408`/`2.537:1`), and `S.tag` Easy/Medium/KCET/Hard (`3.577`/`2.861`/`3.995`/`4.415:1`).

@@ -266,7 +266,7 @@ describe("BioVision UI -- Teacher / Upgrade / Premium removed", () => {
     const { container } = render(<ProfileView user={REAL_USER} uiMode="biovision" onUiModeChange={() => {}} />);
     await waitFor(() => expect(screen.getByText("Interface Style")).toBeInTheDocument());
     expect(container.textContent).not.toMatch(/go premium|upgrade now|free plan/i);
-    expect(screen.getByRole("button", { name: /BioVision-style UI/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /BioVizzion-style UI(?!-2)/ })).toBeInTheDocument();
   });
 
   it("ProfileView in Current mode shows no plan badge, Go Premium or Upgrade Now (Premium removed) but keeps Interface Style", async () => {

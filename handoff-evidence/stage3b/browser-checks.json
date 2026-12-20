@@ -1,0 +1,24 @@
+{
+  "puCardBorder": "rgba(10, 92, 54, 0.133) / 1px",
+  "diagramIsolation": {
+    "ok": true,
+    "bvOrange": "",
+    "tG600": "#0A5C36",
+    "tBorder": "#E5F7EF",
+    "tText": "#0D1F17",
+    "rolePrimaryBg": "linear-gradient(135deg,#0A5C36,#10B981)",
+    "serif": "",
+    "h1ColorAfterSimulated3c": "rgb(13, 31, 23)"
+  },
+  "uiModePersistence": {
+    "initial": "biovision",
+    "afterSwitchTo2": "current",
+    "ui2HasSidebarAndNoUi1Root": true,
+    "afterReload2": "current",
+    "ui2Persisted": true,
+    "afterSwitchTo1": "biovision",
+    "afterReload1": "biovision",
+    "ui1Persisted": true
+  },
+  "consoleOrPageErrors": []
+}

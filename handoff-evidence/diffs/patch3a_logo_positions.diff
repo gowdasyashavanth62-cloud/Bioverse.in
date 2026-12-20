@@ -1,0 +1,317 @@
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.env' '--exclude=package-lock.json' '--exclude=AppUnderTest.jsx' -x '*.png' /tmp/p2chk/Bioverse.in-main/BIOVERSE_HANDOFF.md Bioverse.in-main/BIOVERSE_HANDOFF.md
+--- /tmp/p2chk/Bioverse.in-main/BIOVERSE_HANDOFF.md	2026-12-07 00:27:55.000000000 +0000
++++ Bioverse.in-main/BIOVERSE_HANDOFF.md	2026-12-15 02:59:25.736724990 +0000
+@@ -210,3 +210,19 @@
+ **Logo.** Unchanged (SHA-256 lock still passes).
+ 
+ **Open issues carried forward.** UI-2 4px overflow at 360px (Dashboard body); UI-2 "Daily" -> nonexistent `challenge` page; shared pages still use the old green/white palette inside the ivory shell (Patch 3); `FloatingAIButton` and `XPBadge` are shared components and keep their purple/amber colours.
++
++---
++
++## MY VIZZION redesign -- Patch 3 stage 3a notes (logo positions) -- approved scope
++
++**Done (3a only; 3b-3f not started).**
++- UI 1 (BioVizzion-style UI): original logo is the first item at the top-left of the header (44px desktop / 34px mobile); the BioVerse tile + wordmark and the old right-hand logo were removed. The charcoal footer now carries the original logo (same sizes), the PDF tagline and "Karnataka PU · KCET · NEET" (no BioVerse text).
++- UI-2 (BioVizzion-style UI-2): desktop/tablet (>=768px) logo is the first row at the top-left of the green sidebar, replacing the entire BioVerse block; phones: logo is the first item of the horizontal topbar and the drawer header keeps only the standalone close button (backdrop click still closes). No footer was added. The topbar no longer carries a logo on desktop/tablet.
++- Logo asset unchanged (SHA-256 lock test + `harness/verify_frozen.py`). Frozen diagram-engine hashes unchanged.
++
++**Known baseline exceptions (documented, NOT fixed by 3a; acceptance rule = no new overflow vs the stage 3-0 baseline).** See `stage3-0/reports/responsive-baseline.md`. To be fixed later per approval: Practice grid in UI-1 and UI-2 (3f) and the UI-1 AI Tutor (3e). Left as-is: UI-2 Dashboard at 360px and every other UI-2 overflow in the baseline.
++
++**Open observation (pre-existing since Patch 2, not changed in 3a).** The shared floating AI button (fixed bottom-right, purple) overlaps the right-hand footer caption / tagline when the page is scrolled to the bottom. Candidate for 3c (shared widget restyle).
++
++**Verification assets.** `stage3-0/harness/*` (snapshot/compare/verify), allowlists `allowlist.stage3a.{desktop,mobile,ui1}.json`, `stage3-0/3a/browser-measurements.json`.
++**UI-1 reachability reminder.** Pages with no path from UI-1 navigation are verified in UI-2 browser runs and by unit-rendering inside BioVisionShell (from 3c onward).
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.env' '--exclude=package-lock.json' '--exclude=AppUnderTest.jsx' -x '*.png' /tmp/p2chk/Bioverse.in-main/src/App.jsx Bioverse.in-main/src/App.jsx
+--- /tmp/p2chk/Bioverse.in-main/src/App.jsx	2026-12-06 14:49:31.000000000 +0000
++++ Bioverse.in-main/src/App.jsx	2026-12-11 17:34:46.204890198 +0000
+@@ -25926,14 +25926,17 @@
+     <>
+       {isMobile&&open&&<div onClick={onClose} style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.48)", zIndex:99 }}/>}
+       <div style={st}>
+-        <div style={{ padding:"20px 16px 14px", borderBottom:"1px solid rgba(255,255,255,0.09)", display:"flex", alignItems:"center", gap:10 }}>
+-          <span style={{ fontSize:"22px" }}>🧬</span>
+-          <div style={{ flex:1 }}>
+-            <div style={{ fontSize:"16px", fontWeight:"800", color:"#fff" }}>BioVerse</div>
+-            <div style={{ fontSize:"10px", color:"rgba(255,255,255,0.4)", marginTop:"1px" }}>Karnataka PU · AI + Community</div>
++        {isMobile ? (
++          /* Drawer header (phones): the BioVerse block is gone; only the standalone close control remains (backdrop click also closes). The logo lives in the topbar on phones. */
++          <div style={{ padding:"14px 16px", borderBottom:"1px solid rgba(255,255,255,0.09)", display:"flex", alignItems:"center", justifyContent:"flex-end" }}>
++            <button onClick={onClose} style={{ ...S.btn, ...S.btnGhost, padding:"4px" }}><Icon name="close" size={16} color="#fff"/></button>
+           </div>
+-          {isMobile&&<button onClick={onClose} style={{ ...S.btn, ...S.btnGhost, padding:"4px" }}><Icon name="close" size={16} color="#fff"/></button>}
+-        </div>
++        ) : (
++          /* Desktop/tablet: official MY VIZZION logo at the top-left of the sidebar, replacing the BioVerse block (Patch 3a). */
++          <div style={{ padding:"16px 16px 14px", borderBottom:"1px solid rgba(255,255,255,0.09)", display:"flex", alignItems:"center" }}>
++            <MyVizzionLogo height={44} />
++          </div>
++        )}
+ 
+         {/* User card */}
+         <div style={{ padding:"11px 14px 10px", borderBottom:"1px solid rgba(255,255,255,0.07)" }}>
+@@ -26382,11 +26385,8 @@
+   return (
+     <div style={{ position: "sticky", top: 0, zIndex: 50, background: BV.charcoal, borderBottom: `3px solid ${BV.orange}`, boxShadow: "0 6px 20px rgba(18,20,26,0.18)" }}>
+       <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "10px 20px", display: "flex", alignItems: "center", gap: "16px" }}>
+-        {/* Left: brand -- BioVerse identity, not the reference HTML's branding */}
+-        <div style={{ display: "flex", alignItems: "center", gap: 9, flexShrink: 0 }}>
+-          <div style={{ width: 34, height: 34, borderRadius: 10, background: BV.green, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, boxShadow: "0 4px 12px rgba(22,163,74,0.35)" }}>🧬</div>
+-          <div style={{ fontSize: 15.5, fontWeight: 800, color: BV.onDark, letterSpacing: "-0.01em", display: isMobile ? "none" : "block" }}>BioVerse</div>
+-        </div>
++        {/* Left: official MY VIZZION logo (top-left). The BioVerse tile + wordmark were removed (Patch 3a). */}
++        <MyVizzionLogo height={isMobile ? 34 : 44} />
+ 
+         {/* Center: nav links -- desktop only */}
+         {!isMobile && (
+@@ -26430,7 +26430,6 @@
+             style={{ width: 30, height: 30, borderRadius: "50%", background: BV.green, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 700, cursor: "pointer", fontSize: 12, border: `2px solid ${BV.charcoal3}`, padding: 0 }}>
+             {(user?.full_name || user?.name || user?.email || "S")[0].toUpperCase()}
+           </button>
+-          <MyVizzionLogo height={isMobile ? 34 : 44} />
+         </div>
+       </div>
+ 
+@@ -26453,14 +26452,17 @@
+   );
+ }
+ 
+-// Shell footer: charcoal brand band with the MY VIZZION tagline from the
+-// reference PDF. Purely presentational -- no links, no state.
+-function BioVisionFooter() {
++// Shell footer: charcoal brand band carrying the original MY VIZZION logo and
++// the tagline from the reference PDF. Purely presentational -- no links, no state.
++function BioVisionFooter({ isMobile = false }) {
+   return (
+     <footer role="contentinfo" style={{ background: BV.charcoal, borderTop: `3px solid ${BV.orange}`, marginTop: 40 }}>
+-      <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "20px 20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+-        <div style={{ fontSize: 13, color: BV.onDarkMuted, fontStyle: "italic" }}>Understand the method. Don’t just memorise the answer.</div>
+-        <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: BV.orange }}>BioVerse · Karnataka PU · KCET · NEET</div>
++      <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "18px 20px 22px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap" }}>
++        <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
++          <MyVizzionLogo height={isMobile ? 34 : 44} />
++          <div style={{ fontSize: 13, color: BV.onDarkMuted, fontStyle: "italic" }}>Understand the method. Don’t just memorise the answer.</div>
++        </div>
++        <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: BV.orange }}>Karnataka PU · KCET · NEET</div>
+       </div>
+     </footer>
+   );
+@@ -26494,7 +26496,7 @@
+         />
+       </div>
+ 
+-      <BioVisionFooter />
++      <BioVisionFooter isMobile={isMobile} />
+       {!["aiTutor", "aiDash"].includes(page) && <FloatingAIButton onClick={() => handleNav("aiTutor")} />}
+       <GlobalAppStyles />
+       {/* Scoped to this shell only (bvx- prefix): hover + keyboard-focus states */}
+@@ -26519,6 +26521,8 @@
+       <div style={{ flex: 1, paddingLeft: isMobile ? 0 : "256px", minHeight: "100vh" }}>
+         {/* Topbar */}
+         <div style={{ background: "rgba(255,255,255,0.93)", backdropFilter: "blur(16px)", borderBottom: `1px solid #E5F7EF`, padding: isMobile ? "12px 14px" : "12px 26px", display: "flex", alignItems: "center", flexWrap: isMobile ? "wrap" : "nowrap", rowGap: 8, position: "sticky", top: 0, zIndex: 50 }}>
++          {/* Phones: official MY VIZZION logo at the top-left of the horizontal topbar (the sidebar is a drawer here). Desktop/tablet: the logo is at the top of the sidebar. */}
++          {isMobile && <div style={{ order: 0, marginRight: 12, display: "flex" }}><MyVizzionLogo height={34} /></div>}
+           <div style={{ display: "flex", alignItems: "center", gap: 9, marginRight: "auto", order: 1 }}>
+             {isMobile && <button onClick={() => setSidebarOpen(true)} style={{ padding: "5px", background: "transparent", border: "none", cursor: "pointer" }}><Icon name="menu" size={20} color="#374151" /></button>}
+             <div>
+@@ -26537,8 +26541,6 @@
+               {(user?.full_name || user?.name || user?.email || "S")[0].toUpperCase()}
+             </div>
+           </div>
+-          {/* Logo: last child of the topbar = top-right. On phones the controls wrap to a second row (order 3) so the logo keeps the top-right corner. */}
+-          <div style={{ order: 2, marginLeft: isMobile ? 0 : 8, display: "flex" }}><MyVizzionLogo height={isMobile ? 34 : 44} /></div>
+         </div>
+ 
+         <ActivePage
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.env' '--exclude=package-lock.json' '--exclude=AppUnderTest.jsx' -x '*.png' /tmp/p2chk/Bioverse.in-main/test-src/bioVizzionShellDesign.test.jsx Bioverse.in-main/test-src/bioVizzionShellDesign.test.jsx
+--- /tmp/p2chk/Bioverse.in-main/test-src/bioVizzionShellDesign.test.jsx	2026-12-06 14:50:53.000000000 +0000
++++ Bioverse.in-main/test-src/bioVizzionShellDesign.test.jsx	2026-12-12 04:04:38.579009789 +0000
+@@ -55,7 +55,7 @@
+ 
+   it("header is charcoal with the orange rule and stays sticky", () => {
+     const { container } = render(<BioVisionShell {...props()} />);
+-    const header = screen.getByTestId("myvizzion-logo").closest("div[style*='sticky']");
++    const header = container.querySelector("div[style*='sticky']");
+     expect(header.style.position).toBe("sticky");
+     expect(header.style.background).toMatch(/18, 20, 26|#12141a/i);
+     expect(header.style.borderBottom).toMatch(/3px solid/);
+@@ -78,6 +78,7 @@
+   it("footer carries the MY VIZZION tagline and is the shell's contentinfo landmark", () => {
+     render(<BioVisionFooter />);
+     expect(screen.getByRole("contentinfo")).toHaveTextContent("Understand the method.");
++    expect(screen.getByRole("contentinfo").textContent).not.toMatch(/BioVerse/i);
+   });
+ 
+   it("all eight nav destinations, Ask AI, Admin and Account controls are still present", () => {
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.env' '--exclude=package-lock.json' '--exclude=AppUnderTest.jsx' -x '*.png' /tmp/p2chk/Bioverse.in-main/test-src/myvizzionLogo.test.jsx Bioverse.in-main/test-src/myvizzionLogo.test.jsx
+--- /tmp/p2chk/Bioverse.in-main/test-src/myvizzionLogo.test.jsx	2026-12-06 14:47:02.000000000 +0000
++++ Bioverse.in-main/test-src/myvizzionLogo.test.jsx	2026-12-12 04:05:06.854271616 +0000
+@@ -36,6 +36,7 @@
+   ...shellProps({ uiMode: "current", ...o }),
+   sidebarOpen: false, setSidebarOpen: noop, pageTitles: { dashboard: "Dashboard" },
+   sidebarActive: "dashboard", setMode: noop,
++  ...o,   // caller overrides (e.g. a spy for setSidebarOpen) must win over the defaults above
+ });
+ 
+ describe("MyVizzion logo asset (original file, protected)", () => {
+@@ -51,63 +52,110 @@
+   });
+ });
+ 
+-describe("MyVizzion logo -- top-right of both headers", () => {
+-  const shells = [
+-    ["BioVizzion-style UI (BioVisionShell)", (m) => <BioVisionShell {...shellProps({ isMobile: m })} />],
+-    ["BioVizzion-style UI-2 (CurrentShell)", (m) => <CurrentShell {...currentProps({ isMobile: m })} />],
+-  ];
+-
+-  shells.forEach(([name, make]) => {
+-    [false, true].forEach((isMobile) => {
+-      it(`${name}, ${isMobile ? "mobile" : "desktop"}: exactly one original logo image is shown`, () => {
+-        render(make(isMobile));
+-        const imgs = screen.getAllByRole("img", { name: "MyVizzion" });
+-        expect(imgs).toHaveLength(1);
+-        expect(imgs[0].getAttribute("src")).toBe(LOGO_SRC);
+-      });
+-
+-      it(`${name}, ${isMobile ? "mobile" : "desktop"}: logo is the LAST control in the header's DOM order (top-right) and the header still has its XP/account controls`, () => {
+-        const { container } = render(make(isMobile));
+-        const strip = screen.getByTestId("myvizzion-logo");
+-        const header = strip.closest("div[style*='sticky']");
+-        expect(header).toBeTruthy();
+-        expect(header.textContent).toMatch(/XP/);
+-        const items = header.querySelectorAll("button, img, [data-testid='myvizzion-logo']");
+-        expect(items[items.length - 1]).toBe(strip.querySelector("img"));
+-        expect(container.querySelectorAll('[data-testid="myvizzion-logo"]')).toHaveLength(1);
+-      });
+-
+-      it(`${name}, ${isMobile ? "mobile" : "desktop"}: logo is untouched -- no filter/transform/crop/recolour, width auto, black strip`, () => {
+-        render(make(isMobile));
+-        const strip = screen.getByTestId("myvizzion-logo");
+-        const img = screen.getByRole("img", { name: "MyVizzion" });
+-        const style = img.getAttribute("style") || "";
+-        expect(style).not.toMatch(/filter|transform|object-fit|clip|mask|opacity|mix-blend/i);
+-        expect(img.style.width).toBe("auto");
+-        expect(img.style.height).toBe(isMobile ? "34px" : "44px");
+-        expect(strip.style.background).toMatch(/^(#000|#000000|rgb\(0, 0, 0\))$/);
+-      });
++const LOGO_TESTID = "myvizzion-logo";
++const logosIn = (el) => Array.from(el.querySelectorAll(`[data-testid="${LOGO_TESTID}"]`));
++const headerOf = (container) => container.querySelector("div[style*='sticky']");   // UI-1 header and UI-2 topbar are both the sticky bar
++const sidebarOf = (container) => container.querySelector("nav").parentElement;       // UI-2 sidebar root (holds the <nav>)
++const assertUntouched = (strip, height) => {
++  const img = strip.querySelector("img");
++  const style = img.getAttribute("style") || "";
++  expect(style).not.toMatch(/filter|transform|object-fit|clip|mask|opacity|mix-blend/i);
++  expect(img.style.width).toBe("auto");
++  expect(img.style.height).toBe(`${height}px`);
++  expect(img.getAttribute("src")).toBe(LOGO_SRC);
++  expect(strip.style.background).toMatch(/^(#000|#000000|rgb\(0, 0, 0\))$/);
++};
++
++describe("Patch 3a -- BioVizzion-style UI (UI-1): logo top-left, BioVerse branding removed", () => {
++  [false, true].forEach((isMobile) => {
++    const label = isMobile ? "mobile" : "desktop";
++    it(`${label}: the header's FIRST item is the original logo; header logo is not in the right-hand controls`, () => {
++      const { container } = render(<BioVisionShell {...shellProps({ isMobile })} />);
++      const header = headerOf(container);
++      const row = header.firstElementChild;                       // inner flex row
++      expect(row.firstElementChild.getAttribute("data-testid")).toBe(LOGO_TESTID);
++      expect(logosIn(header)).toHaveLength(1);                    // exactly one logo in the header
++      const right = Array.from(row.children).at(-1);              // right-hand controls cluster
++      expect(right.querySelector(`[data-testid="${LOGO_TESTID}"]`)).toBeNull();
++      assertUntouched(logosIn(header)[0], isMobile ? 34 : 44);
++    });
++    it(`${label}: no BioVerse tile (🧬) or "BioVerse" wordmark remains in the UI-1 header`, () => {
++      const { container } = render(<BioVisionShell {...shellProps({ isMobile })} />);
++      const header = headerOf(container);
++      expect(header.textContent).not.toMatch(/BioVerse/i);
++      expect(header.textContent).not.toContain("🧬");
++    });
++    it(`${label}: the charcoal footer carries ONE original logo image, no BioVerse text, and keeps the tagline`, () => {
++      const { container } = render(<BioVisionShell {...shellProps({ isMobile })} />);
++      const footer = container.querySelector("footer");
++      expect(footer).toBeTruthy();
++      expect(logosIn(footer)).toHaveLength(1);
++      assertUntouched(logosIn(footer)[0], isMobile ? 34 : 44);
++      expect(footer.textContent).not.toMatch(/BioVerse/i);
++      expect(footer.textContent).toMatch(/Understand the method/);
++      expect(footer.style.background).toMatch(/18, 20, 26|#12141a/i);
++    });
++    it(`${label}: exactly two logos in the whole UI-1 shell (header + footer) -- no leftover right-side logo`, () => {
++      const { container } = render(<BioVisionShell {...shellProps({ isMobile })} />);
++      expect(logosIn(container)).toHaveLength(2);
++      expect(screen.getAllByRole("img", { name: "MyVizzion" })).toHaveLength(2);
+     });
+   });
++});
+ 
+-  it("no text-based substitute logo: the word MyVizzion is not rendered as text in either header", () => {
+-    [false, true].forEach((m) => {
+-      const a = render(<BioVisionShell {...shellProps({ isMobile: m })} />);
+-      expect(a.container.textContent).not.toMatch(/MyVizzion/i);
+-      a.unmount();
+-      const b = render(<CurrentShell {...currentProps({ isMobile: m })} />);
+-      expect(b.container.textContent).not.toMatch(/MyVizzion/i);
+-      b.unmount();
++describe("Patch 3a -- BioVizzion-style UI-2: logo moves only", () => {
++  [false].forEach(() => {
++    it("desktop/tablet: the logo is the first item at the top-left of the green sidebar; the BioVerse block is gone", () => {
++      const { container } = render(<CurrentShell {...currentProps({ isMobile: false })} />);
++      const sidebar = sidebarOf(container);
++      expect(sidebar.firstElementChild.querySelector(`[data-testid="${LOGO_TESTID}"]`)).toBeTruthy();
++      expect(sidebar.firstElementChild.firstElementChild.getAttribute("data-testid")).toBe(LOGO_TESTID);
++      expect(sidebar.textContent).not.toMatch(/Karnataka PU · AI \+ Community/);
++      expect(sidebar.firstElementChild.textContent).not.toMatch(/BioVerse/);
++      expect(sidebar.firstElementChild.textContent).not.toContain("🧬");
++      assertUntouched(logosIn(sidebar)[0], 44);
++    });
++    it("desktop/tablet: exactly one logo in UI-2, and none in the topbar", () => {
++      const { container } = render(<CurrentShell {...currentProps({ isMobile: false })} />);
++      expect(logosIn(container)).toHaveLength(1);
++      expect(logosIn(headerOf(container))).toHaveLength(0);
+     });
+   });
+ 
+-  it("source guard: MyVizzionLogo only sets height + width:auto (no filter/transform/objectFit/clip styling)", () => {
+-    const src = readFileSync(resolve(__dirname, "../src/App.jsx"), "utf-8");
+-    const start = src.indexOf("function MyVizzionLogo(");
+-    const body = src.slice(start, src.indexOf("\n}\n", start));
+-    expect(start).toBeGreaterThan(0);
+-    expect(body).not.toMatch(/filter|transform|objectFit|clip|mask|mixBlend|opacity/);
+-    expect(body).toContain('width: "auto"');
++  it("mobile: the logo is the FIRST item of the horizontal topbar; the drawer header holds no logo", () => {
++    const { container } = render(<CurrentShell {...currentProps({ isMobile: true })} />);
++    const topbar = headerOf(container);
++    expect(topbar.firstElementChild.firstElementChild.getAttribute("data-testid")).toBe(LOGO_TESTID);   // first item (inside its order wrapper)
++    expect(logosIn(container)).toHaveLength(1);
++    expect(logosIn(sidebarOf(container))).toHaveLength(0);
++    assertUntouched(logosIn(topbar)[0], 34);
++  });
++
++  it("mobile drawer: BioVerse block removed, the standalone ✕ stays and closes the drawer; backdrop still closes it", () => {
++    const setSidebarOpen = vi.fn();
++    const { container } = render(<CurrentShell {...currentProps({ isMobile: true, sidebarOpen: true, setSidebarOpen })} />);
++    const sidebar = sidebarOf(container);
++    const head = sidebar.firstElementChild;
++    expect(head.textContent).toBe("");                             // no BioVerse / subtitle text
++    const closeBtn = head.querySelector("button");
++    expect(closeBtn).toBeTruthy();                                 // visible close control preserved
++    expect(head.children).toHaveLength(1);                         // only the ✕ remains
++    fireEvent.click(closeBtn);
++    expect(setSidebarOpen).toHaveBeenLastCalledWith(false);
++    setSidebarOpen.mockClear();
++    const backdrop = container.querySelector("div[style*='rgba(0, 0, 0, 0.48)']");
++    expect(backdrop).toBeTruthy();
++    fireEvent.click(backdrop);                                     // backdrop closing preserved
++    expect(setSidebarOpen).toHaveBeenLastCalledWith(false);
++  });
++
++  it("UI-2 has no footer (none added) and keeps its topbar subtitle", () => {
++    [false, true].forEach((m) => {
++      const { container, unmount } = render(<CurrentShell {...currentProps({ isMobile: m })} />);
++      expect(container.querySelector("footer")).toBeNull();
++      expect(headerOf(container).textContent).toMatch(/BioVerse · Karnataka PU Biology/);
++      unmount();
++    });
+   });
+ });
+ 

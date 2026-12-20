@@ -1,0 +1,47 @@
+[
+  {
+    "state": ".*",
+    "path_exact": ["root", "root/div[0]"],
+    "kind": "height_only",
+    "allow_y": true,
+    "ref": "stage3c_root_height_or_scroll",
+    "reason": "Stage 3c BioVisionFooter mobile paddingBottom (+74px) and BioVisionHome height delta shifting pre-click scrollY on diagram-center (768/390/360)."
+  },
+  {
+    "state": ".*",
+    "path_prefix": "root/div[0]/div[0]/div[0]/div[2]/span[1]",
+    "kind": "structure",
+    "reason": "Stage 3c XPBadge (desktop header) restyle to --bv-xp-bg (#FFF1DC) and --bv-xp-color (#9A4B00, 5.581:1 AA)."
+  },
+  {
+    "state": ".*",
+    "path_prefix": "root/div[0]/div[0]/div[0]/div[1]/span[1]",
+    "kind": "structure",
+    "reason": "Stage 3c XPBadge (mobile header) restyle to --bv-xp-bg (#FFF1DC) and --bv-xp-color (#9A4B00, 5.581:1 AA)."
+  },
+  {
+    "state": ".*",
+    "path_prefix": "root/div[0]/footer[2]",
+    "kind": "structure",
+    "reason": "Stage 3c BioVisionFooter clearance padding (paddingRight 104px desktop, paddingBottom 96px mobile) eliminating FloatingAIButton overlap."
+  },
+  {
+    "state": ".*",
+    "path_prefix": "root/div[0]/div[3]",
+    "kind": "structure",
+    "reason": "Stage 3c FloatingAIButton UI-1 restyle (charcoal gradient, orange border, charcoal shadow, orange ripple via --bv-role-ai-* / --bv-ai-border)."
+  },
+  {
+    "state": "diagram-.*",
+    "path_prefix": "root/div[0]/div[1]",
+    "kind": "dy",
+    "scroll_normalised": true,
+    "reason": "Frozen DiagramCenter isolated subtree: zero style/structure/visible-geometry diffs allowed; only uniform scrollY normalization permitted (w=0,h=0 SVG defs ignored by compare.py)."
+  },
+  {
+    "state": "(?!diagram-).*",
+    "path_prefix": "root/div[0]/div[1]",
+    "kind": "structure",
+    "reason": "Stage 3c UI-1 BioVisionHome redesign, LevelBadge/CircleProgress CSS vars, S.btnOutline AA colour, and --bv-t-* / --bv-role-* overrides on non-diagram UI-1 pages."
+  }
+]

@@ -1,0 +1,332 @@
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.env' '--exclude=package-lock.json' '--exclude=AppUnderTest.jsx' -x '*.png' /tmp/p1/Bioverse.in-main/BIOVERSE_HANDOFF.md Bioverse.in-main/BIOVERSE_HANDOFF.md
+--- /tmp/p1/Bioverse.in-main/BIOVERSE_HANDOFF.md	2026-12-06 14:47:02.000000000 +0000
++++ Bioverse.in-main/BIOVERSE_HANDOFF.md	2026-12-07 00:27:55.264950142 +0000
+@@ -196,3 +196,17 @@
+ **KNOWN ISSUE -- UI-2 horizontal overflow at 360px (open).** At a 360px viewport the UI-2 shell scrolls ~4px sideways (scrollWidth 364). Measured in Chromium: the header itself fits; the cause is the Dashboard page body (padding + grid min-widths) inside the UI-2 layout. This predates Patch 1 and is not yet fixed. UI 1 shows no overflow at 360/390/768/1280.
+ 
+ **KNOWN ISSUE -- UI-2 "Daily" button** calls `handleNav("challenge")`, which has no matching page (pre-existing, untouched).
++
++---
++
++## MY VIZZION redesign -- Patch 2 notes (default BioVizzion-style UI shell)
++
++**Scope.** Only the default UI's shell was redesigned (header, nav, mobile menu, page surface, footer). Shared pages, `BioVisionHome` content, global `T`/`S` tokens, and the whole UI-2 shell are untouched. Page-level restyling is Patch 3.
++
++**Tokens.** `BV` (and `--bv-*` CSS custom properties on the `[data-ui="biovizzion"]` root) in `src/App.jsx`: orange `#FF8C00`, green `#16A34A`, charcoal `#12141A`, ivory `#F5F3EE`. Scoped to UI 1 only; never merged into global `T`.
++
++**Shell.** Charcoal header with 3px orange rule (logo tile blends with the dark strip); active nav = orange with charcoal text (AA contrast, tested); Ask AI = orange CTA; ivory page surface; charcoal footer with the PDF tagline. Hover/focus styles use scoped `.bvx-*` classes.
++
++**Logo.** Unchanged (SHA-256 lock still passes).
++
++**Open issues carried forward.** UI-2 4px overflow at 360px (Dashboard body); UI-2 "Daily" -> nonexistent `challenge` page; shared pages still use the old green/white palette inside the ivory shell (Patch 3); `FloatingAIButton` and `XPBadge` are shared components and keep their purple/amber colours.
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.env' '--exclude=package-lock.json' '--exclude=AppUnderTest.jsx' -x '*.png' /tmp/p1/Bioverse.in-main/scripts/sync-app-under-test.mjs Bioverse.in-main/scripts/sync-app-under-test.mjs
+--- /tmp/p1/Bioverse.in-main/scripts/sync-app-under-test.mjs	2026-11-09 15:12:07.000000000 +0000
++++ Bioverse.in-main/scripts/sync-app-under-test.mjs	2026-12-06 14:50:53.800301635 +0000
+@@ -36,7 +36,7 @@
+   "ConnectedTestsTab", "QuestionsView", "QuizPlayer", "useAnswerReveal", "ANSWER_LOCKED_MSG",
+   "SyllabusView", "ChapterPage", "AITutor", "StudyPlanner", "ProfileView", "useIsNarrow",
+   "useUiMode", "UI_MODES", "UI_MODE_STORAGE_KEY",
+-  "BioVisionShell", "CurrentShell", "ActivePage", "BioVisionNav", "BIOVISION_NAV_ITEMS", "GlobalAppStyles",
++  "BioVisionShell", "CurrentShell", "ActivePage", "BioVisionNav", "BioVisionFooter", "BV", "BV_CSS_VARS", "BIOVISION_NAV_ITEMS", "GlobalAppStyles",
+   "Modal", "Confirm", "ContentCMS", "Visualizer", "Biology3DViewer", "VISUALIZER_CONFIGS", "PROCEDURAL_3D_MODELS", "LAB_REGISTRY_PROJECT_REF", "LAB_CHAPTER_UUID_PAIRS", "LAB_CHAPTER_REGISTRIES", "LAB_UUID_RE", "getSupabaseProjectRef", "validateLabRegistry", "resolveLabForChapter", "labChapterDeleteGuard", "labUnitDeleteGuard", "CMS_CHAPTER_DEPENDENTS", "CMS_RLS_FULLY_VISIBLE", "bnReadSid", "bnNewSid", "BackNav", "useBackLayer", "useAppBackSync", "bnMakeSnap", "BioVisionHome", "Dashboard", "useDashboardData", "callBioAI", "TestsView", "RewardsStore", "RoleSelect", "resolveStructureTap", "useStructureTouchHandlers", "LabelMode", "ExploreMode", "MismatchMode", "DG_TAP_SLOP_PX", "DG_CLICK_SUPPRESS_MS",
+ ];
+ 
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.env' '--exclude=package-lock.json' '--exclude=AppUnderTest.jsx' -x '*.png' /tmp/p1/Bioverse.in-main/src/App.jsx Bioverse.in-main/src/App.jsx
+--- /tmp/p1/Bioverse.in-main/src/App.jsx	2026-12-06 02:56:12.000000000 +0000
++++ Bioverse.in-main/src/App.jsx	2026-12-06 14:49:31.830052521 +0000
+@@ -26346,14 +26346,46 @@
+   { key: "profile",   label: "Profile",    navKey: "profile",   isActive: (page) => page === "profile" },
+ ];
+ 
++// ── MY VIZZION design tokens (default BioVizzion-style UI only) ──────────
++// Taken from the MY VIZZION KCET Biology PDF: orange primary, green secondary,
++// warm ivory reading surfaces, charcoal for premium/brand bands. These are
++// deliberately NOT merged into the global T tokens, so the second UI (UI-2)
++// and every shared page keep their current colours. They are also exposed as
++// CSS custom properties (--bv-*) on the BioVisionShell root so later patches
++// can restyle pages with var(--bv-orange) etc. without touching UI-2.
++const BV = {
++  orange: "#FF8C00", orangeDark: "#E67E00", orangeSoft: "#FFF1DC",
++  green: "#16A34A", greenDark: "#15803D", greenSoft: "#E8F6EC",
++  charcoal: "#12141A", charcoal2: "#1E2028", charcoal3: "#272A33",
++  ivory: "#F5F3EE", ivoryDeep: "#ECE8DF", surface: "#FFFFFF",
++  ink: "#12141A", inkMid: "#3F4350", inkSoft: "#6B7280",
++  onDark: "#F5F3EE", onDarkMuted: "rgba(245,243,238,0.72)", onDarkFaint: "rgba(245,243,238,0.5)",
++  border: "#E4DFD3", borderDark: "rgba(245,243,238,0.14)",
++  font: "'Inter',-apple-system,BlinkMacSystemFont,sans-serif",
++};
++const BV_CSS_VARS = {
++  "--bv-orange": BV.orange, "--bv-orange-dark": BV.orangeDark, "--bv-orange-soft": BV.orangeSoft,
++  "--bv-green": BV.green, "--bv-green-dark": BV.greenDark, "--bv-green-soft": BV.greenSoft,
++  "--bv-charcoal": BV.charcoal, "--bv-charcoal-2": BV.charcoal2, "--bv-charcoal-3": BV.charcoal3,
++  "--bv-ivory": BV.ivory, "--bv-ivory-deep": BV.ivoryDeep, "--bv-surface": BV.surface,
++  "--bv-ink": BV.ink, "--bv-ink-mid": BV.inkMid, "--bv-ink-soft": BV.inkSoft, "--bv-border": BV.border,
++};
++
+ function BioVisionNav({ page, isMobile, user, onNav, mobileNavOpen, onToggleMobileNav, onCloseMobileNav }) {
++  const navBtnStyle = (active, mobile) => ({
++    padding: mobile ? "11px 12px" : "8px 14px", borderRadius: 10, border: "none", cursor: "pointer",
++    fontSize: mobile ? 13.5 : 12.5, fontWeight: 700, textAlign: mobile ? "left" : "center",
++    background: active ? BV.orange : "transparent",
++    color: active ? BV.charcoal : BV.onDarkMuted,
++    letterSpacing: "0.01em",
++  });
+   return (
+-    <div style={{ position: "sticky", top: 0, zIndex: 50, background: "rgba(255,255,255,0.93)", backdropFilter: "blur(16px)", borderBottom: `1px solid ${T.border}` }}>
+-      <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "12px 20px", display: "flex", alignItems: "center", gap: "16px" }}>
++    <div style={{ position: "sticky", top: 0, zIndex: 50, background: BV.charcoal, borderBottom: `3px solid ${BV.orange}`, boxShadow: "0 6px 20px rgba(18,20,26,0.18)" }}>
++      <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "10px 20px", display: "flex", alignItems: "center", gap: "16px" }}>
+         {/* Left: brand -- BioVerse identity, not the reference HTML's branding */}
+-        <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+-          <div style={{ width: 32, height: 32, borderRadius: 9, background: `linear-gradient(135deg,${T.g600},${T.g400})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>🧬</div>
+-          <div style={{ fontSize: 15, fontWeight: 800, color: T.text, display: isMobile ? "none" : "block" }}>BioVerse</div>
++        <div style={{ display: "flex", alignItems: "center", gap: 9, flexShrink: 0 }}>
++          <div style={{ width: 34, height: 34, borderRadius: 10, background: BV.green, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, boxShadow: "0 4px 12px rgba(22,163,74,0.35)" }}>🧬</div>
++          <div style={{ fontSize: 15.5, fontWeight: 800, color: BV.onDark, letterSpacing: "-0.01em", display: isMobile ? "none" : "block" }}>BioVerse</div>
+         </div>
+ 
+         {/* Center: nav links -- desktop only */}
+@@ -26362,14 +26394,9 @@
+             {BIOVISION_NAV_ITEMS.map(item => {
+               const active = item.isActive(page);
+               return (
+-                <button key={item.key} type="button" aria-current={active ? "page" : undefined}
++                <button key={item.key} type="button" className="bvx-nav" aria-current={active ? "page" : undefined}
+                   onClick={() => onNav(item.navKey)}
+-                  style={{
+-                    padding: "7px 13px", borderRadius: 9, border: "none", cursor: "pointer",
+-                    fontSize: 12.5, fontWeight: 600,
+-                    background: active ? T.g50 : "transparent",
+-                    color: active ? T.g600 : T.textLight,
+-                  }}>
++                  style={navBtnStyle(active, false)}>
+                   {item.label}
+                 </button>
+               );
+@@ -26382,25 +26409,25 @@
+             just reused via the same handleNav()/setMode() the app already has */}
+         <div style={{ display: "flex", alignItems: "center", gap: 8, marginLeft: "auto", flexShrink: 0 }}>
+           {isMobile && (
+-            <button type="button" aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileNavOpen}
++            <button type="button" className="bvx-nav" aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileNavOpen}
+               onClick={onToggleMobileNav}
+-              style={{ padding: "6px", background: "transparent", border: "none", cursor: "pointer" }}>
+-              <Icon name="menu" size={20} color={T.textLight} />
++              style={{ padding: "6px", background: "transparent", border: "none", cursor: "pointer", borderRadius: 8 }}>
++              <Icon name="menu" size={20} color={BV.onDark} />
+             </button>
+           )}
+           {!isMobile && (
+-            <button type="button" onClick={() => onNav("aiTutor")}
+-              style={{ padding: "7px 13px", borderRadius: 9, background: "linear-gradient(135deg,#7C3AED,#6D28D9)", color: "#fff", border: "none", cursor: "pointer", fontSize: 12, fontWeight: 600 }}>
++            <button type="button" className="bvx-cta" onClick={() => onNav("aiTutor")}
++              style={{ padding: "8px 14px", borderRadius: 10, background: BV.orange, color: BV.charcoal, border: "none", cursor: "pointer", fontSize: 12, fontWeight: 800 }}>
+               🤖 Ask AI
+             </button>
+           )}
+           <XPBadge xp={user?.xp || 0} />
+-          <button type="button" aria-label="Admin panel" onClick={() => onNav("admin")}
+-            style={{ padding: "5px 10px", borderRadius: 8, background: "#EDE9FE", color: "#7C3AED", border: "none", cursor: "pointer", fontSize: 11, fontWeight: 600 }}>
++          <button type="button" className="bvx-nav" aria-label="Admin panel" onClick={() => onNav("admin")}
++            style={{ padding: "5px 10px", borderRadius: 8, background: "rgba(245,243,238,0.1)", color: BV.onDark, border: "none", cursor: "pointer", fontSize: 11, fontWeight: 600 }}>
+             ⚙️
+           </button>
+-          <button type="button" aria-label="Account" onClick={() => onNav("profile")}
+-            style={{ width: 30, height: 30, borderRadius: "50%", background: `linear-gradient(135deg,${T.g600},${T.g400})`, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 700, cursor: "pointer", fontSize: 12, border: "none", padding: 0 }}>
++          <button type="button" className="bvx-nav" aria-label="Account" onClick={() => onNav("profile")}
++            style={{ width: 30, height: 30, borderRadius: "50%", background: BV.green, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 700, cursor: "pointer", fontSize: 12, border: `2px solid ${BV.charcoal3}`, padding: 0 }}>
+             {(user?.full_name || user?.name || user?.email || "S")[0].toUpperCase()}
+           </button>
+           <MyVizzionLogo height={isMobile ? 34 : 44} />
+@@ -26409,18 +26436,13 @@
+ 
+       {/* Mobile dropdown nav -- real buttons, keyboard accessible, closes after selection */}
+       {isMobile && mobileNavOpen && (
+-        <nav aria-label="Main navigation" style={{ display: "flex", flexDirection: "column", padding: "6px 14px 14px", gap: 2, borderTop: `1px solid ${T.border}` }}>
++        <nav aria-label="Main navigation" style={{ display: "flex", flexDirection: "column", padding: "8px 14px 14px", gap: 2, borderTop: `1px solid ${BV.borderDark}`, background: BV.charcoal2 }}>
+           {BIOVISION_NAV_ITEMS.map(item => {
+             const active = item.isActive(page);
+             return (
+-              <button key={item.key} type="button" aria-current={active ? "page" : undefined}
++              <button key={item.key} type="button" className="bvx-nav" aria-current={active ? "page" : undefined}
+                 onClick={() => { onNav(item.navKey); onCloseMobileNav(); }}
+-                style={{
+-                  textAlign: "left", padding: "11px 12px", borderRadius: 9, border: "none", cursor: "pointer",
+-                  fontSize: 13.5, fontWeight: 600,
+-                  background: active ? T.g50 : "transparent",
+-                  color: active ? T.g600 : T.textLight,
+-                }}>
++                style={navBtnStyle(active, true)}>
+                 {item.label}
+               </button>
+             );
+@@ -26431,6 +26453,19 @@
+   );
+ }
+ 
++// Shell footer: charcoal brand band with the MY VIZZION tagline from the
++// reference PDF. Purely presentational -- no links, no state.
++function BioVisionFooter() {
++  return (
++    <footer role="contentinfo" style={{ background: BV.charcoal, borderTop: `3px solid ${BV.orange}`, marginTop: 40 }}>
++      <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "20px 20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
++        <div style={{ fontSize: 13, color: BV.onDarkMuted, fontStyle: "italic" }}>Understand the method. Don’t just memorise the answer.</div>
++        <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: BV.orange }}>BioVerse · Karnataka PU · KCET · NEET</div>
++      </div>
++    </footer>
++  );
++}
++
+ function BioVisionShell({ user, page, chapter, syllabusLevel, isMobile, uiMode, setUiMode, setChapter, setSyllabusLevel, handleNav }) {
+   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+   useBackLayer(isMobile && mobileNavOpen, () => setMobileNavOpen(false));
+@@ -26439,7 +26474,7 @@
+   useEffect(() => { setMobileNavOpen(false); }, [page]);
+ 
+   return (
+-    <div style={{ fontFamily: "'Inter',-apple-system,BlinkMacSystemFont,sans-serif", minHeight: "100vh", background: "#F8FFFE", color: "#0D1F17" }}>
++    <div data-ui="biovizzion" style={{ ...BV_CSS_VARS, fontFamily: BV.font, minHeight: "100vh", display: "flex", flexDirection: "column", background: BV.ivory, color: BV.ink }}>
+       <BioVisionNav
+         page={page} isMobile={isMobile} user={user}
+         onNav={handleNav}
+@@ -26451,7 +26486,7 @@
+       {/* Shell-level container only -- max width + centering. No extra
+           padding here: existing pages (S.page) already carry their own
+           padding, so adding more would double it. */}
+-      <div style={{ maxWidth: "1280px", margin: "0 auto", width: "100%" }}>
++      <div style={{ maxWidth: "1280px", margin: "0 auto", width: "100%", flex: 1 }}>
+         <ActivePage
+           page={page} chapter={chapter} syllabusLevel={syllabusLevel} user={user}
+           uiMode={uiMode} setUiMode={setUiMode} handleNav={handleNav}
+@@ -26459,8 +26494,15 @@
+         />
+       </div>
+ 
++      <BioVisionFooter />
+       {!["aiTutor", "aiDash"].includes(page) && <FloatingAIButton onClick={() => handleNav("aiTutor")} />}
+       <GlobalAppStyles />
++      {/* Scoped to this shell only (bvx- prefix): hover + keyboard-focus states */}
++      <style>{`
++        .bvx-nav:hover:not([aria-current="page"]) { background: rgba(245,243,238,0.12) !important; color: #fff !important; }
++        .bvx-cta:hover { background: ${BV.orangeDark} !important; }
++        .bvx-nav:focus-visible, .bvx-cta:focus-visible { outline: 2px solid ${BV.orange}; outline-offset: 2px; }
++      `}</style>
+     </div>
+   );
+ }
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.env' '--exclude=package-lock.json' '--exclude=AppUnderTest.jsx' -x '*.png' /tmp/p1/Bioverse.in-main/test-src/bioVizzionShellDesign.test.jsx Bioverse.in-main/test-src/bioVizzionShellDesign.test.jsx
+--- /tmp/p1/Bioverse.in-main/test-src/bioVizzionShellDesign.test.jsx	1970-01-01 00:00:00.000000000 +0000
++++ Bioverse.in-main/test-src/bioVizzionShellDesign.test.jsx	2026-12-06 14:50:53.803591441 +0000
+@@ -0,0 +1,112 @@
++import React from "react";
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { render, screen, cleanup, within } from "@testing-library/react";
++import { BioVisionShell, CurrentShell, BioVisionNav, BioVisionFooter, BV, BV_CSS_VARS, sb } from "./AppUnderTest.jsx";
++
++const noop = () => {};
++let originalFetch;
++beforeEach(() => {
++  vi.spyOn(console, "error").mockImplementation(() => {});
++  originalFetch = global.fetch;
++  global.fetch = vi.fn(async () => ({ ok: true, status: 200, json: async () => [], text: async () => "[]" }));
++  sb._session = null;
++});
++afterEach(() => { vi.restoreAllMocks(); global.fetch = originalFetch; cleanup(); });
++
++const props = (o = {}) => ({
++  user: { full_name: "Test Student", xp: 120 }, page: "dashboard", chapter: null, syllabusLevel: "1st PU",
++  isMobile: false, uiMode: "biovision", setUiMode: noop, setChapter: noop, setSyllabusLevel: noop, handleNav: noop, ...o,
++});
++const currentProps = (o = {}) => ({ ...props({ uiMode: "current", ...o }), sidebarOpen: false, setSidebarOpen: noop, pageTitles: { dashboard: "Dashboard" }, sidebarActive: "dashboard", setMode: noop });
++
++// WCAG relative luminance / contrast
++const lum = (hex) => { const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
++const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
++
++describe("MY VIZZION design tokens (approved palette)", () => {
++  it("uses the approved palette values", () => {
++    expect(BV.orange).toBe("#FF8C00");
++    expect(BV.charcoal).toBe("#12141A");
++    expect(BV.ivory).toBe("#F5F3EE");
++    expect(BV.green).toBe("#16A34A");
++  });
++  it("exposes every token as a --bv-* CSS custom property", () => {
++    expect(BV_CSS_VARS["--bv-orange"]).toBe(BV.orange);
++    expect(BV_CSS_VARS["--bv-ivory"]).toBe(BV.ivory);
++    expect(BV_CSS_VARS["--bv-charcoal"]).toBe(BV.charcoal);
++    expect(BV_CSS_VARS["--bv-green"]).toBe(BV.green);
++  });
++  it("active-nav text/background and footer text meet WCAG AA contrast (>= 4.5:1)", () => {
++    expect(contrast(BV.charcoal, BV.orange)).toBeGreaterThanOrEqual(4.5);
++    expect(contrast(BV.ink, BV.ivory)).toBeGreaterThanOrEqual(4.5);
++    expect(contrast("#F5F3EE", BV.charcoal)).toBeGreaterThanOrEqual(4.5);
++  });
++});
++
++describe("BioVizzion-style UI (default) shell redesign", () => {
++  it.each([[false], [true]])("root is the ivory MY VIZZION surface carrying the --bv-* tokens (mobile=%s)", (m) => {
++    const { container } = render(<BioVisionShell {...props({ isMobile: m })} />);
++    const root = container.querySelector('[data-ui="biovizzion"]');
++    expect(root).toBeTruthy();
++    expect(root.style.background).toMatch(/245, 243, 238|#f5f3ee/i);
++    expect(root.style.getPropertyValue("--bv-orange")).toBe("#FF8C00");
++    expect(root.style.getPropertyValue("--bv-green")).toBe("#16A34A");
++  });
++
++  it("header is charcoal with the orange rule and stays sticky", () => {
++    const { container } = render(<BioVisionShell {...props()} />);
++    const header = screen.getByTestId("myvizzion-logo").closest("div[style*='sticky']");
++    expect(header.style.position).toBe("sticky");
++    expect(header.style.background).toMatch(/18, 20, 26|#12141a/i);
++    expect(header.style.borderBottom).toMatch(/3px solid/);
++    expect(header.style.borderBottom).toMatch(/255, 140, 0|#ff8c00/i);
++    expect(container.querySelectorAll("footer")).toHaveLength(1);
++  });
++
++  it("the active nav item is orange with charcoal text; inactive items are transparent", () => {
++    render(<BioVisionNav page="questions" isMobile={false} user={{ xp: 1 }} onNav={noop} mobileNavOpen={false} onToggleMobileNav={noop} onCloseMobileNav={noop} />);
++    const nav = screen.getByRole("navigation", { name: "Main navigation" });
++    const active = within(nav).getByRole("button", { name: "Practice" });
++    expect(active.getAttribute("aria-current")).toBe("page");
++    expect(active.style.background).toMatch(/255, 140, 0|#ff8c00/i);
++    expect(active.style.color).toMatch(/18, 20, 26|#12141a/i);
++    const inactive = within(nav).getByRole("button", { name: "Home" });
++    expect(inactive.getAttribute("aria-current")).toBeNull();
++    expect(inactive.style.background).toBe("transparent");
++  });
++
++  it("footer carries the MY VIZZION tagline and is the shell's contentinfo landmark", () => {
++    render(<BioVisionFooter />);
++    expect(screen.getByRole("contentinfo")).toHaveTextContent("Understand the method.");
++  });
++
++  it("all eight nav destinations, Ask AI, Admin and Account controls are still present", () => {
++    render(<BioVisionShell {...props()} />);
++    const nav = screen.getByRole("navigation", { name: "Main navigation" });
++    ["Home", "Chapters", "Practice", "PYQ's", "Flashcards", "Quiz", "Progress", "Profile"].forEach(l =>
++      expect(within(nav).getByRole("button", { name: l })).toBeInTheDocument());
++    expect(screen.getByRole("button", { name: /Ask AI/ })).toBeInTheDocument();
++    expect(screen.getByRole("button", { name: "Admin panel" })).toBeInTheDocument();
++    expect(screen.getByRole("button", { name: "Account" })).toBeInTheDocument();
++  });
++});
++
++describe("BioVizzion-style UI-2 is isolated from the redesign (visual identity preserved)", () => {
++  it.each([[false], [true]])("CurrentShell has no UI-1 root, tokens, footer or orange/charcoal chrome (mobile=%s)", (m) => {
++    const { container } = render(<CurrentShell {...currentProps({ isMobile: m })} />);
++    expect(container.querySelector('[data-ui="biovizzion"]')).toBeNull();
++    expect(container.querySelector("footer")).toBeNull();
++    const root = container.firstElementChild;
++    expect(root.style.getPropertyValue("--bv-orange")).toBe("");
++    expect(root.style.background).toMatch(/248, 255, 254|#f8fffe/i);
++    expect(container.innerHTML).not.toMatch(/bvx-/);
++  });
++  it("global T tokens are unchanged (UI-2 and shared pages keep their green identity)", async () => {
++    const mod = await import("./AppUnderTest.jsx");
++    // T is not exported; assert through rendered UI-2 topbar styling instead: Ask AI keeps the purple gradient
++    render(<CurrentShell {...currentProps()} />);
++    const ask = screen.getByRole("button", { name: /Ask AI/ });
++    expect(ask.style.background).toMatch(/7C3AED|124, 58, 237/i);
++    expect(mod.BV).toBeTruthy();
++  });
++});

@@ -1,0 +1,149 @@
+
+ RUN  v1.6.0 /home/claude/audit/Bioverse.in-main
+
+ ✓ test-src/plantCellExam.test.jsx  (48 tests) 22540ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/monocotRootExam.test.jsx  (50 tests) 10507ms
+ ✓ test-src/monocotStemExam.test.jsx  (50 tests) 14875ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | test-src/notesInline.test.jsx > Student Notes (chapter tab) — ConnectedNotesTab renders in-page, not an external PDF viewer > error state shows the polished message when rendering fails, without breaking the rest of the page
+[Notes PDF] render failed { stage: 'unknown', message: 'boom' }
+
+stderr | test-src/notesInline.test.jsx > Student Notes (chapter tab) — ConnectedNotesTab renders in-page, not an external PDF viewer > fails gracefully when the PDF has zero readable pages
+[Notes PDF] render failed { stage: 'unknown', message: 'This file has no readable pages.' }
+
+stderr | test-src/notesInline.test.jsx > Student Notes Library (NotesView) — same in-page behavior > shows a loading state, then renders notes cards with 'Open Notes'
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace the shorthand with separate values.
+    at div
+    at NotesView (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:36241:29)
+
+stderr | test-src/notesInline.test.jsx > Student Notes Library (NotesView) — same in-page behavior > clicking 'Open Notes' expands in-page via the in-app renderer, with no new tab
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace the shorthand with separate values.
+    at div
+    at NotesView (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:36241:29)
+
+stderr | test-src/notesInline.test.jsx > Student Notes Library (NotesView) — same in-page behavior > 'Close Notes' collapses the content back down
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace the shorthand with separate values.
+    at div
+    at NotesView (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:36241:29)
+
+stderr | test-src/notesInline.test.jsx > Student Notes Library (NotesView) — same in-page behavior > opening one note does not open the other (isolation)
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace the shorthand with separate values.
+    at div
+    at NotesView (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:36241:29)
+
+stderr | test-src/notesInline.test.jsx > Student Notes Library (NotesView) — same in-page behavior > no target="_blank" elements exist anywhere in the library flow
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace the shorthand with separate values.
+    at div
+    at NotesView (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:36241:29)
+
+stderr | test-src/notesInline.test.jsx > Student Notes Library (NotesView) — same in-page behavior > existing bookmark, note type, and download count still work/render
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace the shorthand with separate values.
+    at div
+    at NotesView (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:36241:29)
+
+ ✓ test-src/notesInline.test.jsx  (29 tests) 2281ms
+stdout | test-src/notesInline.test.jsx > PdfPageRenderer — real (non-mocked) pdf.js integration > the real pdfjs-dist legacy build parses a real multi-page PDF and extracts real text (proves the CJS/UMD interop fix, independent of PdfPageRenderer)
+Warning: fetchStandardFontData: failed to fetch file "LiberationSans-Regular.ttf" with "UnknownErrorException: The standard font "baseUrl" parameter must be specified, ensure that the "standardFontDataUrl" API parameter is provided.".
+
+ ✓ test-src/monocotStemMismatch.test.jsx  (31 tests) 15543ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/monocotRootMismatch.test.jsx  (31 tests) 12493ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/monocotStemLabel.test.jsx  (30 tests) 11928ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/monocotRootLabel.test.jsx  (30 tests) 8016ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/monocotStemIdentify.test.jsx  (30 tests) 25720ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/monocotRootIdentify.test.jsx  (30 tests) 16876ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/plantCellIdentify.test.jsx  (28 tests) 10831ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/plantCellLabel.test.jsx  (25 tests) 4428ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/plantCellMismatch.test.jsx  (26 tests) 5385ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/monocotStemFoundation.test.jsx  (27 tests) 4024ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | test-src/labUuidMapping.test.jsx > Existing Lab navigation and rendering (14) > ChapterPage opens the Lab tab for a database-backed mapped chapter
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace the shorthand with separate values.
+    at div
+    at ChapterPage (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:26828:24)
+
+ ✓ test-src/labUuidMapping.test.jsx  (24 tests) 1478ms
+ ✓ test-src/monocotStemExplore.test.jsx  (22 tests) 5489ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/monocotRootExplore.test.jsx  (22 tests) 4065ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/monocotRootFoundation.test.jsx  (21 tests) 3110ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/plantCellExplore.test.jsx  (17 tests) 2632ms
+ ✓ test-src/mismatchMode.test.jsx  (11 tests) 2607ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/labelMode.test.jsx  (10 tests) 2243ms
+ ✓ test-src/plantCellFoundation.test.jsx  (21 tests) 113ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/myvizzionLogo.test.jsx  (19 tests) 2762ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/labDeleteGuard.test.jsx  (11 tests) 757ms
+
+ Test Files  24 passed (24)
+      Tests  643 passed (643)
+   Start at  06:47:41
+   Duration  241.27s (transform 5.95s, setup 2.53s, collect 21.06s, tests 190.70s, environment 18.31s, prepare 3.35s)
+

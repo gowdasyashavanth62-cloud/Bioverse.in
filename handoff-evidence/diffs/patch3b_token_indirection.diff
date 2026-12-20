@@ -1,0 +1,120 @@
+--- stage3a/src/App.jsx
++++ stage3b/src/App.jsx
+@@ -1092,24 +1092,59 @@
+ // ─── TOKENS ───────────────────────────────────────────────────────────────────
+ 
+ const T = {
+-  g900:"#022C22", g800:"#064E3B", g700:"#065F46", g600:"#0A5C36",
++  g900:"var(--bv-t-g900, #022C22)", g800:"var(--bv-t-g800, #064E3B)",
++  g700:"var(--bv-t-g700, #065F46)", g600:"var(--bv-t-g600, #0A5C36)",
+   g500:"#059669", g400:"#10B981", g300:"#34D399", g200:"#6EE7B7",
+   g100:"#A7F3D0", g50:"#ECFDF5", g25:"#F0FDF4",
+-  surface:"#FFFFFF", bg:"#F8FFFE",
+-  text:"#0D1F17", textMid:"#374151", textLight:"#6B7280", textFaint:"#9CA3AF",
+-  border:"#E5F7EF",
++  surface:"var(--bv-t-surface, #FFFFFF)", bg:"#F8FFFE",
++  text:"var(--bv-t-text, #0D1F17)", textMid:"var(--bv-t-text-mid, #374151)",
++  textLight:"var(--bv-t-text-light, #6B7280)", textFaint:"var(--bv-t-text-faint, #9CA3AF)",
++  border:"var(--bv-t-border, #E5F7EF)",
+   purple:"#7C3AED", blue:"#2563EB", amber:"#D97706", red:"#DC2626", sky:"#0EA5E9",
+ };
+ 
++const BV_ROLES = {
++  primaryBg: "var(--bv-role-primary-bg, linear-gradient(135deg,#0A5C36,#10B981))",
++  primaryText: "var(--bv-role-primary-text, #fff)",
++  accent: "var(--bv-role-accent, #0A5C36)",
++  accentSoft: "var(--bv-role-accent-soft, #ECFDF5)",
++  bioGreen: "var(--bv-role-bio-green, #059669)",
++  bioGreenSoft: "var(--bv-role-bio-green-soft, #ECFDF5)",
++  aiBg: "var(--bv-role-ai-bg, linear-gradient(135deg,#7C3AED,#6D28D9))",
++  aiAccent: "var(--bv-role-ai-accent, #7C3AED)",
++  inputBg: "var(--bv-role-input-bg, #F0FDF4)",
++  serif: "var(--bv-serif, inherit)",
++};
++
++const BV_LEGACY_RESET_VARS = {
++  "--bv-t-g900": "#022C22", "--bv-t-g800": "#064E3B",
++  "--bv-t-g700": "#065F46", "--bv-t-g600": "#0A5C36", "--bv-t-g600-80": "rgba(10, 92, 54, 0.8)", "--bv-t-g600-13": "#0A5C3622",
++  "--bv-t-surface": "#FFFFFF", "--bv-t-text": "#0D1F17",
++  "--bv-t-text-mid": "#374151", "--bv-t-text-light": "#6B7280",
++  "--bv-t-text-faint": "#9CA3AF", "--bv-t-border": "#E5F7EF",
++  "--bv-role-primary-bg": "linear-gradient(135deg,#0A5C36,#10B981)",
++  "--bv-role-primary-text": "#fff", "--bv-role-accent": "#0A5C36",
++  "--bv-role-accent-soft": "#ECFDF5", "--bv-role-bio-green": "#059669",
++  "--bv-role-bio-green-soft": "#ECFDF5",
++  "--bv-role-ai-bg": "linear-gradient(135deg,#7C3AED,#6D28D9)",
++  "--bv-role-ai-accent": "#7C3AED", "--bv-role-input-bg": "#F0FDF4",
++  "--bv-serif": "initial",
++  "--bv-orange": "initial", "--bv-orange-dark": "initial", "--bv-orange-soft": "initial",
++  "--bv-green": "initial", "--bv-green-dark": "initial", "--bv-green-soft": "initial",
++  "--bv-charcoal": "initial", "--bv-charcoal-2": "initial", "--bv-charcoal-3": "initial",
++  "--bv-ivory": "initial", "--bv-ivory-deep": "initial", "--bv-surface": "initial",
++  "--bv-ink": "initial", "--bv-ink-mid": "initial", "--bv-ink-soft": "initial", "--bv-border": "initial",
++};
++
+ // ─── STYLES ───────────────────────────────────────────────────────────────────
+ 
+ const S = {
+   btn: { padding:"12px 22px", borderRadius:"12px", border:"none", cursor:"pointer", fontSize:"14px", fontWeight:"600", transition:"all 0.18s", display:"inline-flex", alignItems:"center", gap:"8px" },
+-  btnPrimary: { background:`linear-gradient(135deg,${T.g600},${T.g400})`, color:"#fff", width:"100%", justifyContent:"center" },
+-  btnOutline: { background:"transparent", color:T.g600, border:`2px solid ${T.g600}` },
++  btnPrimary: { background:BV_ROLES.primaryBg, color:BV_ROLES.primaryText, width:"100%", justifyContent:"center" },
++  btnOutline: { background:"transparent", color:BV_ROLES.accent, border:`2px solid ${BV_ROLES.accent}` },
+   btnGhost: { background:"transparent", color:T.textLight, border:"none" },
+   btnSm: { padding:"7px 13px", fontSize:"12.5px", borderRadius:"9px" },
+-  input: { width:"100%", padding:"12px 15px", borderRadius:"11px", border:`1.5px solid ${T.border}`, fontSize:"14.5px", outline:"none", background:T.g25, color:T.text, boxSizing:"border-box", marginBottom:"13px" },
++  input: { width:"100%", padding:"12px 15px", borderRadius:"11px", border:`1.5px solid ${T.border}`, fontSize:"14.5px", outline:"none", background:BV_ROLES.inputBg, color:T.text, boxSizing:"border-box", marginBottom:"13px" },
+   label: { fontSize:"11px", fontWeight:"700", color:T.textMid, display:"block", marginBottom:"5px", textTransform:"uppercase", letterSpacing:"0.07em" },
+   card: { background:T.surface, borderRadius:"15px", padding:"20px", border:`1px solid ${T.border}`, boxShadow:"0 1px 5px rgba(0,0,0,0.04)", transition:"all 0.2s" },
+   page: { padding:"26px 30px", maxWidth:"1220px" },
+@@ -1133,7 +1168,7 @@
+   h3: { fontSize:"15px", fontWeight:"700", color:T.text, margin:0 },
+   sub: { fontSize:"13.5px", color:T.textLight, margin:0, lineHeight:"1.55" },
+   secTitle: { fontSize:"16px", fontWeight:"700", color:T.text, margin:"0 0 13px" },
+-  pBar: { height:"6px", background:"#E5F7EF", borderRadius:"99px", overflow:"hidden" },
++  pBar: { height:"6px", background:T.border, borderRadius:"99px", overflow:"hidden" },
+   pFill: (p,c=T.g400) => ({ height:"100%", width:`${p}%`, background:`linear-gradient(90deg,${c},#34D399)`, borderRadius:"99px", transition:"width 0.8s ease" }),
+   badge: (c=T.g400,bg=T.g50) => ({ background:bg, color:c, padding:"3px 9px", borderRadius:"99px", fontSize:"11.5px", fontWeight:"600", display:"inline-flex", alignItems:"center", gap:"3px" }),
+   tag: (type) => {
+@@ -16347,7 +16382,7 @@
+ // ─── SHARED QUIZ ENGINE (used by all 4 game modes) ─────────────────────────
+ 
+ const MODE_META = {
+-  daily_challenge: { label: "Daily Challenge", icon: "📅", color: T.g600,  timed: false },
++  daily_challenge: { label: "Daily Challenge", icon: "📅", color: T.g600,  colorEnd: "var(--bv-t-g600-80, rgba(10, 92, 54, 0.8))", timed: false },
+   speed_quiz:      { label: "Speed Quiz",      icon: "⚡", color: T.amber, timed: true  },
+   topic_battle:    { label: "Topic Battle",    icon: "⚔️", color: T.purple,timed: false },
+   practice_arena:  { label: "Practice Arena",  icon: "🎯", color: T.blue,  timed: false },
+@@ -16721,7 +16756,7 @@
+         {Object.entries(MODE_META).map(([key, m]) => (
+           <button key={key} onClick={()=>openMode(key)}
+             style={{ textAlign:"left", padding:"20px", borderRadius:16, border:"none", cursor:"pointer",
+-              background:`linear-gradient(135deg, ${m.color}, ${m.color}CC)`, color:"#fff" }}>
++              background:`linear-gradient(135deg, ${m.color}, ${m.colorEnd || `${m.color}CC`})`, color:"#fff" }}>
+             <div style={{ fontSize:30, marginBottom:8 }}>{m.icon}</div>
+             <div style={{ fontSize:16, fontWeight:800 }}>{m.label}</div>
+             <div style={{ fontSize:12.5, opacity:0.9, marginTop:4 }}>
+@@ -20291,11 +20326,11 @@
+       </div>
+       <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "13px", marginBottom: "22px" }}>
+         {[
+-          { title: "PU Board Questions", count: counts.PU, icon: "📚", c: T.g600, bg: T.g50, key: "PU" },
++          { title: "PU Board Questions", count: counts.PU, icon: "📚", c: T.g600, borderIdle: "var(--bv-t-g600-13, #0A5C3622)", bg: T.g50, key: "PU" },
+           { title: "KCET Questions", count: counts.KCET, icon: "🎯", c: T.purple, bg: "#EDE9FE", key: "KCET" },
+           { title: "NEET Questions", count: counts.NEET, icon: "🏆", c: T.red, bg: "#FEF2F2", key: "NEET" },
+         ].map((c, i) => (
+-          <div key={i} onClick={() => setFilter(c.key)} style={{ background: c.bg, borderRadius: "16px", padding: "24px", border: `1.5px solid ${filter === c.key ? c.c : c.c + "22"}`, cursor: "pointer" }}>
++          <div key={i} onClick={() => setFilter(c.key)} style={{ background: c.bg, borderRadius: "16px", padding: "24px", border: `1.5px solid ${filter === c.key ? c.c : (c.borderIdle || (c.c + "22"))}`, cursor: "pointer" }}>
+             <span style={{ fontSize: "36px", display: "block", marginBottom: "12px" }}>{c.icon}</span>
+             <div style={{ fontSize: "24px", fontWeight: "800", color: c.c }}>{c.count}</div>
+             <div style={{ fontSize: "14px", fontWeight: "600", marginTop: "3px" }}>{c.title}</div>
+@@ -26488,7 +26523,8 @@
+       {/* Shell-level container only -- max width + centering. No extra
+           padding here: existing pages (S.page) already carry their own
+           padding, so adding more would double it. */}
+-      <div style={{ maxWidth: "1280px", margin: "0 auto", width: "100%", flex: 1 }}>
++      <div data-diagram-isolated={page === "diagrams" ? "true" : undefined}
++        style={{ maxWidth: "1280px", margin: "0 auto", width: "100%", flex: 1, ...(page === "diagrams" ? BV_LEGACY_RESET_VARS : {}) }}>
+         <ActivePage
+           page={page} chapter={chapter} syllabusLevel={syllabusLevel} user={user}
+           uiMode={uiMode} setUiMode={setUiMode} handleNav={handleNav}

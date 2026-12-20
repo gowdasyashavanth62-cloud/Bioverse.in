@@ -1,0 +1,39 @@
+[
+ {
+  "state": "landing|page-.*|chapter-.*|practice-.*|pyq-.*|quiz-.*|flashcards-.*|diagram-.*|ai-.*|profile.*|community-.*|test-running.*",
+  "path_prefix": "<FILL IN IN 3a: DOM path of the UI-2 sidebar header block>",
+  "width": [
+   1280,
+   1024,
+   768
+  ],
+  "reason": "3a: sidebar header: 🧬 BioVerse block replaced by the MY VIZZION logo; nav shifts by the logo row height"
+ },
+ {
+  "state": "landing|page-.*|chapter-.*|practice-.*|pyq-.*|quiz-.*|flashcards-.*|diagram-.*|ai-.*|profile.*|community-.*|test-running.*",
+  "path_prefix": "<FILL IN IN 3a: DOM path of the UI-2 topbar>",
+  "width": [
+   1280,
+   1024,
+   768
+  ],
+  "reason": "3a: logo removed from topbar right on desktop/tablet (restores original topbar)"
+ },
+ {
+  "state": "landing|page-.*|chapter-.*|practice-.*|pyq-.*|quiz-.*|flashcards-.*|diagram-.*|ai-.*|profile.*|community-.*|test-running.*",
+  "path_prefix": "<FILL IN IN 3a: DOM path of the UI-2 topbar>",
+  "width": [
+   390,
+   360
+  ],
+  "reason": "3a: mobile topbar: logo first; ✕ drawer control retained"
+ },
+ {
+  "state": "page-question-bank|chapter-questions.*|practice-.*",
+  "width": [
+   390,
+   360
+  ],
+  "reason": "3f only: Practice count-card grid becomes responsive (do NOT use before 3f)"
+ }
+]

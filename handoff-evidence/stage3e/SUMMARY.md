@@ -1,0 +1,27 @@
+# Stage 3e Evidence Summary
+
+- **Source file:** `Bioverse.in-main/src/App.jsx` (SHA-256 `80daa8a0bd97d69ff15368b4378ff1b1f15b151a3e02020441416e702cf258a9`)
+- **Reconciled component count (20 distinct component functions):**
+  - **8 browser-reachable components/sub-components:** `AITutor` (4 sub-tabs: `chat`, `notes`, `questions`, `test`), `AITestCreator` (inside `AITutor` `test`), `ProgressView`, `ProfileView`, plus 4 Virtual Lab chrome sub-components (`ControlBar`, `GuidedLearningCard`, `Biology3DViewer`, `Visualizer`).
+  - **12 unreachable UI-1 parent pages (ALL 12 unit-rendered inside `BioVisionShell`):** `AIDashboard`, `Achievements`, `StudyPlanner`, `KcetAnalyzer`, `NeetAnalyzer`, `LeaderboardView`, `WeeklyChallenges`, `CommunityForum`, `MemoryGame`, `QuickRevision`, `LiveClasses`, `RewardsStore`.
+- **Minor deviation noted:** Applied `minWidth: "var(--bv-ai-minw, auto)"` to **5** `AITutor` elements (4 planned: `L24027`, `L24029`, `L24065`, `L24079`, plus the suggestions sidebar column `L24090` for narrow-screen safety). UI-1 sets `--bv-ai-minw: "0"`; `BV_LEGACY_RESET_VARS` and UI-2 keep `"auto"`.
+- **CSS-variable & static check (`static-verification.json`):**
+  - `BV_CSS_VARS`: **`124`** entries; `BV_LEGACY_RESET_VARS`: **`124`** entries (`missingInReset: []`, `extraInReset: []`).
+  - All **6** Virtual Lab `${T.g400}55/66` alpha-concat shadow expressions preserved (`L9770, 9776, 10411, 15597, 15603, 15680`).
+  - All **10** static Stage 3e colour pairings pass WCAG AA (`5.016:1`–`18.410:1`).
+- **Focused unit tests (`6/6` files, `96/96` tests PASS):**
+  - `aiTutorResponsive.test.jsx` (`4/4`)
+  - `diagramEngineFrozen.test.jsx` (`6/6` — all 124 `--bv-*` vars reset/pinned + frozen SHA-256 locks)
+  - `aiTutorClientAuth.test.jsx` (`10/10`)
+  - `uiMode.test.jsx` (`21/21`)
+  - `myvizzionLogo.test.jsx` (`20/20`)
+  - `bioVizzionShellDesign.test.jsx` (`35/35` — incl. **ALL 12 unreachable UI-1 pages** unit-rendered inside `BioVisionShell`, confirming `8` nav buttons / no added nav, + `CurrentShell` omits all Stage 3e vars + `6` Virtual Lab alpha-concat sites preserved).
+- **Production build (`build-result-stage3e.txt`):** **PASS** (`built in 9.61s`, PWA precache `16 entries`, `4097.45 KiB`).
+- **Frozen hashes & logo (`hash-verification.txt`):** `diagram_engine` (`L17311–20266`, `97e05ddd…`), `DIAGRAM_DATA` (`L106–923`, `7ff4a81d…`), `normalizeDiagram` (`L931–951`, `1c928d68…`), logo (`efa35b306e8e2ecc192e84cb484061a203283c9b4430ca8ea0d02a79f0a4716e`) — **all UNCHANGED**.
+- **Live browser verification (`targeted-browser-checks.json`, system Google Chrome `160.0.8195.44` via Playwright `channel="chrome"`):**
+  - *Environment note:* Playwright's bundled unsigned binaries (`chromium_headless_shell-1260` and `chromium-1260`) failed with Windows `BrowserType.launch: spawn UNKNOWN`. System-installed `Google Chrome` (`C:\Program Files\Google\Chrome\Application\chrome.exe`) launched cleanly without modifying any OS or security policy.
+  - **UI-1 `AITutor` overflow (`20/20` combinations = `0px`!):** `chat`, `notes`, `question`, and `test` tabs all measured **`0px` overflow** at `1280`, `1024`, `768`, `390`, and `360px` (down from Stage 3c `chat`: `+118@1024`, `+58@768`, `+436@390`, `+466@360`). `ProgressView` and `ProfileView` = `0px` at `1280/768/390/360px`.
+  - **UI-1 rendered styles:** `AI Coach Says` charcoal gradient + `2px solid rgb(255, 140, 0)`, active tab & `Send ↑` orange/charcoal (`rgb(18, 20, 26)` on `rgb(255, 140, 0)`), `ProfileView` selected mode warm ivory/orange (`rgb(255, 241, 220)` / `rgb(255, 140, 0)`).
+  - **UI-2 legacy preserved:** no `[data-ui="biovizzion"]` root; legacy purple gradients/chips intact on `AITutor` coach card, `AIDashboard` banner, `CommunityForum` tags, `MemoryGame` moves stat, and `RewardsStore` Content chip; `ProfileView` selected mode legacy green (`rgb(236, 253, 245)` / `rgb(10, 92, 54)`); `AITutor` `@1280` baseline overflow (`148px`) untouched.
+  - **Live `DiagramCenter` reset (`27/27` new Stage 3e vars):** `h1Color: rgb(13, 31, 23)`; all `27` Stage 3e variables (incl. `--bv-ai-minw: "auto"`) reset to exact legacy fallback values inside `[data-diagram-isolated="true"]`.
+  - **Console/page errors:** `0`.

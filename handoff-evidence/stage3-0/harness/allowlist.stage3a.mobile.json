@@ -1,0 +1,7 @@
+[
+ {"kind":"height_follows_dy","path_exact":["root","root/div[0]","root/div[0]/div[1]"],"ref":"root/div[0]/div[1]","scroll_normalised":true,"width":[390,360],"reason":"3a: page/column height = content height; changes only by the topbar height difference"},
+ {"kind":"structure","path_prefix":"root/div[0]/div[0]/div[0]","width":[390,360],"reason":"3a: UI-2 drawer header: BioVerse block removed, only the standalone close button remains"},
+ {"kind":"dy","path_prefix":"root/div[0]/div[0]","bottom_fixed_ok":true,"width":[390,360],"reason":"3a: drawer content below the header moves up by the header height difference"},
+ {"kind":"structure","path_prefix":"root/div[0]/div[1]/div[0]","width":[390,360],"reason":"3a: phone topbar: logo moves from the right/second position to the first (top-left); sibling indices shift, so this subtree is verified by unit tests + screenshots + measurements instead of path-matched styles"},
+ {"kind":"dy","path_prefix":"root/div[0]/div[1]","scroll_normalised":true,"ignore_text_pattern":"\\d{1,2}:\\d{2}","width":[390,360],"reason":"3a: page content shifts by the topbar height difference (if any); countdown text is time-dependent"}
+]

@@ -1,0 +1,95 @@
+
+ RUN  v1.6.0 /home/claude/audit/Bioverse.in-main
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/syllabusCms.test.jsx  (49 tests) 5699ms
+ ✓ test-src/prokaryoticCellExam.test.jsx  (36 tests) 8747ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/prokaryoticCellMismatch.test.jsx  (29 tests) 4975ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/prokaryoticCellIdentify.test.jsx  (29 tests) 9077ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/plantLeafExam.test.jsx  (31 tests) 5332ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/prokaryoticCellLabel.test.jsx  (22 tests) 3526ms
+ ✓ test-src/plantLeafIdentify.test.jsx  (27 tests) 9460ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/plantLeafMismatch.test.jsx  (26 tests) 5083ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | test-src/step5bQuestionAccess.test.jsx > Step 5B — QuestionsView (student Question Bank) > loads from the answer-free view + chapters, never getAllQuestions, and reveals through the RPC
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace the shorthand with separate values.
+    at div
+    at QuestionsView (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:36457:37)
+
+ ✓ test-src/step5bQuestionAccess.test.jsx  (18 tests) 1671ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/prokaryoticCellExplore.test.jsx  (23 tests) 2730ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/plantLeafLabel.test.jsx  (22 tests) 4301ms
+ ✓ test-src/plantLeafImportantPoints.test.jsx  (20 tests) 2963ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/step10Validation.test.jsx  (15 tests) 4745ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/step8Integration.test.jsx  (13 tests) 4121ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/plantLeafExplore.test.jsx  (22 tests) 2281ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/teacherRemoval.test.jsx  (13 tests) 2448ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/uiMode.test.jsx  (21 tests) 1528ms
+ ✓ test-src/prokaryoticCellFoundation.test.jsx  (19 tests) 113ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/pwaInstall.test.jsx  (14 tests) 289ms
+ ✓ test-src/plantLeafFoundation.test.jsx  (17 tests) 164ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/premiumRemoval.test.jsx  (7 tests) 729ms
+
+ Test Files  21 passed (21)
+      Tests  473 passed (473)
+   Start at  06:51:45
+   Duration  123.94s (transform 5.45s, setup 2.19s, collect 18.43s, tests 79.98s, environment 15.88s, prepare 2.90s)
+

@@ -1,0 +1,131 @@
+﻿
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.0[39m [90mC:/Users/yasha/OneDrive/Desktop/BIOVIZZION(Antigravity)/BIOVERSE_handoff_stage3a/Bioverse.in-main[39m
+
+node.exe : [90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bio
+verse.in-main\node_modules\three\build\three.module.js:54145:11[22m[39m
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([90mstderr[2m...45:11[22m[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | test-src/step5bQuestionAccess.test.jsx[2m > [22m[2mStep 5B — QuestionsView (student Question 
+Bank)[2m > [22m[2mloads from the answer-free view + chapters, never getAllQuestions, and reveals through the 
+RPC[22m[39m
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead 
+to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace 
+the shorthand with separate values.
+    at div
+    at QuestionsView (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main
+\test-src\AppUnderTest.jsx:36527:37)
+
+ [32m✓[39m test-src/step5bQuestionAccess.test.jsx [2m ([22m[2m18 tests[22m[2m)[22m[33m 2562[2mms[22m[39m
+ [32m✓[39m test-src/prokaryoticCellExplore.test.jsx [2m ([22m[2m23 tests[22m[2m)[22m[33m 3747[2mms[22m[39m
+ [32m✓[39m test-src/prokaryoticCellLabel.test.jsx [2m ([22m[2m22 tests[22m[2m)[22m[33m 6232[2mms[22m[39m
+ [32m✓[39m test-src/prokaryoticCellMismatch.test.jsx [2m ([22m[2m29 tests[22m[2m)[22m[33m 8258[2mms[22m[39m
+ [32m✓[39m test-src/plantLeafMismatch.test.jsx [2m ([22m[2m26 tests[22m[2m)[22m[33m 8281[2mms[22m[39m
+ [32m✓[39m test-src/plantLeafExam.test.jsx [2m ([22m[2m31 tests[22m[2m)[22m[33m 9183[2mms[22m[39m
+ [32m✓[39m test-src/plantCellMismatch.test.jsx [2m ([22m[2m26 tests[22m[2m)[22m[33m 9740[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/prokaryoticCellExam.test.jsx [2m ([22m[2m36 tests[22m[2m)[22m[33m 13254[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/plantLeafIdentify.test.jsx [2m ([22m[2m27 tests[22m[2m)[22m[33m 15288[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/syllabusCms.test.jsx [2m ([22m[2m49 tests[22m[2m)[22m[33m 15640[2mms[22m[39m
+ [32m✓[39m test-src/plantLeafImportantPoints.test.jsx [2m ([22m[2m20 tests[22m[2m)[22m[33m 5589[2mms[22m[39m
+ [32m✓[39m test-src/plantLeafExplore.test.jsx [2m ([22m[2m22 tests[22m[2m)[22m[33m 3209[2mms[22m[39m
+ [32m✓[39m test-src/plantLeafLabel.test.jsx [2m ([22m[2m22 tests[22m[2m)[22m[33m 7870[2mms[22m[39m
+ [32m✓[39m test-src/prokaryoticCellIdentify.test.jsx [2m ([22m[2m29 tests[22m[2m)[22m[33m 17942[2mms[22m[39m
+ [32m✓[39m test-src/uiMode.test.jsx [2m ([22m[2m21 tests[22m[2m)[22m[33m 2346[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/step10Validation.test.jsx [2m ([22m[2m15 tests[22m[2m)[22m[33m 6625[2mms[22m[39m
+ [32m✓[39m test-src/step8Integration.test.jsx [2m ([22m[2m13 tests[22m[2m)[22m[33m 5648[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/prokaryoticCellFoundation.test.jsx [2m ([22m[2m19 tests[22m[2m)[22m[90m 206[2mms[22m[39m
+ [32m✓[39m test-src/teacherRemoval.test.jsx [2m ([22m[2m13 tests[22m[2m)[22m[33m 4644[2mms[22m[39m
+ [32m✓[39m test-src/pwaInstall.test.jsx [2m ([22m[2m14 tests[22m[2m)[22m[33m 444[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/plantLeafFoundation.test.jsx [2m ([22m[2m17 tests[22m[2m)[22m[90m 120[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/premiumRemoval.test.jsx [2m ([22m[2m7 tests[22m[2m)[22m[33m 467[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m22 passed[39m[22m[90m (22)[39m
+[2m      Tests [22m [1m[32m499 passed[39m[22m[90m (499)[39m
+[2m   Start at [22m 14:36:36
+[2m   Duration [22m 29.74s[2m (transform 4.06s, setup 7.68s, collect 61.46s, tests 147.29s, environment 63.24s, prepare 8.73s)[22m
+

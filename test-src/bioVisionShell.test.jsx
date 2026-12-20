@@ -331,7 +331,7 @@ describe("App() -- shell selection integration", () => {
     await screen.findByRole("navigation", { name: "Main navigation" });
 
     fireEvent.click(screen.getByRole("button", { name: "Profile" }));
-    fireEvent.click(await screen.findByRole("button", { name: /Current BioVerse UI/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /BioVizzion-style UI-2/ }));
 
     await screen.findByText("BioVerse · Karnataka PU Biology");
     expect(screen.queryByRole("navigation", { name: "Main navigation" })).not.toBeInTheDocument();

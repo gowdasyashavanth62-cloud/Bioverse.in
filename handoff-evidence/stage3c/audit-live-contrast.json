@@ -1,0 +1,1542 @@
+{
+  "perPage": {
+    "Home": {
+      "textNodes": 68,
+      "solidBelowAA": 1,
+      "gradientTextNodes": 5
+    },
+    "Chapters": {
+      "textNodes": 26,
+      "solidBelowAA": 1,
+      "gradientTextNodes": 2
+    },
+    "Practice": {
+      "textNodes": 117,
+      "solidBelowAA": 13,
+      "gradientTextNodes": 0
+    },
+    "PYQ's": {
+      "textNodes": 80,
+      "solidBelowAA": 10,
+      "gradientTextNodes": 0
+    },
+    "Flashcards": {
+      "textNodes": 45,
+      "solidBelowAA": 3,
+      "gradientTextNodes": 4
+    },
+    "Quiz": {
+      "textNodes": 63,
+      "solidBelowAA": 1,
+      "gradientTextNodes": 8
+    },
+    "Progress": {
+      "textNodes": 45,
+      "solidBelowAA": 3,
+      "gradientTextNodes": 0
+    },
+    "Profile": {
+      "textNodes": 65,
+      "solidBelowAA": 2,
+      "gradientTextNodes": 1
+    }
+  },
+  "uniqueSolidPairs": 50,
+  "uniqueSolidPass": 41,
+  "uniqueSolidFail": [
+    {
+      "text": "0",
+      "tag": "div",
+      "fg": "rgb(245, 158, 11)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "20px",
+      "fontWeight": "800",
+      "isLarge": true,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Flashcards"
+      ],
+      "contrastRatio": 2.148,
+      "required": 3.0,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "67",
+      "tag": "div",
+      "fg": "rgb(245, 158, 11)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "15px",
+      "fontWeight": "800",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Progress",
+        "Profile"
+      ],
+      "contrastRatio": 2.148,
+      "required": 4.5,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "Showing",
+      "tag": "span",
+      "fg": "rgb(16, 185, 129)",
+      "bg": "rgb(236, 253, 245)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11.5px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "PYQ's"
+      ],
+      "contrastRatio": 2.408,
+      "required": 4.5,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "0",
+      "tag": "div",
+      "fg": "rgb(16, 185, 129)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "20px",
+      "fontWeight": "800",
+      "isLarge": true,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Flashcards"
+      ],
+      "contrastRatio": 2.537,
+      "required": 3.0,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "Medium",
+      "tag": "span",
+      "fg": "rgb(217, 119, 6)",
+      "bg": "rgb(254, 243, 199)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11.5px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice",
+        "PYQ's"
+      ],
+      "contrastRatio": 2.861,
+      "required": 4.5,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "T",
+      "tag": "button",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(22, 163, 74)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": true,
+      "inFooter": false,
+      "pages": [
+        "Home",
+        "Chapters",
+        "Practice",
+        "PYQ's",
+        "Flashcards",
+        "Quiz",
+        "Progress",
+        "Profile"
+      ],
+      "contrastRatio": 3.296,
+      "required": 4.5,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "Easy",
+      "tag": "span",
+      "fg": "rgb(5, 150, 105)",
+      "bg": "rgb(236, 253, 245)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11.5px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice",
+        "PYQ's"
+      ],
+      "contrastRatio": 3.577,
+      "required": 4.5,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "KCET",
+      "tag": "span",
+      "fg": "rgb(99, 102, 241)",
+      "bg": "rgb(238, 242, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11.5px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice",
+        "PYQ's"
+      ],
+      "contrastRatio": 3.995,
+      "required": 4.5,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "Hard",
+      "tag": "span",
+      "fg": "rgb(220, 38, 38)",
+      "bg": "rgb(254, 242, 242)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11.5px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice"
+      ],
+      "contrastRatio": 4.415,
+      "required": 4.5,
+      "passesAA": false,
+      "status": "FAIL"
+    }
+  ],
+  "uniqueGradientPairs": [
+    {
+      "text": "Biology Explorer",
+      "tag": "div",
+      "fg": "rgb(37, 99, 235)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gradient": true,
+      "bgImage": "linear-gradient(135deg, rgb(239, 246, 255), rgb(255, 255, 255))",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Home"
+      ],
+      "contrastRatio": null,
+      "status": "GRADIENT_MANUAL"
+    },
+    {
+      "text": "250",
+      "tag": "div",
+      "fg": "rgb(82, 87, 99)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gradient": true,
+      "bgImage": "linear-gradient(135deg, rgb(239, 246, 255), rgb(255, 255, 255))",
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Home"
+      ],
+      "contrastRatio": null,
+      "status": "GRADIENT_MANUAL"
+    },
+    {
+      "text": "1",
+      "tag": "div",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gradient": true,
+      "bgImage": "linear-gradient(135deg, rgb(10, 92, 54), rgb(16, 185, 129))",
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Chapters"
+      ],
+      "contrastRatio": null,
+      "status": "GRADIENT_MANUAL"
+    },
+    {
+      "text": "QUESTION \u2014 tap to reveal",
+      "tag": "div",
+      "fg": "rgba(255, 255, 255, 0.5)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gradient": true,
+      "bgImage": "linear-gradient(135deg, rgb(30, 32, 40), rgb(18, 20, 26))",
+      "fontSize": "13px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Flashcards"
+      ],
+      "contrastRatio": null,
+      "status": "GRADIENT_MANUAL"
+    },
+    {
+      "text": "What is the powerhouse of the cell?",
+      "tag": "div",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gradient": true,
+      "bgImage": "linear-gradient(135deg, rgb(30, 32, 40), rgb(18, 20, 26))",
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Flashcards"
+      ],
+      "contrastRatio": null,
+      "status": "GRADIENT_MANUAL"
+    },
+    {
+      "text": "\ud83d\udc46 Tap to flip",
+      "tag": "div",
+      "fg": "rgba(255, 255, 255, 0.4)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gradient": true,
+      "bgImage": "linear-gradient(135deg, rgb(30, 32, 40), rgb(18, 20, 26))",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Flashcards"
+      ],
+      "contrastRatio": null,
+      "status": "GRADIENT_MANUAL"
+    },
+    {
+      "text": "Next \u2192",
+      "tag": "button",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gradient": true,
+      "bgImage": "linear-gradient(135deg, rgb(21, 128, 61), rgb(16, 185, 129))",
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Flashcards"
+      ],
+      "contrastRatio": null,
+      "status": "GRADIENT_MANUAL"
+    },
+    {
+      "text": "Daily Challenge",
+      "tag": "div",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gradient": true,
+      "bgImage": "linear-gradient(135deg, rgb(21, 128, 61), rgba(21, 128, 61, 0.8))",
+      "fontSize": "16px",
+      "fontWeight": "800",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Quiz"
+      ],
+      "contrastRatio": null,
+      "status": "GRADIENT_MANUAL"
+    },
+    {
+      "text": "Speed Quiz",
+      "tag": "div",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gradient": true,
+      "bgImage": "linear-gradient(135deg, rgb(217, 119, 6), rgba(217, 119, 6, 0.8))",
+      "fontSize": "16px",
+      "fontWeight": "800",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Quiz"
+      ],
+      "contrastRatio": null,
+      "status": "GRADIENT_MANUAL"
+    },
+    {
+      "text": "Topic Battle",
+      "tag": "div",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gradient": true,
+      "bgImage": "linear-gradient(135deg, rgb(124, 58, 237), rgba(124, 58, 237, 0.8))",
+      "fontSize": "16px",
+      "fontWeight": "800",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Quiz"
+      ],
+      "contrastRatio": null,
+      "status": "GRADIENT_MANUAL"
+    },
+    {
+      "text": "Practice Arena",
+      "tag": "div",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gradient": true,
+      "bgImage": "linear-gradient(135deg, rgb(37, 99, 235), rgba(37, 99, 235, 0.8))",
+      "fontSize": "16px",
+      "fontWeight": "800",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Quiz"
+      ],
+      "contrastRatio": null,
+      "status": "GRADIENT_MANUAL"
+    },
+    {
+      "text": "T",
+      "tag": "div",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "gradient": true,
+      "bgImage": "linear-gradient(135deg, rgb(21, 128, 61), rgb(16, 185, 129))",
+      "fontSize": "32px",
+      "fontWeight": "800",
+      "isLarge": true,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Profile"
+      ],
+      "contrastRatio": null,
+      "status": "GRADIENT_MANUAL"
+    }
+  ],
+  "allSolidPairs": [
+    {
+      "text": "0",
+      "tag": "div",
+      "fg": "rgb(245, 158, 11)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "20px",
+      "fontWeight": "800",
+      "isLarge": true,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Flashcards"
+      ],
+      "contrastRatio": 2.148,
+      "required": 3.0,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "67",
+      "tag": "div",
+      "fg": "rgb(245, 158, 11)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "15px",
+      "fontWeight": "800",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Progress",
+        "Profile"
+      ],
+      "contrastRatio": 2.148,
+      "required": 4.5,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "Showing",
+      "tag": "span",
+      "fg": "rgb(16, 185, 129)",
+      "bg": "rgb(236, 253, 245)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11.5px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "PYQ's"
+      ],
+      "contrastRatio": 2.408,
+      "required": 4.5,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "0",
+      "tag": "div",
+      "fg": "rgb(16, 185, 129)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "20px",
+      "fontWeight": "800",
+      "isLarge": true,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Flashcards"
+      ],
+      "contrastRatio": 2.537,
+      "required": 3.0,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "Medium",
+      "tag": "span",
+      "fg": "rgb(217, 119, 6)",
+      "bg": "rgb(254, 243, 199)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11.5px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice",
+        "PYQ's"
+      ],
+      "contrastRatio": 2.861,
+      "required": 4.5,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "T",
+      "tag": "button",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(22, 163, 74)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": true,
+      "inFooter": false,
+      "pages": [
+        "Home",
+        "Chapters",
+        "Practice",
+        "PYQ's",
+        "Flashcards",
+        "Quiz",
+        "Progress",
+        "Profile"
+      ],
+      "contrastRatio": 3.296,
+      "required": 4.5,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "Easy",
+      "tag": "span",
+      "fg": "rgb(5, 150, 105)",
+      "bg": "rgb(236, 253, 245)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11.5px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice",
+        "PYQ's"
+      ],
+      "contrastRatio": 3.577,
+      "required": 4.5,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "KCET",
+      "tag": "span",
+      "fg": "rgb(99, 102, 241)",
+      "bg": "rgb(238, 242, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11.5px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice",
+        "PYQ's"
+      ],
+      "contrastRatio": 3.995,
+      "required": 4.5,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "Hard",
+      "tag": "span",
+      "fg": "rgb(220, 38, 38)",
+      "bg": "rgb(254, 242, 242)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11.5px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice"
+      ],
+      "contrastRatio": 4.415,
+      "required": 4.5,
+      "passesAA": false,
+      "status": "FAIL"
+    },
+    {
+      "text": "2",
+      "tag": "div",
+      "fg": "rgb(220, 38, 38)",
+      "bg": "rgb(254, 242, 242)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "24px",
+      "fontWeight": "800",
+      "isLarge": true,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice"
+      ],
+      "contrastRatio": 4.415,
+      "required": 3.0,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Biology Explorer",
+      "tag": "span",
+      "fg": "rgb(37, 99, 235)",
+      "bg": "rgb(239, 246, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11.5px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Profile"
+      ],
+      "contrastRatio": 4.749,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "2",
+      "tag": "div",
+      "fg": "rgb(21, 128, 61)",
+      "bg": "rgb(236, 253, 245)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "24px",
+      "fontWeight": "800",
+      "isLarge": true,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice"
+      ],
+      "contrastRatio": 4.761,
+      "required": 3.0,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "\u2713 Selected",
+      "tag": "span",
+      "fg": "rgb(21, 128, 61)",
+      "bg": "rgb(236, 253, 245)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Profile"
+      ],
+      "contrastRatio": 4.761,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "\u2713 Unlocked",
+      "tag": "div",
+      "fg": "rgb(21, 128, 61)",
+      "bg": "rgb(240, 253, 244)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Quiz",
+        "Profile"
+      ],
+      "contrastRatio": 4.791,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "2",
+      "tag": "div",
+      "fg": "rgb(124, 58, 237)",
+      "bg": "rgb(237, 233, 254)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "24px",
+      "fontWeight": "800",
+      "isLarge": true,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice"
+      ],
+      "contrastRatio": 4.8,
+      "required": 3.0,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "400+",
+      "tag": "div",
+      "fg": "rgb(124, 58, 237)",
+      "bg": "rgb(237, 233, 254)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "17px",
+      "fontWeight": "800",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "PYQ's"
+      ],
+      "contrastRatio": 4.8,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "500+",
+      "tag": "div",
+      "fg": "rgb(220, 38, 38)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "17px",
+      "fontWeight": "800",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "PYQ's"
+      ],
+      "contrastRatio": 4.829,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "All",
+      "tag": "button",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(21, 128, 61)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "12.5px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice",
+        "Flashcards"
+      ],
+      "contrastRatio": 5.016,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "300+",
+      "tag": "div",
+      "fg": "rgb(21, 128, 61)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "17px",
+      "fontWeight": "800",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "PYQ's",
+        "Quiz"
+      ],
+      "contrastRatio": 5.016,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "2,750",
+      "tag": "span",
+      "fg": "rgb(154, 75, 0)",
+      "bg": "rgb(255, 241, 220)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "12.5px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": true,
+      "inFooter": false,
+      "pages": [
+        "Home",
+        "Chapters",
+        "Practice",
+        "PYQ's",
+        "Flashcards",
+        "Quiz",
+        "Progress",
+        "Profile"
+      ],
+      "contrastRatio": 5.581,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "\u2190 Prev",
+      "tag": "button",
+      "fg": "rgb(154, 75, 0)",
+      "bg": "rgb(245, 243, 238)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Flashcards"
+      ],
+      "contrastRatio": 5.602,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "0",
+      "tag": "span",
+      "fg": "rgb(91, 97, 110)",
+      "bg": "rgb(245, 243, 238)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "12.5px",
+      "fontWeight": "400",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Flashcards"
+      ],
+      "contrastRatio": 5.603,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "2022",
+      "tag": "span",
+      "fg": "rgb(91, 97, 110)",
+      "bg": "rgb(243, 244, 246)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11.5px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "PYQ's",
+        "Flashcards",
+        "Quiz"
+      ],
+      "contrastRatio": 5.646,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "10",
+      "tag": "div",
+      "fg": "rgb(124, 58, 237)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "20px",
+      "fontWeight": "800",
+      "isLarge": true,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Flashcards"
+      ],
+      "contrastRatio": 5.699,
+      "required": 3.0,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Default",
+      "tag": "span",
+      "fg": "rgb(91, 97, 110)",
+      "bg": "rgb(236, 253, 245)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11px",
+      "fontWeight": "400",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Profile"
+      ],
+      "contrastRatio": 5.898,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Biology Explorer",
+      "tag": "div",
+      "fg": "rgb(91, 97, 110)",
+      "bg": "rgb(240, 253, 244)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Quiz",
+        "Profile"
+      ],
+      "contrastRatio": 5.936,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "A",
+      "tag": "span",
+      "fg": "rgb(91, 97, 110)",
+      "bg": "rgb(249, 250, 251)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "13.5px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice",
+        "PYQ's",
+        "Profile"
+      ],
+      "contrastRatio": 5.946,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Browse",
+      "tag": "span",
+      "fg": "rgb(154, 75, 0)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Home",
+        "Practice",
+        "PYQ's",
+        "Profile"
+      ],
+      "contrastRatio": 6.212,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Q",
+      "tag": "span",
+      "fg": "rgb(91, 97, 110)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "12.5px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice",
+        "PYQ's",
+        "Flashcards",
+        "Quiz",
+        "Progress",
+        "Profile"
+      ],
+      "contrastRatio": 6.213,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Biology Explorer",
+      "tag": "div",
+      "fg": "rgb(22, 101, 52)",
+      "bg": "rgb(232, 246, 236)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Home"
+      ],
+      "contrastRatio": 6.392,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Karnataka PU Biology, made visual \u2014 pick up wher",
+      "tag": "p",
+      "fg": "rgb(82, 87, 99)",
+      "bg": "rgb(245, 243, 238)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Home",
+        "Chapters",
+        "Practice",
+        "PYQ's",
+        "Flashcards",
+        "Quiz",
+        "Progress"
+      ],
+      "contrastRatio": 6.525,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "67",
+      "tag": "div",
+      "fg": "rgb(146, 64, 14)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "14px",
+      "fontWeight": "800",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Home"
+      ],
+      "contrastRatio": 7.09,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Study Streak",
+      "tag": "div",
+      "fg": "rgb(82, 87, 99)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11.5px",
+      "fontWeight": "400",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Home",
+        "Chapters",
+        "Profile"
+      ],
+      "contrastRatio": 7.236,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Home",
+      "tag": "button",
+      "fg": "rgb(18, 20, 26)",
+      "bg": "rgb(255, 140, 0)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "12.5px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": true,
+      "inFooter": false,
+      "pages": [
+        "Home",
+        "Chapters",
+        "Practice",
+        "PYQ's",
+        "Flashcards",
+        "Quiz",
+        "Progress",
+        "Profile"
+      ],
+      "contrastRatio": 7.893,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Karnataka PU \u00b7 KCET \u00b7 NEET",
+      "tag": "div",
+      "fg": "rgb(255, 140, 0)",
+      "bg": "rgb(18, 20, 26)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "11.5px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": true,
+      "pages": [
+        "Home",
+        "Chapters",
+        "Practice",
+        "PYQ's",
+        "Flashcards",
+        "Quiz",
+        "Progress",
+        "Profile"
+      ],
+      "contrastRatio": 7.893,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Chapters",
+      "tag": "button",
+      "fg": "rgba(245, 243, 238, 0.72)",
+      "bg": "rgb(18, 20, 26)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "12.5px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": true,
+      "inFooter": false,
+      "pages": [
+        "Home",
+        "Chapters",
+        "Practice",
+        "PYQ's",
+        "Flashcards",
+        "Quiz",
+        "Progress",
+        "Profile"
+      ],
+      "contrastRatio": 8.939,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Test Student",
+      "tag": "div",
+      "fg": "rgb(63, 67, 80)",
+      "bg": "rgb(249, 250, 251)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Profile"
+      ],
+      "contrastRatio": 9.434,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "PU",
+      "tag": "button",
+      "fg": "rgb(63, 67, 80)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "12.5px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice",
+        "PYQ's",
+        "Flashcards",
+        "Profile"
+      ],
+      "contrastRatio": 9.859,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "2750",
+      "tag": "div",
+      "fg": "rgb(39, 42, 51)",
+      "bg": "rgb(240, 253, 244)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Quiz"
+      ],
+      "contrastRatio": 13.691,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "2750",
+      "tag": "div",
+      "fg": "rgb(39, 42, 51)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "18px",
+      "fontWeight": "800",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Quiz"
+      ],
+      "contrastRatio": 14.332,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "KCET Questions",
+      "tag": "div",
+      "fg": "rgb(18, 20, 26)",
+      "bg": "rgb(237, 233, 254)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice",
+        "PYQ's"
+      ],
+      "contrastRatio": 15.506,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Welcome back,",
+      "tag": "h1",
+      "fg": "rgb(18, 20, 26)",
+      "bg": "rgb(245, 243, 238)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "28px",
+      "fontWeight": "800",
+      "isLarge": true,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Home",
+        "Chapters",
+        "Practice",
+        "PYQ's",
+        "Flashcards",
+        "Quiz",
+        "Progress",
+        "Profile"
+      ],
+      "contrastRatio": 16.602,
+      "required": 3.0,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Continue with your chapters",
+      "tag": "h2",
+      "fg": "rgb(18, 20, 26)",
+      "bg": "rgb(245, 243, 238)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Home",
+        "Progress"
+      ],
+      "contrastRatio": 16.602,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "7-Day Streak",
+      "tag": "div",
+      "fg": "rgb(18, 20, 26)",
+      "bg": "rgb(243, 244, 246)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "12.5px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Quiz"
+      ],
+      "contrastRatio": 16.728,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "NEET Questions",
+      "tag": "div",
+      "fg": "rgb(18, 20, 26)",
+      "bg": "rgb(254, 242, 242)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice"
+      ],
+      "contrastRatio": 16.829,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "PU Board Questions",
+      "tag": "div",
+      "fg": "rgb(18, 20, 26)",
+      "bg": "rgb(236, 253, 245)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice",
+        "Profile"
+      ],
+      "contrastRatio": 17.476,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "First Challenge",
+      "tag": "div",
+      "fg": "rgb(18, 20, 26)",
+      "bg": "rgb(240, 253, 244)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "12.5px",
+      "fontWeight": "700",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Quiz"
+      ],
+      "contrastRatio": 17.587,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Phenylalanine",
+      "tag": "div",
+      "fg": "rgb(18, 20, 26)",
+      "bg": "rgb(249, 250, 251)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "13.5px",
+      "fontWeight": "400",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Practice",
+        "PYQ's"
+      ],
+      "contrastRatio": 17.617,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "Take a Quiz",
+      "tag": "button",
+      "fg": "rgb(18, 20, 26)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "13.5px",
+      "fontWeight": "600",
+      "isLarge": false,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Home",
+        "Chapters",
+        "Practice",
+        "PYQ's",
+        "Quiz",
+        "Progress",
+        "Profile"
+      ],
+      "contrastRatio": 18.41,
+      "required": 4.5,
+      "passesAA": true,
+      "status": "PASS"
+    },
+    {
+      "text": "12 days",
+      "tag": "div",
+      "fg": "rgb(18, 20, 26)",
+      "bg": "rgb(255, 255, 255)",
+      "gradient": false,
+      "bgImage": null,
+      "fontSize": "22px",
+      "fontWeight": "800",
+      "isLarge": true,
+      "inHeader": false,
+      "inFooter": false,
+      "pages": [
+        "Home"
+      ],
+      "contrastRatio": 18.41,
+      "required": 3.0,
+      "passesAA": true,
+      "status": "PASS"
+    }
+  ]
+}

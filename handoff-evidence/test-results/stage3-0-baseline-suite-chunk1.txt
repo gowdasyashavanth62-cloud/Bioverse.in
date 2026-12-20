@@ -1,0 +1,320 @@
+
+ RUN  v1.6.0 /home/claude/audit/Bioverse.in-main
+
+ ✓ test-src/dicotStemExam.test.jsx  (62 tests) 8557ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dicotRootExam.test.jsx  (50 tests) 6075ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dicotLeafExam.test.jsx  (50 tests) 8087ms
+ ✓ test-src/dicotLeafMismatch.test.jsx  (31 tests) 8262ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dicotRootMismatch.test.jsx  (31 tests) 6333ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dicotLeafLabel.test.jsx  (30 tests) 6169ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dicotRootLabel.test.jsx  (30 tests) 4512ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dicotLeafIdentify.test.jsx  (30 tests) 12439ms
+ ✓ test-src/dicotRootIdentify.test.jsx  (30 tests) 9014ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | test-src/bioVisionShell.test.jsx > BioVision mobile navigation > BioVisionShell closes its own mobile drawer automatically whenever the page changes
+Dashboard load error: TypeError: Failed to parse URL from your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+    at node:internal/deps/undici/undici:15456:13
+    at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:17)
+    at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:15)
+    at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+    at async Promise.all (index 1)
+    at load (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:2390:24) {
+  [cause]: TypeError: Invalid URL: your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+      at new URLImpl (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL-impl.js:21:13)
+      at Object.exports.setup (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:56:16)
+      at new URL (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:114:22)
+      at new Request (node:internal/deps/undici/undici:10034:25)
+      at fetch (node:internal/deps/undici/undici:10763:25)
+      at fetch (node:internal/deps/undici/undici:15454:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:75:12)
+      at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:23)
+      at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:26)
+      at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+}
+
+stderr | test-src/bioVisionShell.test.jsx > BioVisionShell > renders the BioVision top nav and the shared ActivePage content, and does NOT render the Current shell's sidebar
+Dashboard load error: TypeError: Failed to parse URL from your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+    at node:internal/deps/undici/undici:15456:13
+    at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:17)
+    at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:15)
+    at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+    at async Promise.all (index 1)
+    at load (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:2390:24) {
+  [cause]: TypeError: Invalid URL: your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+      at new URLImpl (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL-impl.js:21:13)
+      at Object.exports.setup (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:56:16)
+      at new URL (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:114:22)
+      at new Request (node:internal/deps/undici/undici:10034:25)
+      at fetch (node:internal/deps/undici/undici:10763:25)
+      at fetch (node:internal/deps/undici/undici:15454:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:75:12)
+      at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:23)
+      at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:26)
+      at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+}
+
+stderr | test-src/bioVisionShell.test.jsx > BioVisionShell > shows the floating AI button except on the AI Tutor/AI Dashboard pages, matching existing behavior
+Dashboard load error: TypeError: Failed to parse URL from your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+    at node:internal/deps/undici/undici:15456:13
+    at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:17)
+    at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:15)
+    at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+    at async Promise.all (index 1)
+    at load (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:2390:24) {
+  [cause]: TypeError: Invalid URL: your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+      at new URLImpl (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL-impl.js:21:13)
+      at Object.exports.setup (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:56:16)
+      at new URL (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:114:22)
+      at new Request (node:internal/deps/undici/undici:10034:25)
+      at fetch (node:internal/deps/undici/undici:10763:25)
+      at fetch (node:internal/deps/undici/undici:15454:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:75:12)
+      at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:23)
+      at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:26)
+      at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+}
+
+stderr | test-src/bioVisionShell.test.jsx > CurrentShell -- unchanged rendered shell > still renders the existing topbar tagline and does NOT render BioVision's top nav
+Dashboard load error: TypeError: Failed to parse URL from your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+    at node:internal/deps/undici/undici:15456:13
+    at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:17)
+    at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:15)
+    at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+    at async Promise.all (index 1)
+    at load (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:2390:24) {
+  [cause]: TypeError: Invalid URL: your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+      at new URLImpl (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL-impl.js:21:13)
+      at Object.exports.setup (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:56:16)
+      at new URL (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:114:22)
+      at new Request (node:internal/deps/undici/undici:10034:25)
+      at fetch (node:internal/deps/undici/undici:10763:25)
+      at fetch (node:internal/deps/undici/undici:15454:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:75:12)
+      at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:23)
+      at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:26)
+      at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+}
+
+stderr | test-src/bioVisionShell.test.jsx > CurrentShell -- unchanged rendered shell > still calls setMode('admin') from the topbar gear, exactly as before
+Dashboard load error: TypeError: Failed to parse URL from your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+    at node:internal/deps/undici/undici:15456:13
+    at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:17)
+    at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:15)
+    at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+    at async Promise.all (index 1)
+    at load (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:2390:24) {
+  [cause]: TypeError: Invalid URL: your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+      at new URLImpl (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL-impl.js:21:13)
+      at Object.exports.setup (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:56:16)
+      at new URL (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:114:22)
+      at new Request (node:internal/deps/undici/undici:10034:25)
+      at fetch (node:internal/deps/undici/undici:10763:25)
+      at fetch (node:internal/deps/undici/undici:15454:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:75:12)
+      at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:23)
+      at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:26)
+      at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+}
+
+stderr | test-src/bioVisionShell.test.jsx > BioVisionShell -- responsive at named breakpoints > 390px: renders without horizontal overflow, nav stays usable (mobile hamburger vs desktop links)
+Dashboard load error: TypeError: Failed to parse URL from your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+    at node:internal/deps/undici/undici:15456:13
+    at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:17)
+    at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:15)
+    at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+    at async Promise.all (index 1)
+    at load (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:2390:24) {
+  [cause]: TypeError: Invalid URL: your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+      at new URLImpl (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL-impl.js:21:13)
+      at Object.exports.setup (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:56:16)
+      at new URL (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:114:22)
+      at new Request (node:internal/deps/undici/undici:10034:25)
+      at fetch (node:internal/deps/undici/undici:10763:25)
+      at fetch (node:internal/deps/undici/undici:15454:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:75:12)
+      at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:23)
+      at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:26)
+      at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+}
+
+stderr | test-src/bioVisionShell.test.jsx > BioVisionShell -- responsive at named breakpoints > 412px: renders without horizontal overflow, nav stays usable (mobile hamburger vs desktop links)
+Dashboard load error: TypeError: Failed to parse URL from your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+    at node:internal/deps/undici/undici:15456:13
+    at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:17)
+    at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:15)
+    at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+    at async Promise.all (index 1)
+    at load (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:2390:24) {
+  [cause]: TypeError: Invalid URL: your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+      at new URLImpl (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL-impl.js:21:13)
+      at Object.exports.setup (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:56:16)
+      at new URL (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:114:22)
+      at new Request (node:internal/deps/undici/undici:10034:25)
+      at fetch (node:internal/deps/undici/undici:10763:25)
+      at fetch (node:internal/deps/undici/undici:15454:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:75:12)
+      at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:23)
+      at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:26)
+      at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+}
+
+stderr | test-src/bioVisionShell.test.jsx > BioVisionShell -- responsive at named breakpoints > 1024px: renders without horizontal overflow, nav stays usable (mobile hamburger vs desktop links)
+Dashboard load error: TypeError: Failed to parse URL from your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+    at node:internal/deps/undici/undici:15456:13
+    at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:17)
+    at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:15)
+    at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+    at async Promise.all (index 1)
+    at load (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:2390:24) {
+  [cause]: TypeError: Invalid URL: your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+      at new URLImpl (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL-impl.js:21:13)
+      at Object.exports.setup (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:56:16)
+      at new URL (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:114:22)
+      at new Request (node:internal/deps/undici/undici:10034:25)
+      at fetch (node:internal/deps/undici/undici:10763:25)
+      at fetch (node:internal/deps/undici/undici:15454:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:75:12)
+      at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:23)
+      at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:26)
+      at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+}
+
+stderr | test-src/bioVisionShell.test.jsx > BioVisionShell -- responsive at named breakpoints > 1440px: renders without horizontal overflow, nav stays usable (mobile hamburger vs desktop links)
+Dashboard load error: TypeError: Failed to parse URL from your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+    at node:internal/deps/undici/undici:15456:13
+    at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:17)
+    at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:15)
+    at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+    at async Promise.all (index 1)
+    at load (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:2390:24) {
+  [cause]: TypeError: Invalid URL: your_supabase_project_url/rest/v1/units?order=order_number.asc&select=*,chapters(*)
+      at new URLImpl (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL-impl.js:21:13)
+      at Object.exports.setup (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:56:16)
+      at new URL (/home/claude/audit/Bioverse.in-main/node_modules/whatwg-url/lib/URL.js:114:22)
+      at new Request (node:internal/deps/undici/undici:10034:25)
+      at fetch (node:internal/deps/undici/undici:10763:25)
+      at fetch (node:internal/deps/undici/undici:15454:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:75:12)
+      at Object._safeFetch (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1320:23)
+      at Object._get (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1439:26)
+      at Object.getUnits (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:1556:18)
+}
+
+ ✓ test-src/bioVisionShell.test.jsx  (30 tests) 5841ms
+ ✓ test-src/diagramTouch.test.jsx  (45 tests) 2086ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/bioVisionHome.test.jsx  (29 tests) 2710ms
+ ✓ test-src/dicotLeafExplore.test.jsx  (22 tests) 3545ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dicotRootExplore.test.jsx  (22 tests) 2842ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dicotRootFoundation.test.jsx  (78 tests) 232ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/backNavigation.test.jsx  (19 tests) 4620ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | test-src/backNavigationSession.test.jsx > App-level Back behaviour (real App, mocked network) > log out then log in again: Back does not land on the earlier session's entries
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace the shorthand with separate values.
+    at div
+    at Dashboard (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:3825:22)
+    at ActivePage (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:50943:23)
+    at div
+    at div
+    at CurrentShell (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:51461:25)
+    at App (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:51871:27)
+
+stderr | test-src/backNavigationSession.test.jsx > App-level Back behaviour (real App, mocked network) > log out then log in again: Back does not land on the earlier session's entries
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace the shorthand with separate values.
+    at div
+    at Dashboard (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:3825:22)
+    at ActivePage (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:50943:23)
+    at div
+    at div
+    at CurrentShell (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:51461:25)
+    at App (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:51871:27)
+
+stderr | test-src/backNavigationSession.test.jsx > App-level Back behaviour (real App, mocked network) > admin mobile drawer: Back closes the drawer first and stays in the admin panel
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace the shorthand with separate values.
+    at div
+    at AdminDashboard (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:38546:27)
+    at div
+    at div
+    at AdminPanelFull (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:47526:27)
+    at App (/home/claude/audit/Bioverse.in-main/test-src/AppUnderTest.jsx:51871:27)
+
+ ✓ test-src/backNavigationSession.test.jsx  (7 tests) 4079ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dicotLeafFoundation.test.jsx  (12 tests) 484ms
+ ✓ test-src/bioVizzionShellDesign.test.jsx  (12 tests) 1980ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/contentHydration.test.jsx  (6 tests) 305ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/aiTutorClientAuth.test.jsx  (10 tests) 1180ms
+ ✓ test-src/diagramThumbnails.test.jsx  (3 tests) 984ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/aiTutorResponsive.test.jsx  (4 tests) 498ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/aiTutorEdgeSecurity.test.jsx  (45 tests) 112ms
+
+ Test Files  24 passed (24)
+      Tests  688 passed (688)
+   Start at  01:40:37
+   Duration  154.28s (transform 5.28s, setup 2.52s, collect 19.92s, tests 100.95s, environment 21.76s, prepare 3.72s)
+

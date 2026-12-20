@@ -1,0 +1,132 @@
+{
+  "UI-1": {
+    "questions_kcet_tag": {
+      "color": "rgb(154, 75, 0)",
+      "bg": "rgb(255, 241, 220)",
+      "ratio": 5.581,
+      "passesAA": true
+    },
+    "questions_qnum": {
+      "color": "rgb(154, 75, 0)",
+      "bg": "rgb(255, 241, 220)",
+      "ratio": 5.581,
+      "passesAA": true
+    },
+    "questions_stem_font": "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+    "questions_active_filter": {
+      "color": "rgb(18, 20, 26)",
+      "bg": "rgb(255, 140, 0)",
+      "ratio": 7.893,
+      "passesAA": true
+    },
+    "questions_grid_cols": "repeat(3, 1fr)",
+    "pyq_showing_badge": {
+      "color": "rgb(22, 101, 52)",
+      "bg": "rgb(232, 246, 236)",
+      "ratio": 6.392,
+      "passesAA": true
+    },
+    "pyq_qnum": {
+      "color": "rgb(154, 75, 0)",
+      "bg": "rgb(255, 241, 220)",
+      "ratio": 5.581,
+      "passesAA": true
+    },
+    "fc_browse_btn": {
+      "color": "rgb(18, 20, 26)",
+      "bg": "rgb(255, 140, 0)",
+      "ratio": 7.893,
+      "passesAA": true
+    },
+    "fc_hint": "rgb(0, 0, 0)",
+    "fc_next_btn": {
+      "color": "rgb(18, 20, 26)",
+      "bg": "rgb(255, 140, 0)",
+      "ratio": 7.893,
+      "passesAA": true
+    },
+    "fc_stat_known": {
+      "color": "rgb(22, 101, 52)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 7.13,
+      "passesAA": true
+    },
+    "gamehub_modes": {
+      "Daily Challenge": {
+        "bgImage": "linear-gradient(135deg, rgb(21, 128, 61), rgb(22, 101, 52))",
+        "border": "0px none rgb(255, 255, 255)"
+      },
+      "Speed Quiz": {
+        "bgImage": "linear-gradient(135deg, rgb(146, 64, 14), rgb(180, 83, 9))",
+        "border": "0px none rgb(255, 255, 255)"
+      },
+      "Topic Battle": {
+        "bgImage": "linear-gradient(135deg, rgb(18, 20, 26), rgb(39, 42, 51))",
+        "border": "2px solid rgb(255, 140, 0)"
+      },
+      "Practice Arena": {
+        "bgImage": "linear-gradient(135deg, rgb(37, 99, 235), rgba(37, 99, 235, 0.8))",
+        "border": "0px none rgb(255, 255, 255)"
+      }
+    },
+    "syllabus_unit_badge": {
+      "color": "rgb(255, 255, 255)",
+      "bg": "rgb(18, 20, 26)",
+      "ratio": 18.41,
+      "passesAA": true
+    },
+    "chapter_banner_bg": "linear-gradient(135deg, rgb(18, 20, 26), rgb(39, 42, 51))",
+    "chapter_active_tab": {
+      "color": "rgb(18, 20, 26)",
+      "bg": "rgb(255, 140, 0)",
+      "ratio": 7.893,
+      "passesAA": true
+    },
+    "diagram_iso": {
+      "h1Color": "rgb(13, 31, 23)",
+      "tagKcetBg": "#EEF2FF",
+      "qnumBg": "transparent",
+      "fcHint": "rgba(255,255,255,0.4)",
+      "modeTopicBg": "#7C3AED",
+      "modeSpeedBg": "#D97706",
+      "bannerBg": "linear-gradient(135deg,#0A5C36,#065F46)",
+      "tG60080": "rgba(10, 92, 54, 0.8)",
+      "serif": ""
+    }
+  },
+  "UI-2": {
+    "hasUi1Root": false,
+    "questions_kcet_tag": "rgb(99, 102, 241) / rgb(238, 242, 255)",
+    "questions_qnum": "rgb(156, 163, 175) / rgba(0, 0, 0, 0)",
+    "pyq_showing_badge": "rgb(5, 150, 105) / rgb(236, 253, 245)",
+    "notes_btn": "rgb(10, 92, 54) / rgb(240, 253, 244)",
+    "fc_hint": "rgb(0, 0, 0)",
+    "gamehub_topic_battle": "linear-gradient(135deg, rgb(124, 58, 237), rgba(124, 58, 237, 0.8))",
+    "gamehub_daily": "linear-gradient(135deg, rgb(10, 92, 54), rgba(10, 92, 54, 0.8))",
+    "gamehub_speed": "linear-gradient(135deg, rgb(217, 119, 6), rgba(217, 119, 6, 0.8))",
+    "tests_score_badge": "rgb(5, 150, 105) / rgb(236, 253, 245)"
+  },
+  "overflow": {
+    "UI1_practice_1280": 0,
+    "UI1_practice_768": 0,
+    "UI1_practice_390": 19,
+    "UI1_practice_360": 49,
+    "UI1_pyq_1280": 0,
+    "UI1_pyq_768": 0,
+    "UI1_pyq_390": 0,
+    "UI1_pyq_360": 0,
+    "UI1_flashcards_1280": 0,
+    "UI1_flashcards_768": 0,
+    "UI1_flashcards_390": 0,
+    "UI1_flashcards_360": 0,
+    "UI1_quiz_1280": 0,
+    "UI1_quiz_768": 0,
+    "UI1_quiz_390": 0,
+    "UI1_quiz_360": 0,
+    "UI1_chapter_1280": 0,
+    "UI1_chapter_768": 0,
+    "UI1_chapter_390": 0,
+    "UI1_chapter_360": 0
+  },
+  "errors": []
+}

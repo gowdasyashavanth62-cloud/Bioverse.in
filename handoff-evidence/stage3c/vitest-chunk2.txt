@@ -1,0 +1,135 @@
+﻿
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.0[39m [90mC:/Users/yasha/OneDrive/Desktop/BIOVIZZION(Antigravity)/BIOVERSE_handoff_stage3a/Bioverse.in-main[39m
+
+node.exe : [90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bio
+verse.in-main\node_modules\three\build\three.module.js:54145:11[22m[39m
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([90mstderr[2m...45:11[22m[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/dicotStemFoundation.test.jsx [2m ([22m[2m115 tests[22m[2m)[22m[33m 1022[2mms[22m[39m
+ [32m✓[39m test-src/dnaDoubleHelixLabel.test.jsx [2m ([22m[2m27 tests[22m[2m)[22m[33m 6749[2mms[22m[39m
+ [32m✓[39m test-src/dicotStemExplore.test.jsx [2m ([22m[2m29 tests[22m[2m)[22m[33m 7606[2mms[22m[39m
+ [32m✓[39m test-src/dnaDoubleHelixMismatch.test.jsx [2m ([22m[2m27 tests[22m[2m)[22m[33m 7779[2mms[22m[39m
+ [32m✓[39m test-src/dnaDoubleHelixExam.test.jsx [2m ([22m[2m31 tests[22m[2m)[22m[33m 7830[2mms[22m[39m
+ [32m✓[39m test-src/humanHeartExam.test.jsx [2m ([22m[2m21 tests[22m[2m)[22m[33m 7992[2mms[22m[39m
+ [32m✓[39m test-src/dnaDoubleHelixIdentify.test.jsx [2m ([22m[2m27 tests[22m[2m)[22m[33m 8643[2mms[22m[39m
+ [32m✓[39m test-src/dicotStemMismatch.test.jsx [2m ([22m[2m42 tests[22m[2m)[22m[33m 9669[2mms[22m[39m
+ [32m✓[39m test-src/dicotStemLabel.test.jsx [2m ([22m[2m32 tests[22m[2m)[22m[33m 10464[2mms[22m[39m
+ [32m✓[39m test-src/dicotStemIdentify.test.jsx [2m ([22m[2m36 tests[22m[2m)[22m[33m 11300[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/dnaDoubleHelixExplore.test.jsx [2m ([22m[2m27 tests[22m[2m)[22m[33m 3109[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/dnaDoubleHelixImportantPoints.test.jsx [2m ([22m[2m23 tests[22m[2m)[22m[33m 3650[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/humanHeart.test.jsx [2m ([22m[2m23 tests[22m[2m)[22m[33m 2067[2mms[22m[39m
+ [32m✓[39m test-src/flowerStructure.test.jsx [2m ([22m[2m15 tests[22m[2m)[22m[33m 1793[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/dicotStemImportantPoints.test.jsx [2m ([22m[2m29 tests[22m[2m)[22m[33m 5651[2mms[22m[39m
+ [32m✓[39m test-src/humanHeartLabel.test.jsx [2m ([22m[2m18 tests[22m[2m)[22m[33m 5071[2mms[22m[39m
+ [32m✓[39m test-src/ecosystemPyramid.test.jsx [2m ([22m[2m15 tests[22m[2m)[22m[33m 1754[2mms[22m[39m
+ [32m✓[39m test-src/examMode.test.jsx [2m ([22m[2m17 tests[22m[2m)[22m[33m 6180[2mms[22m[39m
+ [32m✓[39m test-src/humanHeartMismatch.test.jsx [2m ([22m[2m20 tests[22m[2m)[22m[33m 6354[2mms[22m[39m
+ [32m✓[39m test-src/dicotStemExam.test.jsx [2m ([22m[2m62 tests[22m[2m)[22m[33m 21050[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/dnaDoubleHelixFoundation.test.jsx [2m ([22m[2m22 tests[22m[2m)[22m[90m 249[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/humanHeartIdentify.test.jsx [2m ([22m[2m21 tests[22m[2m)[22m[33m 12516[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/humanHeartExplore.test.jsx [2m ([22m[2m13 tests[22m[2m)[22m[33m 1118[2mms[22m[39m
+ [32m✓[39m test-src/humanHeartImportantPoints.test.jsx [2m ([22m[2m15 tests[22m[2m)[22m[33m 1521[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m24 passed[39m[22m[90m (24)[39m
+[2m      Tests [22m [1m[32m707 passed[39m[22m[90m (707)[39m
+[2m   Start at [22m 14:34:33
+[2m   Duration [22m 34.25s[2m (transform 4.26s, setup 9.96s, collect 78.09s, tests 151.14s, environment 74.24s, prepare 9.61s)[22m
+
