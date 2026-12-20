@@ -1,0 +1,42 @@
+﻿backNavigation.test.jsx -- 10 sequential runs on unmodified Stage 3a vs 10 sequential runs on Stage 3b (Windows)
+Environment: PowerShell + npx vitest run (Vitest 1.6.0, jsdom 30.0.1)
+
+=== Unmodified Stage 3a (scratch/chk3a) ===
+Stage3a run 1/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3a run 2/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3a run 3/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3a run 4/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3a run 5/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3a run 6/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3a run 7/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3a run 8/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3a run 9/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3a run 10/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+
+=== Stage 3b (Bioverse.in-main) ===
+Stage3b run 1/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3b run 2/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3b run 3/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3b run 4/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3b run 5/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3b run 6/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3b run 7/10: PASS | Tests  19 passed (19)
+Stage3b run 8/10: PASS | Tests  19 passed (19)
+Stage3b run 9/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+Stage3b run 10/10: FAIL | Tests  1 failed | 18 passed (19) | FAIL  test-src/backNavigation.test.jsx > Back navigation -- overlays >
+
+TOTALS: Stage 3a = 0/10 PASS, 10/10 FAIL | Stage 3b = 2/10 PASS, 8/10 FAIL
+
+Verified exact failing test on unmodified Stage 3a (separate single run capturing full title):
+  FAIL test-src/backNavigation.test.jsx > Back navigation -- overlays > navigating while an overlay is open never leaves Back stuck on the closed overlay
+  AssertionError: expected 'notes|-|closed' to be 'dashboard|-|closed'
+  at test-src/backNavigation.test.jsx:91:34
+
+Identity checks:
+  chk3a/test-src/AppUnderTest.jsx sha256 = 78b6ce1da1676eb3... (matches BIOVERSE_handoff_stage3a.zip)
+  backNavigation.test.jsx sha256         = 92634a3f0cdbe7db... (identical in Stage 3a and Stage 3b)
+
+Classification (kept separate from backNavigationSession.test.jsx):
+  - backNavigationSession.test.jsx L46: REPRODUCED on unmodified Stage 3a (Windows, settle(60ms) < 4x 15.625ms timer ticks; expected 2 to be +0).
+  - backNavigation.test.jsx L91: REPRODUCED on unmodified Stage 3a (0/10 PASS on Stage 3a, 2/10 PASS on Stage 3b; intermittent on Windows due to settle(40ms) vs chained jsdom history.back() ticks; earlier passed 19/19 in two runs on Stage 3b). Not a Stage 3b regression.
+

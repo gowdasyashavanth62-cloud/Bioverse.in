@@ -1,0 +1,11 @@
+﻿Stage 3c comparison vs handoff-evidence/stage3b/candidate/ (same-OS Windows Chromium)
+Merged dumps: 445
+
+[UI-2 current — EMPTY allowlist] (exit=0)
+identical: 270 | with unexpected differences: 0 | baseline-skipped (not comparable): 0
+
+[UI-1 biovision — allowlist.stage3c.json] (exit=0)
+identical: 175 | with unexpected differences: 0 | baseline-skipped (not comparable): 0
+
+[Overflow & Console Errors — ALL 445 states]
+TOTAL_RECORDS=445 OVERFLOW_DIFFS=0 CONSOLE_ERRORS=0

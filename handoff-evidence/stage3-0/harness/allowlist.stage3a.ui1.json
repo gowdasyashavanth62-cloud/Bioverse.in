@@ -1,0 +1,46 @@
+[
+ {
+  "kind": "height_only",
+  "path_exact": [
+   "root",
+   "root/div[0]"
+  ],
+  "reason": "3a: the page is taller by the footer logo row",
+  "scroll_normalised": true
+ },
+ {
+  "kind": "height_only",
+  "path_exact": [
+   "root/div[0]/div[1]"
+  ],
+  "allow_y": true,
+  "ref": "root/div[0]/div[1]",
+  "scroll_normalised": true,
+  "reason": "3a: content column is flex-fill: its height follows the (taller) footer; its top follows the header height (header can be shorter once the brand block no longer pushes the nav onto a second row at ~1024px)"
+ },
+ {
+  "kind": "dy",
+  "path_prefix": "root/div[0]/div[1]",
+  "scroll_normalised": true,
+  "ignore_text_pattern": "\\d{1,2}:\\d{2}",
+  "reason": "3a: page content moves only by the header height change (uniform); countdown text is time-dependent"
+ },
+ {
+  "kind": "structure",
+  "path_prefix": "root/div[0]/div[0]/div[0]/div[0]",
+  "reason": "3a: header first item: BioVerse tile+wordmark replaced by the MY VIZZION logo"
+ },
+ {
+  "kind": "styles",
+  "path_prefix": "root/div[0]/div[0]",
+  "reason": "3a: header nav + right controls keep identical styles; the right-hand logo was removed so geometry/nodes may change; the right cluster uses margin-left:auto, whose resolved px value changes with the free space",
+  "ignore_props": [
+   "margin-left"
+  ]
+ },
+ {
+  "kind": "structure",
+  "path_prefix": "root/div[0]/footer",
+  "reason": "3a: footer: original logo on the charcoal band, BioVerse text removed"
+ }
+]

@@ -1,0 +1,6 @@
+Observed output of the production build on the Stage 3a code (command: npx vite build --outDir /tmp/dist_3a_final --emptyOutDir):
+  ✓ 628 modules transformed.
+  ✓ built in 11.42s
+  PWA precache 16 entries (4081.48 KiB)
+  SHA-256 of dist/brand/myvizzion-logo.png = efa35b306e8e2ecc192e84cb484061a203283c9b4430ca8ea0d02a79f0a4716e (identical to the source asset)
+The build was written to /tmp (the project's own dist/ was not used or modified). Transcribed from the session; the build itself was not re-run when packaging.

@@ -1,0 +1,206 @@
+{
+  "contrastChecks": {
+    "heroH1": {
+      "text": "Welcome back, Test \ud83d\udc4b",
+      "color": "rgb(18, 20, 26)",
+      "bg": "rgb(245, 243, 238)",
+      "fontSize": "28px",
+      "fontWeight": "800",
+      "contrastRatio": 16.602,
+      "passesAA": true
+    },
+    "heroSub": {
+      "text": "Karnataka PU Biology, made visual \u2014 pick",
+      "color": "rgb(82, 87, 99)",
+      "bg": "rgb(245, 243, 238)",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "contrastRatio": 6.525,
+      "passesAA": true
+    },
+    "primaryCta": {
+      "text": "Continue Learning \u2192",
+      "color": "rgb(18, 20, 26)",
+      "bg": "rgb(255, 140, 0)",
+      "fontSize": "13.5px",
+      "fontWeight": "800",
+      "contrastRatio": 7.893,
+      "passesAA": true
+    },
+    "secondaryCta": {
+      "text": "Take a Quiz",
+      "color": "rgb(18, 20, 26)",
+      "bg": "rgb(255, 255, 255)",
+      "fontSize": "13.5px",
+      "fontWeight": "600",
+      "contrastRatio": 18.41,
+      "passesAA": true
+    },
+    "xpBadge": {
+      "text": "\u26a1 2,750 XP",
+      "color": "rgb(154, 75, 0)",
+      "bg": "rgb(255, 241, 220)",
+      "fontSize": "12.5px",
+      "fontWeight": "700",
+      "contrastRatio": 5.581,
+      "passesAA": true
+    },
+    "quickActionLink": {
+      "text": "Browse \u2192",
+      "color": "rgb(154, 75, 0)",
+      "bg": "rgb(255, 255, 255)",
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "contrastRatio": 6.212,
+      "passesAA": true
+    },
+    "footerTagline": {
+      "text": "Understand the method. Don\u2019t just memori",
+      "color": "rgba(245, 243, 238, 0.72)",
+      "bg": "rgb(18, 20, 26)",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "contrastRatio": 8.939,
+      "passesAA": true
+    },
+    "footerRight": {
+      "text": "Karnataka PU \u00b7 KCET \u00b7 NEET",
+      "color": "rgb(255, 140, 0)",
+      "bg": "rgb(18, 20, 26)",
+      "fontSize": "11.5px",
+      "fontWeight": "700",
+      "contrastRatio": 7.893,
+      "passesAA": true
+    },
+    "levelPill": {
+      "text": "\ud83d\udd2c Biology Explorer \u00b7 Level 3",
+      "color": "rgb(22, 101, 52)",
+      "bg": "rgb(232, 246, 236)",
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "contrastRatio": 6.392,
+      "passesAA": true
+    },
+    "floatingAiBtn": {
+      "backgroundImage": "linear-gradient(135deg, rgb(18, 20, 26), rgb(39, 42, 51))",
+      "border": "1px solid rgb(255, 140, 0)",
+      "boxShadow": "rgba(18, 20, 26, 0.35) 0px 6px 20px 0px"
+    }
+  },
+  "footerFloatingAIOverlap": {
+    "1280": {
+      "ok": true,
+      "btnRect": {
+        "l": 1194,
+        "r": 1252,
+        "t": 814,
+        "b": 872
+      },
+      "scrollOverflowPx": 0,
+      "hits": []
+    },
+    "1024": {
+      "ok": true,
+      "btnRect": {
+        "l": 938,
+        "r": 996,
+        "t": 814,
+        "b": 872
+      },
+      "scrollOverflowPx": 0,
+      "hits": []
+    },
+    "768": {
+      "ok": true,
+      "btnRect": {
+        "l": 682,
+        "r": 740,
+        "t": 814,
+        "b": 872
+      },
+      "scrollOverflowPx": 0,
+      "hits": []
+    },
+    "390": {
+      "ok": true,
+      "btnRect": {
+        "l": 304,
+        "r": 362,
+        "t": 758,
+        "b": 816
+      },
+      "scrollOverflowPx": 0,
+      "hits": []
+    },
+    "360": {
+      "ok": true,
+      "btnRect": {
+        "l": 274,
+        "r": 332,
+        "t": 758,
+        "b": 816
+      },
+      "scrollOverflowPx": 0,
+      "hits": []
+    }
+  },
+  "diagramIsolation": {
+    "rootVals": {
+      "--bv-orange": "#FF8C00",
+      "--bv-serif": "Georgia,'Times New Roman',Times,serif",
+      "--bv-t-g600": "#15803D",
+      "--bv-t-g900": "#12141A",
+      "--bv-t-border": "#E4DFD3",
+      "--bv-t-text": "#12141A",
+      "--bv-t-text-light": "#525763",
+      "--bv-t-text-faint": "#5B616E",
+      "--bv-role-primary-bg": "#FF8C00",
+      "--bv-role-primary-text": "#12141A",
+      "--bv-role-accent": "#FF8C00",
+      "--bv-role-accent-text": "#9A4B00",
+      "--bv-role-bio-green": "#166534",
+      "--bv-role-ai-accent": "#FF8C00",
+      "--bv-role-ai-shadow": "0 6px 20px rgba(18,20,26,0.35)",
+      "--bv-role-ai-ripple": "rgba(255,140,0,0.28)",
+      "--bv-ai-border": "1.5px solid #FF8C00",
+      "--bv-xp-bg": "#FFF1DC",
+      "--bv-xp-color": "#9A4B00",
+      "--bv-level4-bg": "#FFF1DC",
+      "--bv-level4-color": "#9A4B00"
+    },
+    "isoVals": {
+      "--bv-orange": "",
+      "--bv-serif": "",
+      "--bv-t-g600": "#0A5C36",
+      "--bv-t-g900": "#022C22",
+      "--bv-t-border": "#E5F7EF",
+      "--bv-t-text": "#0D1F17",
+      "--bv-t-text-light": "#6B7280",
+      "--bv-t-text-faint": "#9CA3AF",
+      "--bv-role-primary-bg": "linear-gradient(135deg,#0A5C36,#10B981)",
+      "--bv-role-primary-text": "#fff",
+      "--bv-role-accent": "#0A5C36",
+      "--bv-role-accent-text": "#0A5C36",
+      "--bv-role-bio-green": "#059669",
+      "--bv-role-ai-accent": "#7C3AED",
+      "--bv-role-ai-shadow": "0 6px 20px rgba(124,58,237,0.45)",
+      "--bv-role-ai-ripple": "rgba(124,58,237,0.2)",
+      "--bv-ai-border": "none",
+      "--bv-xp-bg": "#FEF3C7",
+      "--bv-xp-color": "#D97706",
+      "--bv-level4-bg": "#EDE9FE",
+      "--bv-level4-color": "#7C3AED"
+    },
+    "h1Color": "rgb(13, 31, 23)"
+  },
+  "uiModePersistence": {
+    "initial": "biovision",
+    "afterSwitchTo2": "current",
+    "afterReload2": "current",
+    "ui2Persisted": true,
+    "afterSwitchTo1": "biovision",
+    "afterReload1": "biovision",
+    "ui1Persisted": true
+  },
+  "consoleOrPageErrors": []
+}

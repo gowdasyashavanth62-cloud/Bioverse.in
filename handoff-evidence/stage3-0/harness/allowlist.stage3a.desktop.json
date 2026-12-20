@@ -1,0 +1,64 @@
+[
+ {
+  "kind": "height_follows_dy",
+  "path_exact": [
+   "root",
+   "root/div[0]",
+   "root/div[0]/div[1]"
+  ],
+  "ref": "root/div[0]/div[1]",
+  "width": [
+   1280,
+   1024,
+   768
+  ],
+  "reason": "3a: page/column height = content height; changes only by the topbar height difference",
+  "scroll_normalised": true
+ },
+ {
+  "kind": "structure",
+  "path_prefix": "root/div[0]/div[0]/div[0]",
+  "width": [
+   1280,
+   1024,
+   768
+  ],
+  "reason": "3a: UI-2 sidebar header: BioVerse block replaced by the MY VIZZION logo"
+ },
+ {
+  "kind": "dy",
+  "path_prefix": "root/div[0]/div[0]",
+  "width": [
+   1280,
+   1024,
+   768
+  ],
+  "reason": "3a: sidebar content below the header moves down by the header height difference",
+  "bottom_fixed_ok": true
+ },
+ {
+  "kind": "styles",
+  "path_prefix": "root/div[0]/div[1]/div[0]",
+  "width": [
+   1280,
+   1024,
+   768
+  ],
+  "reason": "3a: logo removed from the topbar; remaining topbar nodes keep identical styles (geometry may move); margin-right is 'auto' so its resolved px value grows by the removed logo width",
+  "ignore_props": [
+   "margin-right"
+  ]
+ },
+ {
+  "kind": "dy",
+  "path_prefix": "root/div[0]/div[1]",
+  "width": [
+   1280,
+   1024,
+   768
+  ],
+  "reason": "3a: page content shifts by the topbar height change (logo no longer in the topbar); countdown timer text (mm:ss) is time-dependent",
+  "scroll_normalised": true,
+  "ignore_text_pattern": "\\d{1,2}:\\d{2}"
+ }
+]

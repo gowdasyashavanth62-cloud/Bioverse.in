@@ -1,0 +1,430 @@
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.env' '--exclude=package-lock.json' -x '*.png' /tmp/orig/Bioverse.in-main/BIOVERSE_HANDOFF.md Bioverse.in-main/BIOVERSE_HANDOFF.md
+--- /tmp/orig/Bioverse.in-main/BIOVERSE_HANDOFF.md	2026-11-09 15:12:07.000000000 +0000
++++ Bioverse.in-main/BIOVERSE_HANDOFF.md	2026-12-06 14:47:02.057809777 +0000
+@@ -181,3 +181,18 @@
+ ## 14. Handoff rules
+ 
+ **This package is the current source-of-truth snapshot for continuing BioVerse development in another Claude session. The next session must inspect this package before making changes and must not assume older project versions (including the GitHub repository — see Section 12) are authoritative.**
++
++
++---
++
++## MY VIZZION redesign -- Patch 1 notes (logo, labels, known issues)
++
++**Logo asset (protected).** `public/brand/myvizzion-logo.png` is the original supplied file, copied byte-for-byte (PNG, 1220x1159, RGBA, 471,919 bytes, SHA-256 `efa35b306e8e2ecc192e84cb484061a203283c9b4430ca8ea0d02a79f0a4716e`). It must never be recreated, converted, re-encoded, cropped, recoloured or filtered. `test-src/myvizzionLogo.test.jsx` enforces the hash and dimensions. Changing the logo requires explicit approval and a matching hash update.
++
++**UI labels.** "BioVizzion-style UI" (default, mode `biovision`) and "BioVizzion-style UI-2" (mode `current`). Storage key `bioverse-ui-mode` and the mode values are unchanged.
++
++**Mobile header adjustments (approved).** UI 1 hides the "BioVerse" wordmark text on phones (icon stays). UI 2's topbar wraps its controls to a second row on phones so the logo keeps the top-right corner.
++
++**KNOWN ISSUE -- UI-2 horizontal overflow at 360px (open).** At a 360px viewport the UI-2 shell scrolls ~4px sideways (scrollWidth 364). Measured in Chromium: the header itself fits; the cause is the Dashboard page body (padding + grid min-widths) inside the UI-2 layout. This predates Patch 1 and is not yet fixed. UI 1 shows no overflow at 360/390/768/1280.
++
++**KNOWN ISSUE -- UI-2 "Daily" button** calls `handleNav("challenge")`, which has no matching page (pre-existing, untouched).
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.env' '--exclude=package-lock.json' -x '*.png' /tmp/orig/Bioverse.in-main/src/App.jsx Bioverse.in-main/src/App.jsx
+--- /tmp/orig/Bioverse.in-main/src/App.jsx	2026-11-09 15:12:07.000000000 +0000
++++ Bioverse.in-main/src/App.jsx	2026-12-06 02:56:12.026869868 +0000
+@@ -20676,8 +20676,8 @@
+             <div style={{ fontSize: "12px", color: T.textFaint, marginBottom: "13px" }}>Interface Style</div>
+             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+               {[
+-                { key: UI_MODES.BIOVISION, icon: "🧬", label: "BioVision-style UI", desc: "Default" },
+-                { key: UI_MODES.CURRENT, icon: "🟢", label: "Current BioVerse UI", desc: null },
++                { key: UI_MODES.BIOVISION, icon: "🧬", label: "BioVizzion-style UI", desc: "Default" },
++                { key: UI_MODES.CURRENT, icon: "🟢", label: "BioVizzion-style UI-2", desc: null },
+               ].map(opt => {
+                 const selected = (uiMode || UI_MODES.BIOVISION) === opt.key;
+                 return (
+@@ -26315,6 +26315,21 @@
+   );
+ }
+ 
++// ── Official MyVizzion logo (supplied asset, rendered untouched) ─────────
++// The file in /public/brand is the original logo exactly as supplied. It is
++// never recoloured, cropped, filtered or redrawn: only its height is set and
++// width stays "auto", so the original proportions are always preserved. The
++// asset has a pure-black (#000) background, so it sits on a matching #000
++// strip and blends into the header edge-to-edge.
++const MYVIZZION_LOGO_SRC = "/brand/myvizzion-logo.png";
++function MyVizzionLogo({ height = 44 }) {
++  return (
++    <div data-testid="myvizzion-logo" style={{ background: "#000", borderRadius: 8, padding: "2px 6px", display: "flex", alignItems: "center", flexShrink: 0 }}>
++      <img src={MYVIZZION_LOGO_SRC} alt="MyVizzion" style={{ height, width: "auto", display: "block" }} />
++    </div>
++  );
++}
++
+ // ── BioVision shell (default UI) ─────────────────────────────────────────
+ // Navigation mapping: each BioVision nav item maps to an EXISTING BioVerse
+ // page key (the same ones the current sidebar already uses) -- no new
+@@ -26338,7 +26353,7 @@
+         {/* Left: brand -- BioVerse identity, not the reference HTML's branding */}
+         <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+           <div style={{ width: 32, height: 32, borderRadius: 9, background: `linear-gradient(135deg,${T.g600},${T.g400})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>🧬</div>
+-          <div style={{ fontSize: 15, fontWeight: 800, color: T.text }}>BioVerse</div>
++          <div style={{ fontSize: 15, fontWeight: 800, color: T.text, display: isMobile ? "none" : "block" }}>BioVerse</div>
+         </div>
+ 
+         {/* Center: nav links -- desktop only */}
+@@ -26388,6 +26403,7 @@
+             style={{ width: 30, height: 30, borderRadius: "50%", background: `linear-gradient(135deg,${T.g600},${T.g400})`, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 700, cursor: "pointer", fontSize: 12, border: "none", padding: 0 }}>
+             {(user?.full_name || user?.name || user?.email || "S")[0].toUpperCase()}
+           </button>
++          <MyVizzionLogo height={isMobile ? 34 : 44} />
+         </div>
+       </div>
+ 
+@@ -26460,8 +26476,8 @@
+ 
+       <div style={{ flex: 1, paddingLeft: isMobile ? 0 : "256px", minHeight: "100vh" }}>
+         {/* Topbar */}
+-        <div style={{ background: "rgba(255,255,255,0.93)", backdropFilter: "blur(16px)", borderBottom: `1px solid #E5F7EF`, padding: "12px 26px", display: "flex", alignItems: "center", justifyContent: "space-between", position: "sticky", top: 0, zIndex: 50 }}>
+-          <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
++        <div style={{ background: "rgba(255,255,255,0.93)", backdropFilter: "blur(16px)", borderBottom: `1px solid #E5F7EF`, padding: isMobile ? "12px 14px" : "12px 26px", display: "flex", alignItems: "center", flexWrap: isMobile ? "wrap" : "nowrap", rowGap: 8, position: "sticky", top: 0, zIndex: 50 }}>
++          <div style={{ display: "flex", alignItems: "center", gap: 9, marginRight: "auto", order: 1 }}>
+             {isMobile && <button onClick={() => setSidebarOpen(true)} style={{ padding: "5px", background: "transparent", border: "none", cursor: "pointer" }}><Icon name="menu" size={20} color="#374151" /></button>}
+             <div>
+               <div style={{ fontSize: "13.5px", fontWeight: "700", color: "#0D1F17" }}>{pageTitles[page] || page}</div>
+@@ -26470,7 +26486,7 @@
+               </div>
+             </div>
+           </div>
+-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
++          <div style={{ display: "flex", alignItems: "center", gap: 8, order: isMobile ? 3 : 2, ...(isMobile ? { flexBasis: "100%", justifyContent: "flex-end" } : {}) }}>
+             <button onClick={() => handleNav("aiTutor")} style={{ padding: "7px 13px", borderRadius: "9px", background: "linear-gradient(135deg,#7C3AED,#6D28D9)", color: "#fff", border: "none", cursor: "pointer", fontSize: "12px", fontWeight: "600" }}>🤖 Ask AI</button>
+             <button onClick={() => handleNav("challenge")} style={{ padding: "6px 12px", borderRadius: "9px", background: "#FEF3C7", color: "#D97706", border: "none", cursor: "pointer", fontSize: "11.5px", fontWeight: "600" }}>🔥 Daily</button>
+             <XPBadge xp={user?.xp || 0} />
+@@ -26479,6 +26495,8 @@
+               {(user?.full_name || user?.name || user?.email || "S")[0].toUpperCase()}
+             </div>
+           </div>
++          {/* Logo: last child of the topbar = top-right. On phones the controls wrap to a second row (order 3) so the logo keeps the top-right corner. */}
++          <div style={{ order: 2, marginLeft: isMobile ? 0 : 8, display: "flex" }}><MyVizzionLogo height={isMobile ? 34 : 44} /></div>
+         </div>
+ 
+         <ActivePage
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.env' '--exclude=package-lock.json' -x '*.png' /tmp/orig/Bioverse.in-main/test-src/AppUnderTest.jsx Bioverse.in-main/test-src/AppUnderTest.jsx
+--- /tmp/orig/Bioverse.in-main/test-src/AppUnderTest.jsx	2026-11-09 15:12:07.000000000 +0000
++++ Bioverse.in-main/test-src/AppUnderTest.jsx	2026-12-06 14:47:03.078047201 +0000
+@@ -20676,8 +20676,8 @@
+             <div style={{ fontSize: "12px", color: T.textFaint, marginBottom: "13px" }}>Interface Style</div>
+             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+               {[
+-                { key: UI_MODES.BIOVISION, icon: "🧬", label: "BioVision-style UI", desc: "Default" },
+-                { key: UI_MODES.CURRENT, icon: "🟢", label: "Current BioVerse UI", desc: null },
++                { key: UI_MODES.BIOVISION, icon: "🧬", label: "BioVizzion-style UI", desc: "Default" },
++                { key: UI_MODES.CURRENT, icon: "🟢", label: "BioVizzion-style UI-2", desc: null },
+               ].map(opt => {
+                 const selected = (uiMode || UI_MODES.BIOVISION) === opt.key;
+                 return (
+@@ -26315,6 +26315,21 @@
+   );
+ }
+ 
++// ── Official MyVizzion logo (supplied asset, rendered untouched) ─────────
++// The file in /public/brand is the original logo exactly as supplied. It is
++// never recoloured, cropped, filtered or redrawn: only its height is set and
++// width stays "auto", so the original proportions are always preserved. The
++// asset has a pure-black (#000) background, so it sits on a matching #000
++// strip and blends into the header edge-to-edge.
++const MYVIZZION_LOGO_SRC = "/brand/myvizzion-logo.png";
++function MyVizzionLogo({ height = 44 }) {
++  return (
++    <div data-testid="myvizzion-logo" style={{ background: "#000", borderRadius: 8, padding: "2px 6px", display: "flex", alignItems: "center", flexShrink: 0 }}>
++      <img src={MYVIZZION_LOGO_SRC} alt="MyVizzion" style={{ height, width: "auto", display: "block" }} />
++    </div>
++  );
++}
++
+ // ── BioVision shell (default UI) ─────────────────────────────────────────
+ // Navigation mapping: each BioVision nav item maps to an EXISTING BioVerse
+ // page key (the same ones the current sidebar already uses) -- no new
+@@ -26338,7 +26353,7 @@
+         {/* Left: brand -- BioVerse identity, not the reference HTML's branding */}
+         <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+           <div style={{ width: 32, height: 32, borderRadius: 9, background: `linear-gradient(135deg,${T.g600},${T.g400})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>🧬</div>
+-          <div style={{ fontSize: 15, fontWeight: 800, color: T.text }}>BioVerse</div>
++          <div style={{ fontSize: 15, fontWeight: 800, color: T.text, display: isMobile ? "none" : "block" }}>BioVerse</div>
+         </div>
+ 
+         {/* Center: nav links -- desktop only */}
+@@ -26388,6 +26403,7 @@
+             style={{ width: 30, height: 30, borderRadius: "50%", background: `linear-gradient(135deg,${T.g600},${T.g400})`, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 700, cursor: "pointer", fontSize: 12, border: "none", padding: 0 }}>
+             {(user?.full_name || user?.name || user?.email || "S")[0].toUpperCase()}
+           </button>
++          <MyVizzionLogo height={isMobile ? 34 : 44} />
+         </div>
+       </div>
+ 
+@@ -26460,8 +26476,8 @@
+ 
+       <div style={{ flex: 1, paddingLeft: isMobile ? 0 : "256px", minHeight: "100vh" }}>
+         {/* Topbar */}
+-        <div style={{ background: "rgba(255,255,255,0.93)", backdropFilter: "blur(16px)", borderBottom: `1px solid #E5F7EF`, padding: "12px 26px", display: "flex", alignItems: "center", justifyContent: "space-between", position: "sticky", top: 0, zIndex: 50 }}>
+-          <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
++        <div style={{ background: "rgba(255,255,255,0.93)", backdropFilter: "blur(16px)", borderBottom: `1px solid #E5F7EF`, padding: isMobile ? "12px 14px" : "12px 26px", display: "flex", alignItems: "center", flexWrap: isMobile ? "wrap" : "nowrap", rowGap: 8, position: "sticky", top: 0, zIndex: 50 }}>
++          <div style={{ display: "flex", alignItems: "center", gap: 9, marginRight: "auto", order: 1 }}>
+             {isMobile && <button onClick={() => setSidebarOpen(true)} style={{ padding: "5px", background: "transparent", border: "none", cursor: "pointer" }}><Icon name="menu" size={20} color="#374151" /></button>}
+             <div>
+               <div style={{ fontSize: "13.5px", fontWeight: "700", color: "#0D1F17" }}>{pageTitles[page] || page}</div>
+@@ -26470,7 +26486,7 @@
+               </div>
+             </div>
+           </div>
+-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
++          <div style={{ display: "flex", alignItems: "center", gap: 8, order: isMobile ? 3 : 2, ...(isMobile ? { flexBasis: "100%", justifyContent: "flex-end" } : {}) }}>
+             <button onClick={() => handleNav("aiTutor")} style={{ padding: "7px 13px", borderRadius: "9px", background: "linear-gradient(135deg,#7C3AED,#6D28D9)", color: "#fff", border: "none", cursor: "pointer", fontSize: "12px", fontWeight: "600" }}>🤖 Ask AI</button>
+             <button onClick={() => handleNav("challenge")} style={{ padding: "6px 12px", borderRadius: "9px", background: "#FEF3C7", color: "#D97706", border: "none", cursor: "pointer", fontSize: "11.5px", fontWeight: "600" }}>🔥 Daily</button>
+             <XPBadge xp={user?.xp || 0} />
+@@ -26479,6 +26495,8 @@
+               {(user?.full_name || user?.name || user?.email || "S")[0].toUpperCase()}
+             </div>
+           </div>
++          {/* Logo: last child of the topbar = top-right. On phones the controls wrap to a second row (order 3) so the logo keeps the top-right corner. */}
++          <div style={{ order: 2, marginLeft: isMobile ? 0 : 8, display: "flex" }}><MyVizzionLogo height={isMobile ? 34 : 44} /></div>
+         </div>
+ 
+         <ActivePage
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.env' '--exclude=package-lock.json' -x '*.png' /tmp/orig/Bioverse.in-main/test-src/bioVisionHome.test.jsx Bioverse.in-main/test-src/bioVisionHome.test.jsx
+--- /tmp/orig/Bioverse.in-main/test-src/bioVisionHome.test.jsx	2026-11-09 15:12:07.000000000 +0000
++++ Bioverse.in-main/test-src/bioVisionHome.test.jsx	2026-12-05 16:06:18.258970980 +0000
+@@ -266,7 +266,7 @@
+     const { container } = render(<ProfileView user={REAL_USER} uiMode="biovision" onUiModeChange={() => {}} />);
+     await waitFor(() => expect(screen.getByText("Interface Style")).toBeInTheDocument());
+     expect(container.textContent).not.toMatch(/go premium|upgrade now|free plan/i);
+-    expect(screen.getByRole("button", { name: /BioVision-style UI/ })).toBeInTheDocument();
++    expect(screen.getByRole("button", { name: /BioVizzion-style UI(?!-2)/ })).toBeInTheDocument();
+   });
+ 
+   it("ProfileView in Current mode shows no plan badge, Go Premium or Upgrade Now (Premium removed) but keeps Interface Style", async () => {
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.env' '--exclude=package-lock.json' -x '*.png' /tmp/orig/Bioverse.in-main/test-src/bioVisionShell.test.jsx Bioverse.in-main/test-src/bioVisionShell.test.jsx
+--- /tmp/orig/Bioverse.in-main/test-src/bioVisionShell.test.jsx	2026-11-09 15:12:07.000000000 +0000
++++ Bioverse.in-main/test-src/bioVisionShell.test.jsx	2026-12-05 16:06:18.259940967 +0000
+@@ -331,7 +331,7 @@
+     await screen.findByRole("navigation", { name: "Main navigation" });
+ 
+     fireEvent.click(screen.getByRole("button", { name: "Profile" }));
+-    fireEvent.click(await screen.findByRole("button", { name: /Current BioVerse UI/ }));
++    fireEvent.click(await screen.findByRole("button", { name: /BioVizzion-style UI-2/ }));
+ 
+     await screen.findByText("BioVerse · Karnataka PU Biology");
+     expect(screen.queryByRole("navigation", { name: "Main navigation" })).not.toBeInTheDocument();
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.env' '--exclude=package-lock.json' -x '*.png' /tmp/orig/Bioverse.in-main/test-src/myvizzionLogo.test.jsx Bioverse.in-main/test-src/myvizzionLogo.test.jsx
+--- /tmp/orig/Bioverse.in-main/test-src/myvizzionLogo.test.jsx	1970-01-01 00:00:00.000000000 +0000
++++ Bioverse.in-main/test-src/myvizzionLogo.test.jsx	2026-12-06 14:47:02.057027313 +0000
+@@ -0,0 +1,135 @@
++import React from "react";
++import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
++import { render, screen, cleanup, fireEvent } from "@testing-library/react";
++import { readFileSync } from "fs";
++import { createHash } from "crypto";
++import { resolve } from "path";
++import {
++  BioVisionShell, CurrentShell, ProfileView, UI_MODES, UI_MODE_STORAGE_KEY, sb,
++} from "./AppUnderTest.jsx";
++
++const noop = () => {};
++const LOGO_SRC = "/brand/myvizzion-logo.png";
++const baseUser = { full_name: "Test Student", xp: 120 };
++
++let originalFetch;
++beforeEach(() => {
++  vi.spyOn(console, "error").mockImplementation(() => {});
++  originalFetch = global.fetch;
++  global.fetch = vi.fn(async () => ({ ok: true, status: 200, json: async () => [], text: async () => "[]" }));
++  sb._session = null;
++});
++afterEach(() => {
++  vi.restoreAllMocks();
++  global.fetch = originalFetch;
++  cleanup();
++});
++
++function shellProps(overrides = {}) {
++  return {
++    user: baseUser, page: "dashboard", chapter: null, syllabusLevel: "1st PU",
++    isMobile: false, uiMode: "biovision", setUiMode: noop,
++    setChapter: noop, setSyllabusLevel: noop, handleNav: noop, ...overrides,
++  };
++}
++const currentProps = (o = {}) => ({
++  ...shellProps({ uiMode: "current", ...o }),
++  sidebarOpen: false, setSidebarOpen: noop, pageTitles: { dashboard: "Dashboard" },
++  sidebarActive: "dashboard", setMode: noop,
++});
++
++describe("MyVizzion logo asset (original file, protected)", () => {
++  const buf = readFileSync(resolve(__dirname, "../public/brand/myvizzion-logo.png"));
++  it("is a real PNG with the supplied original dimensions (1220x1159)", () => {
++    expect(buf.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
++    expect(buf.readUInt32BE(16)).toBe(1220);
++    expect(buf.readUInt32BE(20)).toBe(1159);
++  });
++  it("is byte-identical to the approved original (SHA-256 integrity lock). Do NOT replace or re-encode the logo without explicit approval; if it is ever changed on purpose, update this hash in the same approved patch.", () => {
++    expect(createHash("sha256").update(buf).digest("hex")).toBe("efa35b306e8e2ecc192e84cb484061a203283c9b4430ca8ea0d02a79f0a4716e");
++    expect(buf.length).toBe(471919);
++  });
++});
++
++describe("MyVizzion logo -- top-right of both headers", () => {
++  const shells = [
++    ["BioVizzion-style UI (BioVisionShell)", (m) => <BioVisionShell {...shellProps({ isMobile: m })} />],
++    ["BioVizzion-style UI-2 (CurrentShell)", (m) => <CurrentShell {...currentProps({ isMobile: m })} />],
++  ];
++
++  shells.forEach(([name, make]) => {
++    [false, true].forEach((isMobile) => {
++      it(`${name}, ${isMobile ? "mobile" : "desktop"}: exactly one original logo image is shown`, () => {
++        render(make(isMobile));
++        const imgs = screen.getAllByRole("img", { name: "MyVizzion" });
++        expect(imgs).toHaveLength(1);
++        expect(imgs[0].getAttribute("src")).toBe(LOGO_SRC);
++      });
++
++      it(`${name}, ${isMobile ? "mobile" : "desktop"}: logo is the LAST control in the header's DOM order (top-right) and the header still has its XP/account controls`, () => {
++        const { container } = render(make(isMobile));
++        const strip = screen.getByTestId("myvizzion-logo");
++        const header = strip.closest("div[style*='sticky']");
++        expect(header).toBeTruthy();
++        expect(header.textContent).toMatch(/XP/);
++        const items = header.querySelectorAll("button, img, [data-testid='myvizzion-logo']");
++        expect(items[items.length - 1]).toBe(strip.querySelector("img"));
++        expect(container.querySelectorAll('[data-testid="myvizzion-logo"]')).toHaveLength(1);
++      });
++
++      it(`${name}, ${isMobile ? "mobile" : "desktop"}: logo is untouched -- no filter/transform/crop/recolour, width auto, black strip`, () => {
++        render(make(isMobile));
++        const strip = screen.getByTestId("myvizzion-logo");
++        const img = screen.getByRole("img", { name: "MyVizzion" });
++        const style = img.getAttribute("style") || "";
++        expect(style).not.toMatch(/filter|transform|object-fit|clip|mask|opacity|mix-blend/i);
++        expect(img.style.width).toBe("auto");
++        expect(img.style.height).toBe(isMobile ? "34px" : "44px");
++        expect(strip.style.background).toMatch(/^(#000|#000000|rgb\(0, 0, 0\))$/);
++      });
++    });
++  });
++
++  it("no text-based substitute logo: the word MyVizzion is not rendered as text in either header", () => {
++    [false, true].forEach((m) => {
++      const a = render(<BioVisionShell {...shellProps({ isMobile: m })} />);
++      expect(a.container.textContent).not.toMatch(/MyVizzion/i);
++      a.unmount();
++      const b = render(<CurrentShell {...currentProps({ isMobile: m })} />);
++      expect(b.container.textContent).not.toMatch(/MyVizzion/i);
++      b.unmount();
++    });
++  });
++
++  it("source guard: MyVizzionLogo only sets height + width:auto (no filter/transform/objectFit/clip styling)", () => {
++    const src = readFileSync(resolve(__dirname, "../src/App.jsx"), "utf-8");
++    const start = src.indexOf("function MyVizzionLogo(");
++    const body = src.slice(start, src.indexOf("\n}\n", start));
++    expect(start).toBeGreaterThan(0);
++    expect(body).not.toMatch(/filter|transform|objectFit|clip|mask|mixBlend|opacity/);
++    expect(body).toContain('width: "auto"');
++  });
++});
++
++describe("UI labels + persistence contract (Patch 1)", () => {
++  it("Interface Style shows exactly 'BioVizzion-style UI' (Default) and 'BioVizzion-style UI-2'", () => {
++    render(<ProfileView user={baseUser} uiMode={UI_MODES.BIOVISION} onUiModeChange={noop} />);
++    expect(screen.getByText("BioVizzion-style UI")).toBeInTheDocument();
++    expect(screen.getByText("BioVizzion-style UI-2")).toBeInTheDocument();
++    expect(screen.queryByText(/BioVision-style/)).toBeNull();
++    expect(screen.queryByText(/Current BioVerse UI/)).toBeNull();
++  });
++
++  it("selecting each option still emits the unchanged internal mode keys", () => {
++    const onChange = vi.fn();
++    render(<ProfileView user={baseUser} uiMode={UI_MODES.BIOVISION} onUiModeChange={onChange} />);
++    fireEvent.click(screen.getByRole("button", { name: /BioVizzion-style UI-2/ }));
++    fireEvent.click(screen.getByRole("button", { name: /BioVizzion-style UI(?!-2)/ }));
++    expect(onChange.mock.calls.map((c) => c[0])).toEqual(["current", "biovision"]);
++  });
++
++  it("storage key and mode values are unchanged (existing users' saved choice keeps working)", () => {
++    expect(UI_MODE_STORAGE_KEY).toBe("bioverse-ui-mode");
++    expect(UI_MODES).toEqual({ BIOVISION: "biovision", CURRENT: "current" });
++  });
++});
+diff -ruN '--exclude=node_modules' '--exclude=dist' '--exclude=.env' '--exclude=package-lock.json' -x '*.png' /tmp/orig/Bioverse.in-main/test-src/uiMode.test.jsx Bioverse.in-main/test-src/uiMode.test.jsx
+--- /tmp/orig/Bioverse.in-main/test-src/uiMode.test.jsx	2026-11-09 15:12:07.000000000 +0000
++++ Bioverse.in-main/test-src/uiMode.test.jsx	2026-12-05 16:06:18.256290446 +0000
+@@ -84,62 +84,62 @@
+     render(<ProfileView user={{}} uiMode="biovision" onUiModeChange={noop} />);
+     expect(screen.getByText("Appearance")).toBeInTheDocument();
+     expect(screen.getByText("Interface Style")).toBeInTheDocument();
+-    expect(screen.getByText("BioVision-style UI")).toBeInTheDocument();
+-    expect(screen.getByText("Current BioVerse UI")).toBeInTheDocument();
++    expect(screen.getByText("BioVizzion-style UI")).toBeInTheDocument();
++    expect(screen.getByText("BioVizzion-style UI-2")).toBeInTheDocument();
+     expect(screen.getByText("Default")).toBeInTheDocument();
+   });
+ 
+   it("shows BioVision as selected when uiMode is 'biovision'", () => {
+     render(<ProfileView user={{}} uiMode="biovision" onUiModeChange={noop} />);
+-    const bioBtn = screen.getByRole("button", { name: /BioVision-style UI/ });
+-    const curBtn = screen.getByRole("button", { name: /Current BioVerse UI/ });
++    const bioBtn = screen.getByRole("button", { name: /BioVizzion-style UI(?!-2)/ });
++    const curBtn = screen.getByRole("button", { name: /BioVizzion-style UI-2/ });
+     expect(bioBtn).toHaveAttribute("aria-pressed", "true");
+     expect(curBtn).toHaveAttribute("aria-pressed", "false");
+   });
+ 
+   it("shows Current as selected when uiMode is 'current'", () => {
+     render(<ProfileView user={{}} uiMode="current" onUiModeChange={noop} />);
+-    const bioBtn = screen.getByRole("button", { name: /BioVision-style UI/ });
+-    const curBtn = screen.getByRole("button", { name: /Current BioVerse UI/ });
++    const bioBtn = screen.getByRole("button", { name: /BioVizzion-style UI(?!-2)/ });
++    const curBtn = screen.getByRole("button", { name: /BioVizzion-style UI-2/ });
+     expect(bioBtn).toHaveAttribute("aria-pressed", "false");
+     expect(curBtn).toHaveAttribute("aria-pressed", "true");
+   });
+ 
+   it("treats a missing/undefined uiMode prop as BioVision selected (safe default in the view itself)", () => {
+     render(<ProfileView user={{}} onUiModeChange={noop} />);
+-    const bioBtn = screen.getByRole("button", { name: /BioVision-style UI/ });
++    const bioBtn = screen.getByRole("button", { name: /BioVizzion-style UI(?!-2)/ });
+     expect(bioBtn).toHaveAttribute("aria-pressed", "true");
+   });
+ 
+-  it("clicking 'Current BioVerse UI' calls onUiModeChange with 'current'", () => {
++  it("clicking 'BioVizzion-style UI-2' calls onUiModeChange with 'current'", () => {
+     const onChange = vi.fn();
+     render(<ProfileView user={{}} uiMode="biovision" onUiModeChange={onChange} />);
+-    fireEvent.click(screen.getByRole("button", { name: /Current BioVerse UI/ }));
++    fireEvent.click(screen.getByRole("button", { name: /BioVizzion-style UI-2/ }));
+     expect(onChange).toHaveBeenCalledWith("current");
+     expect(onChange).toHaveBeenCalledTimes(1);
+   });
+ 
+-  it("clicking 'BioVision-style UI' calls onUiModeChange with 'biovision'", () => {
++  it("clicking 'BioVizzion-style UI' calls onUiModeChange with 'biovision'", () => {
+     const onChange = vi.fn();
+     render(<ProfileView user={{}} uiMode="current" onUiModeChange={onChange} />);
+-    fireEvent.click(screen.getByRole("button", { name: /BioVision-style UI/ }));
++    fireEvent.click(screen.getByRole("button", { name: /BioVizzion-style UI(?!-2)/ }));
+     expect(onChange).toHaveBeenCalledWith("biovision");
+   });
+ 
+   it("does not crash or throw when onUiModeChange is not provided", () => {
+     render(<ProfileView user={{}} uiMode="biovision" />);
+-    expect(() => fireEvent.click(screen.getByRole("button", { name: /Current BioVerse UI/ }))).not.toThrow();
++    expect(() => fireEvent.click(screen.getByRole("button", { name: /BioVizzion-style UI-2/ }))).not.toThrow();
+   });
+ 
+   it("the selector uses real, keyboard-reachable <button> elements, not clickable divs", () => {
+     render(<ProfileView user={{}} uiMode="biovision" onUiModeChange={noop} />);
+-    expect(screen.getByRole("button", { name: /BioVision-style UI/ }).tagName.toLowerCase()).toBe("button");
+-    expect(screen.getByRole("button", { name: /Current BioVerse UI/ }).tagName.toLowerCase()).toBe("button");
++    expect(screen.getByRole("button", { name: /BioVizzion-style UI(?!-2)/ }).tagName.toLowerCase()).toBe("button");
++    expect(screen.getByRole("button", { name: /BioVizzion-style UI-2/ }).tagName.toLowerCase()).toBe("button");
+   });
+ 
+   it("selection state is exposed via a real 'aria-pressed' attribute and visible text, not color alone", () => {
+     render(<ProfileView user={{}} uiMode="biovision" onUiModeChange={noop} />);
+-    const bioBtn = screen.getByRole("button", { name: /BioVision-style UI/ });
++    const bioBtn = screen.getByRole("button", { name: /BioVizzion-style UI(?!-2)/ });
+     expect(bioBtn).toHaveAttribute("aria-pressed", "true");
+     expect(bioBtn.textContent).toContain("✓ Selected");
+   });

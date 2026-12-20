@@ -1,0 +1,6060 @@
+{
+ "source_sha256": "e992d799d625a2b22869517ccc2f1fee5afe57d21ce8bb94e07f6e4c6b740674",
+ "frozen_lines": [
+  17202,
+  20157
+ ],
+ "components": [
+  {
+   "component": "(module-level data/tokens/styles before first component)",
+   "audience": "module-level",
+   "lines": [
+    1,
+    13
+   ],
+   "size": 13,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "SYLLABUS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    14,
+    78
+   ],
+   "size": 65,
+   "hex": 4,
+   "rgba": 0,
+   "buckets": {
+    "brand-dark-green": 2,
+    "success-green": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "MOCK_QUESTIONS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    79,
+    89
+   ],
+   "size": 11,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "MOCK_VIDEOS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    90,
+    105
+   ],
+   "size": 16,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "DIAGRAM_DATA",
+   "audience": "data/config (non-component)",
+   "lines": [
+    106,
+    930
+   ],
+   "size": 825,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 5,
+   "T_by_token": {
+    "S": 5
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "normalizeDiagram",
+   "audience": "data/config (non-component)",
+   "lines": [
+    931,
+    954
+   ],
+   "size": 24,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "EMPTY_STRUCTURE_SET",
+   "audience": "data/config (non-component)",
+   "lines": [
+    955,
+    962
+   ],
+   "size": 8,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "DG_TAP_SLOP_PX",
+   "audience": "data/config (non-component)",
+   "lines": [
+    963,
+    963
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "DG_HIT_RADIUS_PX",
+   "audience": "data/config (non-component)",
+   "lines": [
+    964,
+    964
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "DG_WEAK_OVERRIDE_PX",
+   "audience": "data/config (non-component)",
+   "lines": [
+    965,
+    965
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "DG_CLICK_SUPPRESS_MS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    966,
+    966
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "DG_WEAK_AREA_RATIO",
+   "audience": "data/config (non-component)",
+   "lines": [
+    967,
+    967
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "dgNow",
+   "audience": "data/config (non-component)",
+   "lines": [
+    968,
+    974
+   ],
+   "size": 7,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "dgStructureAtPoint",
+   "audience": "data/config (non-component)",
+   "lines": [
+    975,
+    987
+   ],
+   "size": 13,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "dgIsBackdropStructure",
+   "audience": "data/config (non-component)",
+   "lines": [
+    988,
+    1001
+   ],
+   "size": 14,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "resolveStructureTap",
+   "audience": "data/config (non-component)",
+   "lines": [
+    1002,
+    1040
+   ],
+   "size": 39,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "useStructureTouchHandlers",
+   "audience": "data/config (non-component)",
+   "lines": [
+    1041,
+    1073
+   ],
+   "size": 33,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "shuffleArray",
+   "audience": "data/config (non-component)",
+   "lines": [
+    1074,
+    1082
+   ],
+   "size": 9,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "LEADERBOARD",
+   "audience": "data/config (non-component)",
+   "lines": [
+    1083,
+    1093
+   ],
+   "size": 11,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "T",
+   "audience": "data/config (non-component)",
+   "lines": [
+    1094,
+    1105
+   ],
+   "size": 12,
+   "hex": 23,
+   "rgba": 0,
+   "buckets": {
+    "brand-dark-green": 6,
+    "success-green": 7,
+    "neutral": 5,
+    "ai-purple": 1,
+    "info-blue": 2,
+    "warning-amber": 1,
+    "error-red": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "S",
+   "audience": "data/config (non-component)",
+   "lines": [
+    1106,
+    1150
+   ],
+   "size": 45,
+   "hex": 12,
+   "rgba": 6,
+   "buckets": {
+    "brand-dark-green": 1,
+    "success-green": 3,
+    "info-blue": 2,
+    "warning-amber": 4,
+    "error-red": 2
+   },
+   "T_uses": 28,
+   "T_by_token": {
+    "g600": 5,
+    "g400": 3,
+    "textLight": 2,
+    "border": 4,
+    "g25": 1,
+    "text": 5,
+    "textMid": 1,
+    "surface": 1,
+    "g800": 1,
+    "g50": 3,
+    "g700": 1,
+    "g900": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "Icon",
+   "audience": "student-facing",
+   "lines": [
+    1151,
+    1177
+   ],
+   "size": 27,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "XPBadge",
+   "audience": "student-facing",
+   "lines": [
+    1178,
+    1181
+   ],
+   "size": 4,
+   "hex": 1,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 1
+   },
+   "T_uses": 1,
+   "T_by_token": {
+    "amber": 1
+   },
+   "S_uses": 1
+  },
+  {
+   "component": "CircleProgress",
+   "audience": "student-facing",
+   "lines": [
+    1182,
+    1196
+   ],
+   "size": 15,
+   "hex": 1,
+   "rgba": 0,
+   "buckets": {
+    "brand-dark-green": 1
+   },
+   "T_uses": 1,
+   "T_by_token": {
+    "g400": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "BarChart",
+   "audience": "student-facing",
+   "lines": [
+    1197,
+    1216
+   ],
+   "size": 20,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 2,
+   "T_by_token": {
+    "g400": 1,
+    "textFaint": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "LineChart",
+   "audience": "student-facing",
+   "lines": [
+    1217,
+    1241
+   ],
+   "size": 25,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 1,
+   "T_by_token": {
+    "g400": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "SUPABASE_ANON",
+   "audience": "data/config (non-component)",
+   "lines": [
+    1242,
+    1251
+   ],
+   "size": 10,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "_sbReachable",
+   "audience": "data/config (non-component)",
+   "lines": [
+    1252,
+    1253
+   ],
+   "size": 2,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "checkSupabaseReachable",
+   "audience": "data/config (non-component)",
+   "lines": [
+    1254,
+    1277
+   ],
+   "size": 24,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "CMS_CHAPTER_DEPENDENTS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    1278,
+    1299
+   ],
+   "size": 22,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "CMS_RLS_FULLY_VISIBLE",
+   "audience": "data/config (non-component)",
+   "lines": [
+    1300,
+    1301
+   ],
+   "size": 2,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "sb",
+   "audience": "data/config (non-component)",
+   "lines": [
+    1302,
+    1886
+   ],
+   "size": 585,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "useAuth",
+   "audience": "data/config (non-component)",
+   "lines": [
+    1887,
+    1946
+   ],
+   "size": 60,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "callBioAI",
+   "audience": "data/config (non-component)",
+   "lines": [
+    1947,
+    2007
+   ],
+   "size": 61,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "Landing",
+   "audience": "auth/landing",
+   "lines": [
+    2008,
+    2139
+   ],
+   "size": 132,
+   "hex": 5,
+   "rgba": 22,
+   "buckets": {
+    "success-green": 3,
+    "warning-amber": 1,
+    "error-red": 1
+   },
+   "T_uses": 15,
+   "T_by_token": {
+    "border": 1,
+    "g600": 7,
+    "textMid": 1,
+    "g700": 1,
+    "g900": 2,
+    "g400": 1,
+    "text": 1,
+    "textLight": 1
+   },
+   "S_uses": 9
+  },
+  {
+   "component": "Auth",
+   "audience": "auth/landing",
+   "lines": [
+    2140,
+    2283
+   ],
+   "size": 144,
+   "hex": 3,
+   "rgba": 1,
+   "buckets": {
+    "error-red": 3
+   },
+   "T_uses": 8,
+   "T_by_token": {
+    "text": 1,
+    "textLight": 3,
+    "g600": 4
+   },
+   "S_uses": 20
+  },
+  {
+   "component": "Sidebar",
+   "audience": "shell/ui",
+   "lines": [
+    2284,
+    2381
+   ],
+   "size": 98,
+   "hex": 3,
+   "rgba": 16,
+   "buckets": {
+    "success-green": 2,
+    "warning-amber": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 8
+  },
+  {
+   "component": "useDashboardData",
+   "audience": "data/config (non-component)",
+   "lines": [
+    2382,
+    2417
+   ],
+   "size": 36,
+   "hex": 6,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 1,
+    "error-red": 1,
+    "ai-purple": 1,
+    "info-blue": 3
+   },
+   "T_uses": 2,
+   "T_by_token": {
+    "g600": 1,
+    "g400": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "Dashboard",
+   "audience": "shell/ui",
+   "lines": [
+    2418,
+    2546
+   ],
+   "size": 129,
+   "hex": 4,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 2,
+    "error-red": 2
+   },
+   "T_uses": 19,
+   "T_by_token": {
+    "textLight": 1,
+    "textFaint": 8,
+    "g400": 3,
+    "border": 2,
+    "g50": 2,
+    "text": 1,
+    "g25": 1,
+    "g600": 1
+   },
+   "S_uses": 20
+  },
+  {
+   "component": "BioVisionHome",
+   "audience": "shell/ui",
+   "lines": [
+    2547,
+    2695
+   ],
+   "size": 149,
+   "hex": 4,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 2,
+    "error-red": 2
+   },
+   "T_uses": 26,
+   "T_by_token": {
+    "textLight": 1,
+    "g50": 2,
+    "border": 3,
+    "g600": 5,
+    "g400": 4,
+    "text": 4,
+    "textFaint": 7
+   },
+   "S_uses": 24
+  },
+  {
+   "component": "SyllabusView",
+   "audience": "student-facing",
+   "lines": [
+    2696,
+    2859
+   ],
+   "size": 164,
+   "hex": 1,
+   "rgba": 0,
+   "buckets": {
+    "success-green": 1
+   },
+   "T_uses": 17,
+   "T_by_token": {
+    "textFaint": 5,
+    "text": 1,
+    "g600": 3,
+    "g400": 3,
+    "g50": 1,
+    "surface": 1,
+    "border": 2,
+    "textLight": 1
+   },
+   "S_uses": 10
+  },
+  {
+   "component": "VISUALIZER_CONFIGS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    2860,
+    9589
+   ],
+   "size": 6730,
+   "hex": 922,
+   "rgba": 0,
+   "buckets": {
+    "other": 444,
+    "success-green": 55,
+    "info-blue": 62,
+    "neutral": 45,
+    "warning-amber": 122,
+    "ai-purple": 97,
+    "error-red": 86,
+    "brand-dark-green": 11
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "parseViewBox",
+   "audience": "data/config (non-component)",
+   "lines": [
+    9590,
+    9600
+   ],
+   "size": 11,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "getGuidedStep",
+   "audience": "data/config (non-component)",
+   "lines": [
+    9601,
+    9604
+   ],
+   "size": 4,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "ZOOM_MIN",
+   "audience": "data/config (non-component)",
+   "lines": [
+    9605,
+    9605
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "ZOOM_MAX",
+   "audience": "data/config (non-component)",
+   "lines": [
+    9606,
+    9606
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "clampZoom",
+   "audience": "data/config (non-component)",
+   "lines": [
+    9607,
+    9611
+   ],
+   "size": 5,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "ProgressBar",
+   "audience": "student-facing",
+   "lines": [
+    9612,
+    9630
+   ],
+   "size": 19,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 2,
+   "T_by_token": {
+    "g100": 1,
+    "g600": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "Timeline",
+   "audience": "student-facing",
+   "lines": [
+    9631,
+    9655
+   ],
+   "size": 25,
+   "hex": 0,
+   "rgba": 1,
+   "buckets": {},
+   "T_uses": 4,
+   "T_by_token": {
+    "g100": 1,
+    "g600": 2,
+    "textFaint": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "ControlBar",
+   "audience": "student-facing",
+   "lines": [
+    9656,
+    9683
+   ],
+   "size": 28,
+   "hex": 0,
+   "rgba": 2,
+   "buckets": {},
+   "T_uses": 7,
+   "T_by_token": {
+    "g400": 2,
+    "g500": 1,
+    "g600": 2,
+    "textMid": 1,
+    "border": 1
+   },
+   "S_uses": 8
+  },
+  {
+   "component": "ZoomControls",
+   "audience": "student-facing",
+   "lines": [
+    9684,
+    9696
+   ],
+   "size": 13,
+   "hex": 0,
+   "rgba": 2,
+   "buckets": {},
+   "T_uses": 1,
+   "T_by_token": {
+    "textLight": 1
+   },
+   "S_uses": 3
+  },
+  {
+   "component": "SearchBar",
+   "audience": "student-facing",
+   "lines": [
+    9697,
+    9731
+   ],
+   "size": 35,
+   "hex": 0,
+   "rgba": 1,
+   "buckets": {},
+   "T_uses": 4,
+   "T_by_token": {
+    "border": 3,
+    "g25": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "shadeColor",
+   "audience": "data/config (non-component)",
+   "lines": [
+    9732,
+    9745
+   ],
+   "size": 14,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "ambientParticles",
+   "audience": "data/config (non-component)",
+   "lines": [
+    9746,
+    9763
+   ],
+   "size": 18,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "MotionLayer",
+   "audience": "student-facing",
+   "lines": [
+    9764,
+    9839
+   ],
+   "size": 76,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "GUIDED_EVENT_COLORS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    9840,
+    9845
+   ],
+   "size": 6,
+   "hex": 5,
+   "rgba": 0,
+   "buckets": {
+    "other": 3,
+    "warning-amber": 1,
+    "success-green": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "GUIDED_HALO_DIRECTION",
+   "audience": "data/config (non-component)",
+   "lines": [
+    9846,
+    9847
+   ],
+   "size": 2,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "shapeCenter2D",
+   "audience": "data/config (non-component)",
+   "lines": [
+    9848,
+    9861
+   ],
+   "size": 14,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "GuidedEventLayer2D",
+   "audience": "student-facing",
+   "lines": [
+    9862,
+    9979
+   ],
+   "size": 118,
+   "hex": 1,
+   "rgba": 0,
+   "buckets": {
+    "neutral": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "GuidedEventLayer3D",
+   "audience": "student-facing",
+   "lines": [
+    9980,
+    10144
+   ],
+   "size": 165,
+   "hex": 1,
+   "rgba": 0,
+   "buckets": {
+    "neutral": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "GuidedEventLayer",
+   "audience": "student-facing",
+   "lines": [
+    10145,
+    10162
+   ],
+   "size": 18,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "GUIDED_EVENT_LABELS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    10163,
+    10165
+   ],
+   "size": 3,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "capitalizeFirst",
+   "audience": "data/config (non-component)",
+   "lines": [
+    10166,
+    10170
+   ],
+   "size": 5,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "LAB_STATUS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    10171,
+    10181
+   ],
+   "size": 11,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "GuidedProgressTrack",
+   "audience": "student-facing",
+   "lines": [
+    10182,
+    10217
+   ],
+   "size": 36,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 7,
+   "T_by_token": {
+    "textFaint": 1,
+    "g500": 2,
+    "g50": 1,
+    "g200": 1,
+    "g400": 1,
+    "g100": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "COACH_STEPS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    10218,
+    10222
+   ],
+   "size": 5,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "CoachPhaseStepper",
+   "audience": "student-facing",
+   "lines": [
+    10223,
+    10251
+   ],
+   "size": 29,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 5,
+   "T_by_token": {
+    "g600": 1,
+    "g700": 1,
+    "textFaint": 1,
+    "g400": 1,
+    "g200": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "GuidedLearningCard",
+   "audience": "student-facing",
+   "lines": [
+    10252,
+    10492
+   ],
+   "size": 241,
+   "hex": 1,
+   "rgba": 6,
+   "buckets": {
+    "warning-amber": 1
+   },
+   "T_uses": 34,
+   "T_by_token": {
+    "g200": 2,
+    "g50": 2,
+    "g400": 3,
+    "g600": 5,
+    "text": 2,
+    "textLight": 4,
+    "g700": 7,
+    "g100": 3,
+    "g500": 1,
+    "textFaint": 3,
+    "textMid": 2
+   },
+   "S_uses": 3
+  },
+  {
+   "component": "INTERACTION_COLOR",
+   "audience": "data/config (non-component)",
+   "lines": [
+    10493,
+    10494
+   ],
+   "size": 2,
+   "hex": 1,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "GuidedInteractionLayer2D",
+   "audience": "student-facing",
+   "lines": [
+    10495,
+    10531
+   ],
+   "size": 37,
+   "hex": 1,
+   "rgba": 0,
+   "buckets": {
+    "success-green": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "GuidedInteractionLayer3D",
+   "audience": "student-facing",
+   "lines": [
+    10532,
+    10588
+   ],
+   "size": 57,
+   "hex": 1,
+   "rgba": 0,
+   "buckets": {
+    "success-green": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "GuidedInteractionLayer",
+   "audience": "student-facing",
+   "lines": [
+    10589,
+    10601
+   ],
+   "size": 13,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "LabelLayer",
+   "audience": "student-facing",
+   "lines": [
+    10602,
+    10853
+   ],
+   "size": 252,
+   "hex": 4,
+   "rgba": 3,
+   "buckets": {
+    "brand-dark-green": 1,
+    "neutral": 3
+   },
+   "T_uses": 2,
+   "T_by_token": {
+    "amber": 1,
+    "text": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "InfoPanel",
+   "audience": "student-facing",
+   "lines": [
+    10854,
+    10889
+   ],
+   "size": 36,
+   "hex": 0,
+   "rgba": 1,
+   "buckets": {},
+   "T_uses": 18,
+   "T_by_token": {
+    "textFaint": 1,
+    "surface": 2,
+    "g25": 2,
+    "g400": 2,
+    "g600": 3,
+    "text": 2,
+    "g300": 1,
+    "textLight": 1,
+    "g50": 1,
+    "g100": 1,
+    "g200": 1,
+    "g700": 1
+   },
+   "S_uses": 2
+  },
+  {
+   "component": "useIsNarrow",
+   "audience": "data/config (non-component)",
+   "lines": [
+    10890,
+    10900
+   ],
+   "size": 11,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AnimationPlayer",
+   "audience": "student-facing",
+   "lines": [
+    10901,
+    11121
+   ],
+   "size": 221,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 4,
+   "T_by_token": {
+    "textLight": 1,
+    "g25": 1,
+    "border": 1,
+    "g700": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "seededRandom",
+   "audience": "data/config (non-component)",
+   "lines": [
+    11122,
+    11134
+   ],
+   "size": 13,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "makeOrganicGeometry",
+   "audience": "data/config (non-component)",
+   "lines": [
+    11135,
+    11152
+   ],
+   "size": 18,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "makeProceduralBumpTexture",
+   "audience": "data/config (non-component)",
+   "lines": [
+    11153,
+    11170
+   ],
+   "size": 18,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "ChloroplastModel",
+   "audience": "student-facing",
+   "lines": [
+    11171,
+    11343
+   ],
+   "size": 173,
+   "hex": 9,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 2,
+    "success-green": 3,
+    "neutral": 1,
+    "other": 3
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "PlantCellModel",
+   "audience": "student-facing",
+   "lines": [
+    11344,
+    11597
+   ],
+   "size": 254,
+   "hex": 23,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 8,
+    "success-green": 2,
+    "neutral": 2,
+    "other": 10,
+    "ai-purple": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "DNAHelixModel",
+   "audience": "student-facing",
+   "lines": [
+    11598,
+    11900
+   ],
+   "size": 303,
+   "hex": 31,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 12,
+    "success-green": 3,
+    "neutral": 4,
+    "other": 10,
+    "ai-purple": 1,
+    "error-red": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "TaxonomyPyramidModel",
+   "audience": "student-facing",
+   "lines": [
+    11901,
+    11943
+   ],
+   "size": 43,
+   "hex": 10,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 1,
+    "success-green": 4,
+    "neutral": 1,
+    "other": 4
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "FiveKingdomModel",
+   "audience": "student-facing",
+   "lines": [
+    11944,
+    11994
+   ],
+   "size": 51,
+   "hex": 9,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 2,
+    "success-green": 2,
+    "neutral": 2,
+    "error-red": 1,
+    "ai-purple": 1,
+    "other": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "PlantKingdomModel",
+   "audience": "student-facing",
+   "lines": [
+    11995,
+    12073
+   ],
+   "size": 79,
+   "hex": 12,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 2,
+    "success-green": 3,
+    "neutral": 1,
+    "other": 5,
+    "ai-purple": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AnimalKingdomModel",
+   "audience": "student-facing",
+   "lines": [
+    12074,
+    12182
+   ],
+   "size": 109,
+   "hex": 15,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 5,
+    "success-green": 3,
+    "neutral": 1,
+    "other": 3,
+    "info-blue": 1,
+    "ai-purple": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "FloweringPlantMorphologyModel",
+   "audience": "student-facing",
+   "lines": [
+    12183,
+    12276
+   ],
+   "size": 94,
+   "hex": 12,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 4,
+    "success-green": 2,
+    "neutral": 1,
+    "other": 3,
+    "ai-purple": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "PlantAnatomyModel",
+   "audience": "student-facing",
+   "lines": [
+    12277,
+    12334
+   ],
+   "size": 58,
+   "hex": 10,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 2,
+    "success-green": 1,
+    "neutral": 1,
+    "other": 4,
+    "ai-purple": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AnimalTissueModel",
+   "audience": "student-facing",
+   "lines": [
+    12335,
+    12432
+   ],
+   "size": 98,
+   "hex": 13,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 3,
+    "success-green": 1,
+    "neutral": 1,
+    "other": 3,
+    "error-red": 2,
+    "info-blue": 3
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "BiomoleculeModel",
+   "audience": "student-facing",
+   "lines": [
+    12433,
+    12523
+   ],
+   "size": 91,
+   "hex": 10,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 2,
+    "success-green": 1,
+    "neutral": 1,
+    "ai-purple": 2,
+    "other": 2,
+    "info-blue": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "CellCycleModel",
+   "audience": "student-facing",
+   "lines": [
+    12524,
+    12621
+   ],
+   "size": 98,
+   "hex": 14,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 3,
+    "success-green": 2,
+    "neutral": 1,
+    "info-blue": 1,
+    "ai-purple": 3,
+    "error-red": 2,
+    "other": 1,
+    "brand-dark-green": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "PlantGrowthModel",
+   "audience": "student-facing",
+   "lines": [
+    12622,
+    12717
+   ],
+   "size": 96,
+   "hex": 14,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 3,
+    "success-green": 2,
+    "neutral": 2,
+    "other": 5,
+    "ai-purple": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "RespiratorySystemModel",
+   "audience": "student-facing",
+   "lines": [
+    12718,
+    12808
+   ],
+   "size": 91,
+   "hex": 13,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 3,
+    "success-green": 1,
+    "neutral": 2,
+    "other": 6,
+    "error-red": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "CirculationModel",
+   "audience": "student-facing",
+   "lines": [
+    12809,
+    12889
+   ],
+   "size": 81,
+   "hex": 11,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 1,
+    "success-green": 1,
+    "neutral": 1,
+    "info-blue": 3,
+    "error-red": 3,
+    "other": 1,
+    "ai-purple": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "NephronModel",
+   "audience": "student-facing",
+   "lines": [
+    12890,
+    12971
+   ],
+   "size": 82,
+   "hex": 10,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 2,
+    "success-green": 1,
+    "neutral": 1,
+    "other": 3,
+    "error-red": 1,
+    "ai-purple": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "NeuronModel",
+   "audience": "student-facing",
+   "lines": [
+    12972,
+    13077
+   ],
+   "size": 106,
+   "hex": 11,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 4,
+    "success-green": 1,
+    "neutral": 1,
+    "other": 3,
+    "ai-purple": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "EndocrineSystemModel",
+   "audience": "student-facing",
+   "lines": [
+    13078,
+    13149
+   ],
+   "size": 72,
+   "hex": 13,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 1,
+    "success-green": 1,
+    "neutral": 1,
+    "ai-purple": 1,
+    "other": 6,
+    "info-blue": 1,
+    "error-red": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "MusculoskeletalModel",
+   "audience": "student-facing",
+   "lines": [
+    13150,
+    13237
+   ],
+   "size": 88,
+   "hex": 12,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 6,
+    "success-green": 1,
+    "neutral": 1,
+    "other": 2,
+    "error-red": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "FlowerReproductionModel",
+   "audience": "student-facing",
+   "lines": [
+    13238,
+    13323
+   ],
+   "size": 86,
+   "hex": 11,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 2,
+    "success-green": 1,
+    "neutral": 1,
+    "other": 5,
+    "error-red": 1,
+    "ai-purple": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "ReproductiveHealthModel",
+   "audience": "student-facing",
+   "lines": [
+    13324,
+    13412
+   ],
+   "size": 89,
+   "hex": 13,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 2,
+    "success-green": 1,
+    "neutral": 3,
+    "other": 4,
+    "ai-purple": 2,
+    "error-red": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "EvolutionModel",
+   "audience": "student-facing",
+   "lines": [
+    13413,
+    13506
+   ],
+   "size": 94,
+   "hex": 13,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 3,
+    "success-green": 2,
+    "neutral": 2,
+    "other": 4,
+    "error-red": 1,
+    "ai-purple": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "ImmuneSystemModel",
+   "audience": "student-facing",
+   "lines": [
+    13507,
+    13605
+   ],
+   "size": 99,
+   "hex": 14,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 1,
+    "success-green": 1,
+    "neutral": 1,
+    "other": 8,
+    "error-red": 1,
+    "ai-purple": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "PlantRespirationModel",
+   "audience": "student-facing",
+   "lines": [
+    13606,
+    13719
+   ],
+   "size": 114,
+   "hex": 14,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 3,
+    "success-green": 1,
+    "neutral": 2,
+    "other": 6,
+    "error-red": 1,
+    "ai-purple": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "HumanReproductionModel",
+   "audience": "student-facing",
+   "lines": [
+    13720,
+    13812
+   ],
+   "size": 93,
+   "hex": 13,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 1,
+    "success-green": 1,
+    "neutral": 1,
+    "other": 6,
+    "ai-purple": 2,
+    "error-red": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "InheritanceGeneticsModel",
+   "audience": "student-facing",
+   "lines": [
+    13813,
+    13935
+   ],
+   "size": 123,
+   "hex": 11,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 1,
+    "success-green": 1,
+    "neutral": 8,
+    "other": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "MicrobesHumanWelfareModel",
+   "audience": "student-facing",
+   "lines": [
+    13936,
+    14091
+   ],
+   "size": 156,
+   "hex": 17,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 2,
+    "success-green": 3,
+    "neutral": 2,
+    "other": 9,
+    "error-red": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "BiotechnologyPrinciplesModel",
+   "audience": "student-facing",
+   "lines": [
+    14092,
+    14249
+   ],
+   "size": 158,
+   "hex": 20,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 4,
+    "success-green": 2,
+    "neutral": 1,
+    "info-blue": 3,
+    "error-red": 1,
+    "other": 7,
+    "ai-purple": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "BiotechnologyApplicationsModel",
+   "audience": "student-facing",
+   "lines": [
+    14250,
+    14453
+   ],
+   "size": 204,
+   "hex": 30,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 4,
+    "success-green": 2,
+    "neutral": 4,
+    "info-blue": 4,
+    "other": 8,
+    "error-red": 3,
+    "ai-purple": 5
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "OrganismsPopulationsModel",
+   "audience": "student-facing",
+   "lines": [
+    14454,
+    14627
+   ],
+   "size": 174,
+   "hex": 29,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 3,
+    "success-green": 4,
+    "neutral": 3,
+    "error-red": 3,
+    "info-blue": 3,
+    "other": 12,
+    "ai-purple": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "EcosystemModel",
+   "audience": "student-facing",
+   "lines": [
+    14628,
+    14801
+   ],
+   "size": 174,
+   "hex": 27,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 4,
+    "success-green": 3,
+    "neutral": 2,
+    "other": 10,
+    "info-blue": 3,
+    "error-red": 3,
+    "ai-purple": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "BiodiversityConservationModel",
+   "audience": "student-facing",
+   "lines": [
+    14802,
+    14974
+   ],
+   "size": 173,
+   "hex": 29,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 5,
+    "success-green": 5,
+    "neutral": 2,
+    "ai-purple": 3,
+    "other": 8,
+    "info-blue": 3,
+    "error-red": 3
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "PROCEDURAL_3D_MODELS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    14975,
+    14987
+   ],
+   "size": 13,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "LAB_REGISTRY_PROJECT_REF",
+   "audience": "data/config (non-component)",
+   "lines": [
+    14988,
+    14988
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "LAB_UUID_RE",
+   "audience": "data/config (non-component)",
+   "lines": [
+    14989,
+    14989
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "LAB_CHAPTER_UUID_PAIRS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    14990,
+    15025
+   ],
+   "size": 36,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "LAB_CHAPTER_REGISTRIES",
+   "audience": "data/config (non-component)",
+   "lines": [
+    15026,
+    15028
+   ],
+   "size": 3,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "getSupabaseProjectRef",
+   "audience": "data/config (non-component)",
+   "lines": [
+    15029,
+    15034
+   ],
+   "size": 6,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "LAB_ACTIVE_PROJECT_REF",
+   "audience": "data/config (non-component)",
+   "lines": [
+    15035,
+    15035
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "labHas",
+   "audience": "data/config (non-component)",
+   "lines": [
+    15036,
+    15039
+   ],
+   "size": 4,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "validateLabRegistry",
+   "audience": "data/config (non-component)",
+   "lines": [
+    15040,
+    15072
+   ],
+   "size": 33,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "resolveLabForChapter",
+   "audience": "data/config (non-component)",
+   "lines": [
+    15073,
+    15093
+   ],
+   "size": 21,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "labChapterDeleteGuard",
+   "audience": "data/config (non-component)",
+   "lines": [
+    15094,
+    15106
+   ],
+   "size": 13,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "labUnitDeleteGuard",
+   "audience": "data/config (non-component)",
+   "lines": [
+    15107,
+    15113
+   ],
+   "size": 7,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "LAB_STATUS_LABEL",
+   "audience": "data/config (non-component)",
+   "lines": [
+    15114,
+    15119
+   ],
+   "size": 6,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "LabUnavailableCard",
+   "audience": "student-facing",
+   "lines": [
+    15120,
+    15157
+   ],
+   "size": 38,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 6,
+   "T_by_token": {
+    "amber": 1,
+    "text": 2,
+    "textLight": 1,
+    "textFaint": 2
+   },
+   "S_uses": 2
+  },
+  {
+   "component": "MotionParticles3D",
+   "audience": "student-facing",
+   "lines": [
+    15158,
+    15244
+   ],
+   "size": 87,
+   "hex": 2,
+   "rgba": 0,
+   "buckets": {
+    "neutral": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "CameraRig",
+   "audience": "student-facing",
+   "lines": [
+    15245,
+    15288
+   ],
+   "size": 44,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "Biology3DViewer",
+   "audience": "student-facing",
+   "lines": [
+    15289,
+    15528
+   ],
+   "size": 240,
+   "hex": 8,
+   "rgba": 9,
+   "buckets": {
+    "other": 3,
+    "success-green": 5
+   },
+   "T_uses": 15,
+   "T_by_token": {
+    "text": 1,
+    "textFaint": 2,
+    "g400": 2,
+    "g500": 1,
+    "g600": 2,
+    "textMid": 1,
+    "border": 2,
+    "textLight": 1,
+    "g25": 1,
+    "g700": 1,
+    "g50": 1
+   },
+   "S_uses": 29
+  },
+  {
+   "component": "Visualizer",
+   "audience": "student-facing",
+   "lines": [
+    15529,
+    15598
+   ],
+   "size": 70,
+   "hex": 0,
+   "rgba": 3,
+   "buckets": {},
+   "T_uses": 10,
+   "T_by_token": {
+    "g50": 1,
+    "surface": 1,
+    "g100": 1,
+    "text": 1,
+    "textLight": 1,
+    "border": 1,
+    "g500": 1,
+    "g600": 1,
+    "g400": 1,
+    "textMid": 1
+   },
+   "S_uses": 2
+  },
+  {
+   "component": "ChapterPage",
+   "audience": "student-facing",
+   "lines": [
+    15599,
+    15732
+   ],
+   "size": 134,
+   "hex": 2,
+   "rgba": 4,
+   "buckets": {
+    "success-green": 2
+   },
+   "T_uses": 18,
+   "T_by_token": {
+    "textFaint": 1,
+    "textLight": 5,
+    "text": 2,
+    "g600": 5,
+    "g400": 1,
+    "g25": 1,
+    "g700": 1,
+    "textMid": 1,
+    "border": 1
+   },
+   "S_uses": 17
+  },
+  {
+   "component": "ConnectedVideosTab",
+   "audience": "student-facing",
+   "lines": [
+    15733,
+    15841
+   ],
+   "size": 109,
+   "hex": 1,
+   "rgba": 2,
+   "buckets": {
+    "neutral": 1
+   },
+   "T_uses": 19,
+   "T_by_token": {
+    "text": 1,
+    "textFaint": 3,
+    "g25": 2,
+    "g600": 5,
+    "border": 1,
+    "textLight": 2,
+    "textMid": 1,
+    "g50": 2,
+    "g400": 2
+   },
+   "S_uses": 15
+  },
+  {
+   "component": "PdfPageRenderer",
+   "audience": "data/config (non-component)",
+   "lines": [
+    15842,
+    15972
+   ],
+   "size": 131,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "NotesPdfPanel",
+   "audience": "student-facing",
+   "lines": [
+    15973,
+    16031
+   ],
+   "size": 59,
+   "hex": 0,
+   "rgba": 1,
+   "buckets": {},
+   "T_uses": 4,
+   "T_by_token": {
+    "border": 2,
+    "textFaint": 1,
+    "red": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "ConnectedNotesTab",
+   "audience": "student-facing",
+   "lines": [
+    16032,
+    16110
+   ],
+   "size": 79,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 8,
+   "T_by_token": {
+    "text": 1,
+    "textFaint": 1,
+    "textLight": 1,
+    "textMid": 1,
+    "g25": 1,
+    "g600": 1,
+    "g200": 1,
+    "red": 1
+   },
+   "S_uses": 5
+  },
+  {
+   "component": "ANSWER_LOCKED_MSG",
+   "audience": "data/config (non-component)",
+   "lines": [
+    16111,
+    16112
+   ],
+   "size": 2,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "useAnswerReveal",
+   "audience": "data/config (non-component)",
+   "lines": [
+    16113,
+    16148
+   ],
+   "size": 36,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "ConnectedQuestionsTab",
+   "audience": "student-facing",
+   "lines": [
+    16149,
+    16212
+   ],
+   "size": 64,
+   "hex": 6,
+   "rgba": 0,
+   "buckets": {
+    "neutral": 3,
+    "success-green": 1,
+    "warning-amber": 2
+   },
+   "T_uses": 15,
+   "T_by_token": {
+    "text": 1,
+    "textFaint": 4,
+    "g600": 2,
+    "textMid": 1,
+    "border": 3,
+    "g50": 2,
+    "g400": 1,
+    "g700": 1
+   },
+   "S_uses": 11
+  },
+  {
+   "component": "ConnectedTestsTab",
+   "audience": "student-facing",
+   "lines": [
+    16213,
+    16348
+   ],
+   "size": 136,
+   "hex": 6,
+   "rgba": 1,
+   "buckets": {
+    "warning-amber": 1,
+    "error-red": 2,
+    "success-green": 2,
+    "neutral": 1
+   },
+   "T_uses": 17,
+   "T_by_token": {
+    "text": 1,
+    "textFaint": 5,
+    "g25": 1,
+    "g600": 4,
+    "g400": 2,
+    "textMid": 1,
+    "g700": 1,
+    "border": 1,
+    "g50": 1
+   },
+   "S_uses": 12
+  },
+  {
+   "component": "MODE_META",
+   "audience": "data/config (non-component)",
+   "lines": [
+    16349,
+    16355
+   ],
+   "size": 7,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 4,
+   "T_by_token": {
+    "g600": 1,
+    "amber": 1,
+    "purple": 1,
+    "blue": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "QuizPlayer",
+   "audience": "student-facing",
+   "lines": [
+    16356,
+    16559
+   ],
+   "size": 204,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 16,
+   "T_by_token": {
+    "red": 2,
+    "text": 3,
+    "g25": 2,
+    "textFaint": 1,
+    "g700": 1,
+    "textLight": 1,
+    "amber": 1,
+    "g100": 1,
+    "g500": 1,
+    "g600": 2,
+    "border": 1
+   },
+   "S_uses": 14
+  },
+  {
+   "component": "AchievementBadgeGrid",
+   "audience": "student-facing",
+   "lines": [
+    16560,
+    16582
+   ],
+   "size": 23,
+   "hex": 1,
+   "rgba": 0,
+   "buckets": {
+    "neutral": 1
+   },
+   "T_uses": 7,
+   "T_by_token": {
+    "g25": 1,
+    "g300": 1,
+    "border": 1,
+    "text": 1,
+    "textFaint": 2,
+    "g600": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "GameHub",
+   "audience": "student-facing",
+   "lines": [
+    16583,
+    16761
+   ],
+   "size": 179,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 23,
+   "T_by_token": {
+    "text": 7,
+    "textLight": 2,
+    "border": 3,
+    "blue": 1,
+    "textFaint": 5,
+    "g700": 3,
+    "g25": 1,
+    "g600": 1
+   },
+   "S_uses": 9
+  },
+  {
+   "component": "xpLevelLabel",
+   "audience": "data/config (non-component)",
+   "lines": [
+    16762,
+    16772
+   ],
+   "size": 11,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "Achievements",
+   "audience": "student-facing",
+   "lines": [
+    16773,
+    16836
+   ],
+   "size": 64,
+   "hex": 1,
+   "rgba": 1,
+   "buckets": {
+    "neutral": 1
+   },
+   "T_uses": 9,
+   "T_by_token": {
+    "g600": 2,
+    "g700": 1,
+    "textFaint": 2,
+    "g200": 1,
+    "g25": 1,
+    "textLight": 2
+   },
+   "S_uses": 12
+  },
+  {
+   "component": "StudyPlanner",
+   "audience": "student-facing",
+   "lines": [
+    16837,
+    16936
+   ],
+   "size": 100,
+   "hex": 9,
+   "rgba": 0,
+   "buckets": {
+    "neutral": 5,
+    "success-green": 4
+   },
+   "T_uses": 17,
+   "T_by_token": {
+    "g600": 4,
+    "textMid": 3,
+    "border": 1,
+    "g400": 2,
+    "textFaint": 4,
+    "g100": 1,
+    "g700": 1,
+    "textLight": 1
+   },
+   "S_uses": 20
+  },
+  {
+   "component": "KcetAnalyzer",
+   "audience": "student-facing",
+   "lines": [
+    16937,
+    17029
+   ],
+   "size": 93,
+   "hex": 7,
+   "rgba": 4,
+   "buckets": {
+    "success-green": 1,
+    "warning-amber": 2,
+    "error-red": 4
+   },
+   "T_uses": 17,
+   "T_by_token": {
+    "g600": 2,
+    "g700": 2,
+    "g400": 3,
+    "red": 5,
+    "g200": 1,
+    "g25": 1,
+    "g100": 1,
+    "border": 1,
+    "textMid": 1
+   },
+   "S_uses": 17
+  },
+  {
+   "component": "NeetAnalyzer",
+   "audience": "student-facing",
+   "lines": [
+    17030,
+    17120
+   ],
+   "size": 91,
+   "hex": 13,
+   "rgba": 10,
+   "buckets": {
+    "info-blue": 7,
+    "warning-amber": 3,
+    "success-green": 2,
+    "ai-purple": 1
+   },
+   "T_uses": 13,
+   "T_by_token": {
+    "textFaint": 1,
+    "g400": 3,
+    "red": 2,
+    "border": 1,
+    "textMid": 1,
+    "amber": 1,
+    "g25": 1,
+    "g200": 1,
+    "g600": 2
+   },
+   "S_uses": 15
+  },
+  {
+   "component": "PYQCenter",
+   "audience": "student-facing",
+   "lines": [
+    17121,
+    17211
+   ],
+   "size": 91,
+   "hex": 6,
+   "rgba": 0,
+   "buckets": {
+    "ai-purple": 1,
+    "error-red": 1,
+    "neutral": 3,
+    "success-green": 1
+   },
+   "T_uses": 20,
+   "T_by_token": {
+    "g600": 1,
+    "g50": 4,
+    "purple": 1,
+    "red": 1,
+    "border": 3,
+    "surface": 1,
+    "textLight": 2,
+    "g400": 2,
+    "textFaint": 4,
+    "g700": 1
+   },
+   "S_uses": 18
+  },
+  {
+   "component": "AnimalCellSVG",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    17212,
+    17385
+   ],
+   "size": 174,
+   "hex": 33,
+   "rgba": 5,
+   "buckets": {
+    "other": 8,
+    "ai-purple": 13,
+    "error-red": 7,
+    "info-blue": 2,
+    "warning-amber": 3
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "HumanHeartSVG",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    17386,
+    17523
+   ],
+   "size": 138,
+   "hex": 23,
+   "rgba": 5,
+   "buckets": {
+    "other": 13,
+    "error-red": 7,
+    "info-blue": 3
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "LeafCrossSectionSVG",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    17524,
+    17658
+   ],
+   "size": 135,
+   "hex": 27,
+   "rgba": 5,
+   "buckets": {
+    "other": 17,
+    "success-green": 4,
+    "warning-amber": 4,
+    "neutral": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "DNADoubleHelixSVG",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    17659,
+    17785
+   ],
+   "size": 127,
+   "hex": 21,
+   "rgba": 5,
+   "buckets": {
+    "neutral": 7,
+    "error-red": 2,
+    "info-blue": 2,
+    "warning-amber": 3,
+    "success-green": 1,
+    "other": 3,
+    "ai-purple": 3
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "FlowerStructureSVG",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    17786,
+    17909
+   ],
+   "size": 124,
+   "hex": 27,
+   "rgba": 5,
+   "buckets": {
+    "other": 16,
+    "ai-purple": 1,
+    "warning-amber": 9,
+    "success-green": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "EcosystemPyramidSVG",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    17910,
+    18045
+   ],
+   "size": 136,
+   "hex": 34,
+   "rgba": 5,
+   "buckets": {
+    "other": 20,
+    "success-green": 1,
+    "warning-amber": 7,
+    "error-red": 6
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "ProkaryoticCellSVG",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    18046,
+    18163
+   ],
+   "size": 118,
+   "hex": 19,
+   "rgba": 5,
+   "buckets": {
+    "other": 8,
+    "warning-amber": 4,
+    "info-blue": 5,
+    "neutral": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "PlantCellSVG",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    18164,
+    18310
+   ],
+   "size": 147,
+   "hex": 25,
+   "rgba": 5,
+   "buckets": {
+    "success-green": 3,
+    "info-blue": 2,
+    "other": 8,
+    "ai-purple": 7,
+    "warning-amber": 3,
+    "error-red": 2
+   },
+   "T_uses": 1,
+   "T_by_token": {
+    "S": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "DicotRootSVG",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    18311,
+    18474
+   ],
+   "size": 164,
+   "hex": 20,
+   "rgba": 5,
+   "buckets": {
+    "success-green": 3,
+    "other": 4,
+    "warning-amber": 8,
+    "error-red": 4,
+    "ai-purple": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "DicotStemSVG",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    18475,
+    18659
+   ],
+   "size": 185,
+   "hex": 19,
+   "rgba": 5,
+   "buckets": {
+    "success-green": 5,
+    "other": 2,
+    "warning-amber": 7,
+    "error-red": 4,
+    "ai-purple": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "MonocotRootSVG",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    18660,
+    18832
+   ],
+   "size": 173,
+   "hex": 23,
+   "rgba": 5,
+   "buckets": {
+    "success-green": 5,
+    "other": 7,
+    "error-red": 4,
+    "warning-amber": 7
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "MONOCOT_STEM_BUNDLES",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    18833,
+    18834
+   ],
+   "size": 2,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "MonocotStemSVG",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    18835,
+    18994
+   ],
+   "size": 160,
+   "hex": 24,
+   "rgba": 5,
+   "buckets": {
+    "other": 11,
+    "warning-amber": 7,
+    "error-red": 6
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "DICOT_LEAF_BUNDLE",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    18995,
+    18995
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "DICOT_LEAF_STOMA_X",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    18996,
+    18997
+   ],
+   "size": 2,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "DicotLeafSVG",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    18998,
+    19163
+   ],
+   "size": 166,
+   "hex": 37,
+   "rgba": 5,
+   "buckets": {
+    "success-green": 3,
+    "other": 21,
+    "info-blue": 2,
+    "error-red": 2,
+    "ai-purple": 1,
+    "warning-amber": 8
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "DIAGRAM_SVG_COMPONENTS",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    19164,
+    19187
+   ],
+   "size": 24,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "GAME_MODES",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    19188,
+    19196
+   ],
+   "size": 9,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "GameModeComingNext",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    19197,
+    19206
+   ],
+   "size": 10,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 1,
+   "T_by_token": {
+    "textLight": 1
+   },
+   "S_uses": 1
+  },
+  {
+   "component": "ImportantPointsMode",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    19207,
+    19232
+   ],
+   "size": 26,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 3,
+   "T_by_token": {
+    "textLight": 1,
+    "g25": 1,
+    "g600": 1
+   },
+   "S_uses": 3
+  },
+  {
+   "component": "ExploreMode",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    19233,
+    19273
+   ],
+   "size": 41,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 6,
+   "T_by_token": {
+    "textLight": 3,
+    "g50": 1,
+    "g700": 1,
+    "textMid": 1
+   },
+   "S_uses": 4
+  },
+  {
+   "component": "LabelMode",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    19274,
+    19466
+   ],
+   "size": 193,
+   "hex": 4,
+   "rgba": 1,
+   "buckets": {
+    "success-green": 1,
+    "error-red": 3
+   },
+   "T_uses": 14,
+   "T_by_token": {
+    "textMid": 3,
+    "g700": 1,
+    "g200": 1,
+    "g25": 1,
+    "textLight": 2,
+    "g600": 5,
+    "border": 1
+   },
+   "S_uses": 7
+  },
+  {
+   "component": "buildMismatchChallenge",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    19467,
+    19498
+   ],
+   "size": 32,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "MismatchMode",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    19499,
+    19681
+   ],
+   "size": 183,
+   "hex": 10,
+   "rgba": 1,
+   "buckets": {
+    "success-green": 2,
+    "error-red": 8
+   },
+   "T_uses": 22,
+   "T_by_token": {
+    "textMid": 4,
+    "g700": 3,
+    "g200": 2,
+    "g25": 1,
+    "g50": 2,
+    "g600": 4,
+    "g300": 2,
+    "border": 1,
+    "textLight": 2,
+    "red": 1
+   },
+   "S_uses": 9
+  },
+  {
+   "component": "buildIdentifyQuestions",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    19682,
+    19699
+   ],
+   "size": 18,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "IdentifyMode",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    19700,
+    19855
+   ],
+   "size": 156,
+   "hex": 8,
+   "rgba": 0,
+   "buckets": {
+    "success-green": 2,
+    "error-red": 6
+   },
+   "T_uses": 15,
+   "T_by_token": {
+    "textMid": 3,
+    "g700": 2,
+    "g200": 1,
+    "g25": 1,
+    "textLight": 1,
+    "g600": 5,
+    "border": 1,
+    "g300": 1
+   },
+   "S_uses": 8
+  },
+  {
+   "component": "buildExamOrder",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    19856,
+    19859
+   ],
+   "size": 4,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "normalizeExamAnswer",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    19860,
+    19873
+   ],
+   "size": 14,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "ExamMode",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    19874,
+    20028
+   ],
+   "size": 155,
+   "hex": 7,
+   "rgba": 0,
+   "buckets": {
+    "success-green": 2,
+    "error-red": 5
+   },
+   "T_uses": 14,
+   "T_by_token": {
+    "textMid": 3,
+    "g700": 1,
+    "g200": 1,
+    "g25": 1,
+    "textLight": 2,
+    "g600": 4,
+    "g300": 1,
+    "border": 1
+   },
+   "S_uses": 9
+  },
+  {
+   "component": "DiagramGame",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    20029,
+    20088
+   ],
+   "size": 60,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 6,
+   "T_by_token": {
+    "g600": 2,
+    "textMid": 1,
+    "border": 1,
+    "g25": 1,
+    "textFaint": 1
+   },
+   "S_uses": 4
+  },
+  {
+   "component": "DiagramCenter",
+   "audience": "frozen-diagram-engine",
+   "lines": [
+    20089,
+    20160
+   ],
+   "size": 72,
+   "hex": 1,
+   "rgba": 1,
+   "buckets": {
+    "ai-purple": 1
+   },
+   "T_uses": 9,
+   "T_by_token": {
+    "textLight": 2,
+    "g600": 2,
+    "textMid": 1,
+    "border": 2,
+    "g400": 1,
+    "purple": 1
+   },
+   "S_uses": 15
+  },
+  {
+   "component": "NotesView",
+   "audience": "student-facing",
+   "lines": [
+    20161,
+    20257
+   ],
+   "size": 97,
+   "hex": 3,
+   "rgba": 1,
+   "buckets": {
+    "error-red": 1,
+    "warning-amber": 1,
+    "neutral": 1
+   },
+   "T_uses": 13,
+   "T_by_token": {
+    "textFaint": 5,
+    "amber": 2,
+    "textLight": 1,
+    "red": 2,
+    "g25": 1,
+    "g600": 1,
+    "g200": 1
+   },
+   "S_uses": 12
+  },
+  {
+   "component": "QuestionsView",
+   "audience": "student-facing",
+   "lines": [
+    20258,
+    20351
+   ],
+   "size": 94,
+   "hex": 7,
+   "rgba": 0,
+   "buckets": {
+    "ai-purple": 1,
+    "error-red": 1,
+    "success-green": 1,
+    "neutral": 2,
+    "warning-amber": 2
+   },
+   "T_uses": 19,
+   "T_by_token": {
+    "textFaint": 5,
+    "g600": 3,
+    "g50": 3,
+    "purple": 1,
+    "red": 1,
+    "textMid": 1,
+    "border": 3,
+    "g400": 1,
+    "g700": 1
+   },
+   "S_uses": 13
+  },
+  {
+   "component": "TestsView",
+   "audience": "student-facing",
+   "lines": [
+    20352,
+    20423
+   ],
+   "size": 72,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 8,
+   "T_by_token": {
+    "textFaint": 4,
+    "g50": 2,
+    "g25": 1,
+    "g400": 1
+   },
+   "S_uses": 9
+  },
+  {
+   "component": "ProgressView",
+   "audience": "student-facing",
+   "lines": [
+    20424,
+    20557
+   ],
+   "size": 134,
+   "hex": 12,
+   "rgba": 0,
+   "buckets": {
+    "neutral": 1,
+    "success-green": 4,
+    "warning-amber": 4,
+    "error-red": 3
+   },
+   "T_uses": 17,
+   "T_by_token": {
+    "textFaint": 8,
+    "g400": 5,
+    "purple": 1,
+    "sky": 1,
+    "amber": 1,
+    "text": 1
+   },
+   "S_uses": 21
+  },
+  {
+   "component": "ProfileView",
+   "audience": "student-facing",
+   "lines": [
+    20558,
+    20737
+   ],
+   "size": 180,
+   "hex": 5,
+   "rgba": 0,
+   "buckets": {
+    "neutral": 3,
+    "warning-amber": 1,
+    "error-red": 1
+   },
+   "T_uses": 25,
+   "T_by_token": {
+    "g800": 1,
+    "g600": 5,
+    "g400": 3,
+    "textLight": 1,
+    "textFaint": 8,
+    "g25": 1,
+    "border": 2,
+    "textMid": 2,
+    "g50": 1,
+    "text": 1
+   },
+   "S_uses": 23
+  },
+  {
+   "component": "AdminPanel",
+   "audience": "admin",
+   "lines": [
+    20738,
+    20875
+   ],
+   "size": 138,
+   "hex": 5,
+   "rgba": 0,
+   "buckets": {
+    "info-blue": 2,
+    "error-red": 1,
+    "warning-amber": 1,
+    "neutral": 1
+   },
+   "T_uses": 20,
+   "T_by_token": {
+    "g600": 4,
+    "textMid": 1,
+    "border": 3,
+    "textFaint": 6,
+    "purple": 2,
+    "red": 1,
+    "g400": 2,
+    "amber": 1
+   },
+   "S_uses": 65
+  },
+  {
+   "component": "ADMIN_USERS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    20876,
+    20881
+   ],
+   "size": 6,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "ADMIN_ROLES",
+   "audience": "data/config (non-component)",
+   "lines": [
+    20882,
+    20887
+   ],
+   "size": 6,
+   "hex": 6,
+   "rgba": 0,
+   "buckets": {
+    "ai-purple": 2,
+    "info-blue": 2,
+    "success-green": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "STUDENTS_DB",
+   "audience": "data/config (non-component)",
+   "lines": [
+    20888,
+    20898
+   ],
+   "size": 11,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "VIDEOS_DB",
+   "audience": "data/config (non-component)",
+   "lines": [
+    20899,
+    20906
+   ],
+   "size": 8,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "NOTES_DB",
+   "audience": "data/config (non-component)",
+   "lines": [
+    20907,
+    20913
+   ],
+   "size": 7,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "QUESTIONS_DB",
+   "audience": "data/config (non-component)",
+   "lines": [
+    20914,
+    20921
+   ],
+   "size": 8,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "TESTS_DB",
+   "audience": "data/config (non-component)",
+   "lines": [
+    20922,
+    20929
+   ],
+   "size": 8,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "SUBSCRIPTIONS_DB",
+   "audience": "data/config (non-component)",
+   "lines": [
+    20930,
+    20935
+   ],
+   "size": 6,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "NOTIFICATIONS_DB",
+   "audience": "data/config (non-component)",
+   "lines": [
+    20936,
+    20941
+   ],
+   "size": 6,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AUDIT_LOG",
+   "audience": "data/config (non-component)",
+   "lines": [
+    20942,
+    20950
+   ],
+   "size": 9,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "MONTHLY_STUDENTS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    20951,
+    20952
+   ],
+   "size": 2,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "CHAPTER_VIEWS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    20953,
+    20964
+   ],
+   "size": 12,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "A",
+   "audience": "data/config (non-component)",
+   "lines": [
+    20965,
+    20977
+   ],
+   "size": 13,
+   "hex": 21,
+   "rgba": 0,
+   "buckets": {
+    "neutral": 9,
+    "ai-purple": 2,
+    "success-green": 2,
+    "info-blue": 4,
+    "warning-amber": 2,
+    "error-red": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    20978,
+    21023
+   ],
+   "size": 46,
+   "hex": 40,
+   "rgba": 4,
+   "buckets": {
+    "ai-purple": 5,
+    "neutral": 4,
+    "success-green": 11,
+    "warning-amber": 8,
+    "error-red": 6,
+    "info-blue": 6
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AdminBarChart",
+   "audience": "admin",
+   "lines": [
+    21024,
+    21036
+   ],
+   "size": 13,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AdminLine",
+   "audience": "admin",
+   "lines": [
+    21037,
+    21049
+   ],
+   "size": 13,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "Modal",
+   "audience": "admin",
+   "lines": [
+    21050,
+    21065
+   ],
+   "size": 16,
+   "hex": 0,
+   "rgba": 2,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "Confirm",
+   "audience": "admin",
+   "lines": [
+    21066,
+    21085
+   ],
+   "size": 20,
+   "hex": 0,
+   "rgba": 2,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AdminSidebar",
+   "audience": "admin",
+   "lines": [
+    21086,
+    21171
+   ],
+   "size": 86,
+   "hex": 2,
+   "rgba": 8,
+   "buckets": {
+    "ai-purple": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AdminDashboard",
+   "audience": "admin",
+   "lines": [
+    21172,
+    21255
+   ],
+   "size": 84,
+   "hex": 17,
+   "rgba": 0,
+   "buckets": {
+    "ai-purple": 5,
+    "success-green": 4,
+    "warning-amber": 2,
+    "info-blue": 2,
+    "error-red": 2,
+    "neutral": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "cmsImpactBlocks",
+   "audience": "data/config (non-component)",
+   "lines": [
+    21256,
+    21258
+   ],
+   "size": 3,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "CmsNameOrderForm",
+   "audience": "student-facing",
+   "lines": [
+    21259,
+    21298
+   ],
+   "size": 40,
+   "hex": 2,
+   "rgba": 0,
+   "buckets": {
+    "error-red": 1,
+    "warning-amber": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "CmsDeleteDialog",
+   "audience": "student-facing",
+   "lines": [
+    21299,
+    21388
+   ],
+   "size": 90,
+   "hex": 3,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 3
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "ContentCMS",
+   "audience": "admin",
+   "lines": [
+    21389,
+    21603
+   ],
+   "size": 215,
+   "hex": 2,
+   "rgba": 1,
+   "buckets": {
+    "other": 1,
+    "ai-purple": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "VideoManager",
+   "audience": "admin",
+   "lines": [
+    21604,
+    21955
+   ],
+   "size": 352,
+   "hex": 7,
+   "rgba": 1,
+   "buckets": {
+    "other": 2,
+    "ai-purple": 1,
+    "success-green": 1,
+    "neutral": 3
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "VideoFormModal",
+   "audience": "admin",
+   "lines": [
+    21956,
+    22095
+   ],
+   "size": 140,
+   "hex": 1,
+   "rgba": 0,
+   "buckets": {
+    "error-red": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "NotesManager",
+   "audience": "admin",
+   "lines": [
+    22096,
+    22195
+   ],
+   "size": 100,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "UploadNoteModal",
+   "audience": "admin",
+   "lines": [
+    22196,
+    22274
+   ],
+   "size": 79,
+   "hex": 1,
+   "rgba": 0,
+   "buckets": {
+    "error-red": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "QuestionManager",
+   "audience": "admin",
+   "lines": [
+    22275,
+    22592
+   ],
+   "size": 318,
+   "hex": 7,
+   "rgba": 3,
+   "buckets": {
+    "other": 1,
+    "success-green": 4,
+    "neutral": 1,
+    "brand-dark-green": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "QuestionFormModal",
+   "audience": "admin",
+   "lines": [
+    22593,
+    22634
+   ],
+   "size": 42,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "TestBuilder",
+   "audience": "admin",
+   "lines": [
+    22635,
+    22736
+   ],
+   "size": 102,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "StudentManager",
+   "audience": "admin",
+   "lines": [
+    22737,
+    22855
+   ],
+   "size": 119,
+   "hex": 2,
+   "rgba": 0,
+   "buckets": {
+    "ai-purple": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "SubscriptionManager",
+   "audience": "admin",
+   "lines": [
+    22856,
+    22960
+   ],
+   "size": 105,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AnalyticsCenter",
+   "audience": "admin",
+   "lines": [
+    22961,
+    23066
+   ],
+   "size": 106,
+   "hex": 5,
+   "rgba": 0,
+   "buckets": {
+    "error-red": 1,
+    "warning-amber": 2,
+    "neutral": 1,
+    "ai-purple": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "NotificationCenter",
+   "audience": "admin",
+   "lines": [
+    23067,
+    23155
+   ],
+   "size": 89,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "parseCSVText",
+   "audience": "data/config (non-component)",
+   "lines": [
+    23156,
+    23176
+   ],
+   "size": 21,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "csvToObjects",
+   "audience": "data/config (non-component)",
+   "lines": [
+    23177,
+    23189
+   ],
+   "size": 13,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "VALID_EXAM_TYPES",
+   "audience": "data/config (non-component)",
+   "lines": [
+    23190,
+    23190
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "VALID_DIFFICULTIES",
+   "audience": "data/config (non-component)",
+   "lines": [
+    23191,
+    23192
+   ],
+   "size": 2,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "validateImportRow",
+   "audience": "data/config (non-component)",
+   "lines": [
+    23193,
+    23232
+   ],
+   "size": 40,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "BulkImport",
+   "audience": "admin",
+   "lines": [
+    23233,
+    23480
+   ],
+   "size": 248,
+   "hex": 3,
+   "rgba": 0,
+   "buckets": {
+    "neutral": 1,
+    "error-red": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AuditLog",
+   "audience": "admin",
+   "lines": [
+    23481,
+    23530
+   ],
+   "size": 50,
+   "hex": 1,
+   "rgba": 0,
+   "buckets": {
+    "ai-purple": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AdminSettings",
+   "audience": "admin",
+   "lines": [
+    23531,
+    23614
+   ],
+   "size": 84,
+   "hex": 2,
+   "rgba": 2,
+   "buckets": {
+    "brand-dark-green": 1,
+    "ai-purple": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "PYQManager",
+   "audience": "admin",
+   "lines": [
+    23615,
+    23717
+   ],
+   "size": 103,
+   "hex": 3,
+   "rgba": 0,
+   "buckets": {
+    "info-blue": 2,
+    "neutral": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AI_SUGGESTED_QUESTIONS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    23718,
+    23730
+   ],
+   "size": 13,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AI_QUICK_ACTIONS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    23731,
+    23739
+   ],
+   "size": 9,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "CONCEPT_MASTERIES",
+   "audience": "data/config (non-component)",
+   "lines": [
+    23740,
+    23750
+   ],
+   "size": 11,
+   "hex": 8,
+   "rgba": 0,
+   "buckets": {
+    "success-green": 3,
+    "warning-amber": 3,
+    "error-red": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "WEAK_AREA_RECOMMENDATIONS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    23751,
+    23756
+   ],
+   "size": 6,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "KCET_CHAPTER_WEIGHTS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    23757,
+    23767
+   ],
+   "size": 11,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "NEET_UNIT_WEIGHTS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    23768,
+    23780
+   ],
+   "size": 13,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "WEEKLY_INSIGHTS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    23781,
+    23793
+   ],
+   "size": 13,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AITutor",
+   "audience": "student-facing",
+   "lines": [
+    23794,
+    24099
+   ],
+   "size": 306,
+   "hex": 8,
+   "rgba": 1,
+   "buckets": {
+    "neutral": 1,
+    "success-green": 1,
+    "ai-purple": 6
+   },
+   "T_uses": 46,
+   "T_by_token": {
+    "g400": 7,
+    "g600": 12,
+    "textMid": 5,
+    "green": 1,
+    "textLight": 1,
+    "border": 9,
+    "g500": 1,
+    "g25": 5,
+    "textFaint": 3,
+    "g700": 1,
+    "g50": 1
+   },
+   "S_uses": 26
+  },
+  {
+   "component": "AIQuestionGenerator",
+   "audience": "student-facing",
+   "lines": [
+    24100,
+    24257
+   ],
+   "size": 158,
+   "hex": 7,
+   "rgba": 0,
+   "buckets": {
+    "warning-amber": 1,
+    "error-red": 1,
+    "neutral": 4,
+    "success-green": 1
+   },
+   "T_uses": 22,
+   "T_by_token": {
+    "g600": 5,
+    "textMid": 2,
+    "border": 5,
+    "textFaint": 4,
+    "g400": 2,
+    "g50": 2,
+    "g700": 1,
+    "g25": 1
+   },
+   "S_uses": 20
+  },
+  {
+   "component": "AITestCreator",
+   "audience": "student-facing",
+   "lines": [
+    24258,
+    24433
+   ],
+   "size": 176,
+   "hex": 12,
+   "rgba": 3,
+   "buckets": {
+    "warning-amber": 2,
+    "error-red": 5,
+    "neutral": 3,
+    "success-green": 2
+   },
+   "T_uses": 25,
+   "T_by_token": {
+    "g600": 9,
+    "textMid": 3,
+    "border": 4,
+    "g25": 2,
+    "g700": 1,
+    "textFaint": 3,
+    "g50": 1,
+    "g400": 1,
+    "textLight": 1
+   },
+   "S_uses": 22
+  },
+  {
+   "component": "AIDashboard",
+   "audience": "student-facing",
+   "lines": [
+    24434,
+    24622
+   ],
+   "size": 189,
+   "hex": 35,
+   "rgba": 16,
+   "buckets": {
+    "ai-purple": 6,
+    "info-blue": 6,
+    "warning-amber": 12,
+    "success-green": 1,
+    "error-red": 6,
+    "neutral": 3,
+    "brand-dark-green": 1
+   },
+   "T_uses": 18,
+   "T_by_token": {
+    "textMid": 4,
+    "g600": 1,
+    "g25": 2,
+    "border": 2,
+    "textFaint": 3,
+    "text": 1,
+    "g400": 5
+   },
+   "S_uses": 25
+  },
+  {
+   "component": "FloatingAIButton",
+   "audience": "student-facing",
+   "lines": [
+    24623,
+    24647
+   ],
+   "size": 25,
+   "hex": 2,
+   "rgba": 2,
+   "buckets": {
+    "ai-purple": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AdminLoginGated",
+   "audience": "admin",
+   "lines": [
+    24648,
+    24729
+   ],
+   "size": 82,
+   "hex": 7,
+   "rgba": 1,
+   "buckets": {
+    "ai-purple": 1,
+    "error-red": 3,
+    "warning-amber": 3
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "AdminPanelFull",
+   "audience": "admin",
+   "lines": [
+    24730,
+    24849
+   ],
+   "size": 120,
+   "hex": 4,
+   "rgba": 2,
+   "buckets": {
+    "neutral": 3,
+    "ai-purple": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "XP_LEVELS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    24850,
+    24857
+   ],
+   "size": 8,
+   "hex": 10,
+   "rgba": 0,
+   "buckets": {
+    "neutral": 2,
+    "success-green": 2,
+    "info-blue": 2,
+    "ai-purple": 2,
+    "warning-amber": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "XP_REWARDS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    24858,
+    24869
+   ],
+   "size": 12,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "ALL_BADGES",
+   "audience": "data/config (non-component)",
+   "lines": [
+    24870,
+    24888
+   ],
+   "size": 19,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "COMMUNITY_POSTS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    24889,
+    24896
+   ],
+   "size": 8,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "FLASHCARDS_DATA",
+   "audience": "data/config (non-component)",
+   "lines": [
+    24897,
+    24909
+   ],
+   "size": 13,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "WEEKLY_CHALLENGES",
+   "audience": "data/config (non-component)",
+   "lines": [
+    24910,
+    24916
+   ],
+   "size": 7,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "LIVE_CLASSES",
+   "audience": "data/config (non-component)",
+   "lines": [
+    24917,
+    24923
+   ],
+   "size": 7,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "MEMORY_GAME_PAIRS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    24924,
+    24932
+   ],
+   "size": 9,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "REWARDS_STORE",
+   "audience": "data/config (non-component)",
+   "lines": [
+    24933,
+    24939
+   ],
+   "size": 7,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "getUserLevel",
+   "audience": "data/config (non-component)",
+   "lines": [
+    24940,
+    24940
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "getNextLevel",
+   "audience": "data/config (non-component)",
+   "lines": [
+    24941,
+    24945
+   ],
+   "size": 5,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "LevelBadge",
+   "audience": "student-facing",
+   "lines": [
+    24946,
+    24973
+   ],
+   "size": 28,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 3,
+   "T_by_token": {
+    "textFaint": 3
+   },
+   "S_uses": 3
+  },
+  {
+   "component": "LeaderboardView",
+   "audience": "student-facing",
+   "lines": [
+    24974,
+    25076
+   ],
+   "size": 103,
+   "hex": 11,
+   "rgba": 5,
+   "buckets": {
+    "neutral": 3,
+    "warning-amber": 8
+   },
+   "T_uses": 15,
+   "T_by_token": {
+    "textFaint": 4,
+    "g600": 3,
+    "g800": 1,
+    "border": 1,
+    "g25": 1,
+    "g400": 2,
+    "text": 1,
+    "amber": 1,
+    "g700": 1
+   },
+   "S_uses": 8
+  },
+  {
+   "component": "WeeklyChallenges",
+   "audience": "student-facing",
+   "lines": [
+    25077,
+    25148
+   ],
+   "size": 72,
+   "hex": 4,
+   "rgba": 1,
+   "buckets": {
+    "warning-amber": 1,
+    "ai-purple": 3
+   },
+   "T_uses": 14,
+   "T_by_token": {
+    "amber": 2,
+    "textFaint": 3,
+    "g50": 2,
+    "text": 1,
+    "textLight": 1,
+    "g400": 2,
+    "g600": 3
+   },
+   "S_uses": 15
+  },
+  {
+   "component": "CommunityForum",
+   "audience": "student-facing",
+   "lines": [
+    25149,
+    25355
+   ],
+   "size": 207,
+   "hex": 15,
+   "rgba": 5,
+   "buckets": {
+    "success-green": 1,
+    "info-blue": 2,
+    "warning-amber": 1,
+    "neutral": 3,
+    "ai-purple": 8
+   },
+   "T_uses": 54,
+   "T_by_token": {
+    "g600": 9,
+    "g50": 4,
+    "g700": 1,
+    "amber": 2,
+    "g800": 2,
+    "textLight": 2,
+    "textFaint": 9,
+    "purple": 3,
+    "g400": 9,
+    "text": 2,
+    "textMid": 5,
+    "border": 4,
+    "g25": 1,
+    "sky": 1
+   },
+   "S_uses": 50
+  },
+  {
+   "component": "FlashcardSystem",
+   "audience": "student-facing",
+   "lines": [
+    25356,
+    25511
+   ],
+   "size": 156,
+   "hex": 9,
+   "rgba": 3,
+   "buckets": {
+    "error-red": 4,
+    "neutral": 2,
+    "warning-amber": 3
+   },
+   "T_uses": 35,
+   "T_by_token": {
+    "g600": 9,
+    "textMid": 2,
+    "border": 2,
+    "amber": 1,
+    "textFaint": 5,
+    "g700": 1,
+    "g800": 1,
+    "g900": 1,
+    "g50": 2,
+    "g200": 1,
+    "g400": 4,
+    "purple": 1,
+    "text": 1,
+    "textLight": 3,
+    "g25": 1
+   },
+   "S_uses": 31
+  },
+  {
+   "component": "MemoryGame",
+   "audience": "student-facing",
+   "lines": [
+    25512,
+    25604
+   ],
+   "size": 93,
+   "hex": 4,
+   "rgba": 5,
+   "buckets": {
+    "ai-purple": 2,
+    "neutral": 2
+   },
+   "T_uses": 10,
+   "T_by_token": {
+    "g600": 4,
+    "textFaint": 2,
+    "purple": 1,
+    "g700": 1,
+    "g400": 1,
+    "textMid": 1
+   },
+   "S_uses": 10
+  },
+  {
+   "component": "QuickRevision",
+   "audience": "student-facing",
+   "lines": [
+    25605,
+    25740
+   ],
+   "size": 136,
+   "hex": 8,
+   "rgba": 1,
+   "buckets": {
+    "error-red": 5,
+    "ai-purple": 1,
+    "success-green": 2
+   },
+   "T_uses": 19,
+   "T_by_token": {
+    "g600": 6,
+    "g50": 1,
+    "purple": 1,
+    "border": 3,
+    "surface": 1,
+    "text": 1,
+    "textLight": 2,
+    "g700": 1,
+    "textMid": 2,
+    "g25": 1
+   },
+   "S_uses": 20
+  },
+  {
+   "component": "LiveClasses",
+   "audience": "student-facing",
+   "lines": [
+    25741,
+    25813
+   ],
+   "size": 73,
+   "hex": 8,
+   "rgba": 3,
+   "buckets": {
+    "info-blue": 2,
+    "warning-amber": 1,
+    "success-green": 1,
+    "error-red": 4
+   },
+   "T_uses": 14,
+   "T_by_token": {
+    "amber": 1,
+    "g600": 3,
+    "g50": 2,
+    "g700": 1,
+    "g800": 1,
+    "text": 1,
+    "textLight": 1,
+    "textFaint": 3,
+    "g400": 1
+   },
+   "S_uses": 10
+  },
+  {
+   "component": "RewardsStore",
+   "audience": "student-facing",
+   "lines": [
+    25814,
+    25879
+   ],
+   "size": 66,
+   "hex": 6,
+   "rgba": 0,
+   "buckets": {
+    "ai-purple": 1,
+    "info-blue": 1,
+    "neutral": 4
+   },
+   "T_uses": 13,
+   "T_by_token": {
+    "purple": 1,
+    "sky": 1,
+    "g600": 3,
+    "g50": 2,
+    "g800": 1,
+    "amber": 2,
+    "textFaint": 1,
+    "textLight": 1,
+    "g400": 1
+   },
+   "S_uses": 11
+  },
+  {
+   "component": "SidebarWithAI",
+   "audience": "shell/ui",
+   "lines": [
+    25880,
+    26005
+   ],
+   "size": 126,
+   "hex": 5,
+   "rgba": 18,
+   "buckets": {
+    "success-green": 2,
+    "warning-amber": 1,
+    "error-red": 1,
+    "ai-purple": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 8
+  },
+  {
+   "component": "RoleSelect",
+   "audience": "auth/landing",
+   "lines": [
+    26006,
+    26202
+   ],
+   "size": 197,
+   "hex": 3,
+   "rgba": 21,
+   "buckets": {
+    "warning-amber": 3
+   },
+   "T_uses": 15,
+   "T_by_token": {
+    "g600": 4,
+    "g400": 3,
+    "g50": 1,
+    "amber": 3,
+    "g900": 1,
+    "g800": 1,
+    "g700": 1,
+    "g300": 1
+   },
+   "S_uses": 1
+  },
+  {
+   "component": "StudentAuth",
+   "audience": "auth/landing",
+   "lines": [
+    26203,
+    26233
+   ],
+   "size": 31,
+   "hex": 0,
+   "rgba": 3,
+   "buckets": {},
+   "T_uses": 5,
+   "T_by_token": {
+    "border": 2,
+    "g700": 1,
+    "g50": 1,
+    "g400": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "UI_MODES",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26234,
+    26234
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "UI_MODE_STORAGE_KEY",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26235,
+    26239
+   ],
+   "size": 5,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "useUiMode",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26240,
+    26261
+   ],
+   "size": 22,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "ActivePage",
+   "audience": "shell/ui",
+   "lines": [
+    26262,
+    26300
+   ],
+   "size": 39,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "GlobalAppStyles",
+   "audience": "shell/ui",
+   "lines": [
+    26301,
+    26323
+   ],
+   "size": 23,
+   "hex": 3,
+   "rgba": 1,
+   "buckets": {
+    "success-green": 3
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "MYVIZZION_LOGO_SRC",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26324,
+    26324
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "MyVizzionLogo",
+   "audience": "shell/ui",
+   "lines": [
+    26325,
+    26337
+   ],
+   "size": 13,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "BIOVISION_NAV_ITEMS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26338,
+    26355
+   ],
+   "size": 18,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "BV",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26356,
+    26365
+   ],
+   "size": 10,
+   "hex": 17,
+   "rgba": 3,
+   "buckets": {
+    "other": 14,
+    "success-green": 1,
+    "neutral": 2
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "BV_CSS_VARS",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26366,
+    26373
+   ],
+   "size": 8,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "BioVisionNav",
+   "audience": "shell/ui",
+   "lines": [
+    26374,
+    26457
+   ],
+   "size": 84,
+   "hex": 0,
+   "rgba": 3,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "BioVisionFooter",
+   "audience": "shell/ui",
+   "lines": [
+    26458,
+    26468
+   ],
+   "size": 11,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "BioVisionShell",
+   "audience": "shell/ui",
+   "lines": [
+    26469,
+    26512
+   ],
+   "size": 44,
+   "hex": 0,
+   "rgba": 1,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 1
+  },
+  {
+   "component": "CurrentShell",
+   "audience": "shell/ui",
+   "lines": [
+    26513,
+    26567
+   ],
+   "size": 55,
+   "hex": 12,
+   "rgba": 1,
+   "buckets": {
+    "brand-dark-green": 2,
+    "neutral": 4,
+    "ai-purple": 4,
+    "warning-amber": 2
+   },
+   "T_uses": 2,
+   "T_by_token": {
+    "g600": 1,
+    "g400": 1
+   },
+   "S_uses": 0
+  },
+  {
+   "component": "BackNav",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26568,
+    26614
+   ],
+   "size": 47,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "bnKey",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26615,
+    26618
+   ],
+   "size": 4,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "BN_SID_KEY",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26619,
+    26619
+   ],
+   "size": 1,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "bnNewSid",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26620,
+    26625
+   ],
+   "size": 6,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "bnReadSid",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26626,
+    26629
+   ],
+   "size": 4,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "bnMakeSnap",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26630,
+    26635
+   ],
+   "size": 6,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "bnShowExitHint",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26636,
+    26650
+   ],
+   "size": 15,
+   "hex": 1,
+   "rgba": 1,
+   "buckets": {
+    "neutral": 1
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "bnRootBack",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26651,
+    26659
+   ],
+   "size": 9,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "bnOnPop",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26660,
+    26691
+   ],
+   "size": 32,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "useBackLayer",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26692,
+    26713
+   ],
+   "size": 22,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "useAppBackSync",
+   "audience": "data/config (non-component)",
+   "lines": [
+    26714,
+    26752
+   ],
+   "size": 39,
+   "hex": 0,
+   "rgba": 0,
+   "buckets": {},
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  },
+  {
+   "component": "App",
+   "audience": "shell/ui",
+   "lines": [
+    26753,
+    26902
+   ],
+   "size": 150,
+   "hex": 5,
+   "rgba": 2,
+   "buckets": {
+    "other": 2,
+    "success-green": 3
+   },
+   "T_uses": 0,
+   "T_by_token": {},
+   "S_uses": 0
+  }
+ ],
+ "totals_by_audience": {
+  "module-level": {
+   "_hex_total": 0,
+   "_T_uses": 0,
+   "_S_uses": 0
+  },
+  "data/config (non-component)": {
+   "brand-dark-green": 20,
+   "success-green": 89,
+   "_hex_total": 1076,
+   "_T_uses": 39,
+   "_S_uses": 0,
+   "neutral": 68,
+   "ai-purple": 110,
+   "info-blue": 83,
+   "warning-amber": 145,
+   "error-red": 100,
+   "other": 461
+  },
+  "student-facing": {
+   "_hex_total": 728,
+   "_T_uses": 714,
+   "_S_uses": 554,
+   "warning-amber": 152,
+   "brand-dark-green": 4,
+   "success-green": 97,
+   "neutral": 112,
+   "other": 166,
+   "ai-purple": 77,
+   "error-red": 75,
+   "info-blue": 45
+  },
+  "auth/landing": {
+   "success-green": 3,
+   "warning-amber": 4,
+   "error-red": 4,
+   "_hex_total": 11,
+   "_T_uses": 43,
+   "_S_uses": 30
+  },
+  "shell/ui": {
+   "success-green": 10,
+   "warning-amber": 8,
+   "_hex_total": 36,
+   "_T_uses": 47,
+   "_S_uses": 61,
+   "error-red": 5,
+   "ai-purple": 5,
+   "brand-dark-green": 2,
+   "neutral": 4,
+   "other": 2
+  },
+  "frozen-diagram-engine": {
+   "other": 138,
+   "ai-purple": 28,
+   "error-red": 66,
+   "info-blue": 16,
+   "warning-amber": 70,
+   "_hex_total": 362,
+   "_T_uses": 91,
+   "_S_uses": 60,
+   "success-green": 33,
+   "neutral": 11
+  },
+  "admin": {
+   "info-blue": 6,
+   "error-red": 11,
+   "warning-amber": 8,
+   "neutral": 13,
+   "_hex_total": 69,
+   "_T_uses": 20,
+   "_S_uses": 65,
+   "ai-purple": 16,
+   "success-green": 9,
+   "other": 4,
+   "brand-dark-green": 2
+  }
+ },
+ "ai_purple_literal_sites": [
+  [
+   11534,
+   "PlantCellModel",
+   "<meshStandardMaterial color=\"#4C1D95\" roughness={0.5}"
+  ],
+  [
+   11815,
+   "DNAHelixModel",
+   "<meshStandardMaterial color=\"#F472B6\" roughness={0.4} {...basePairingGlow} />"
+  ],
+  [
+   11962,
+   "FiveKingdomModel",
+   "{ id: \"fungi\", pos: [1.117, 0, 1.537], r: 0.42, color: \"#A78BFA\" },"
+  ],
+  [
+   12063,
+   "PlantKingdomModel",
+   "<meshStandardMaterial color=\"#F472B6\" roughness={0.4} {...glowFor(\"angiosperms\")} />"
+  ],
+  [
+   12125,
+   "AnimalKingdomModel",
+   "<meshStandardMaterial color=\"#F472B6\" roughness={0.55} {...glow(\"platyhelminthes\")} />"
+  ],
+  [
+   12133,
+   "AnimalKingdomModel",
+   "<meshStandardMaterial color=\"#A78BFA\" roughness={0.5} {...glow(\"annelida\")} />"
+  ],
+  [
+   12248,
+   "FloweringPlantMorphologyModel",
+   "<meshStandardMaterial color=\"#F472B6\" roughness={0.4} {...glowFor(\"flower\")} />"
+  ],
+  [
+   12251,
+   "FloweringPlantMorphologyModel",
+   "<meshStandardMaterial color=\"#EC4899\" roughness={0.4} {...glowFor(\"flower\")} />"
+  ],
+  [
+   12319,
+   "PlantAnatomyModel",
+   "<meshStandardMaterial color=\"#DDD6FE\" roughness={0.5} {...glowFor(\"monocotComparison\")} />"
+  ],
+  [
+   12323,
+   "PlantAnatomyModel",
+   "<meshStandardMaterial color=\"#5B21B6\" roughness={0.4} {...glowFor(\"monocotComparison\")} />"
+  ],
+  [
+   12482,
+   "BiomoleculeModel",
+   "<meshStandardMaterial color=\"#C4B5FD\" roughness={0.4} {...glowFor(\"protein\")} />"
+  ],
+  [
+   12486,
+   "BiomoleculeModel",
+   "<meshStandardMaterial color=\"#7C3AED\" roughness={0.5} {...glowFor(\"protein\")} />"
+  ],
+  [
+   12541,
+   "CellCycleModel",
+   "{ id: \"prophase\", pos: [1.645, 0, -0.95], color: \"#A78BFA\" },"
+  ],
+  [
+   12545,
+   "CellCycleModel",
+   "{ id: \"cytokinesis\", pos: [-1.645, 0, -0.95], color: \"#F472B6\" },"
+  ],
+  [
+   12566,
+   "CellCycleModel",
+   "<meshStandardMaterial color=\"#5B21B6\" roughness={0.5} />"
+  ],
+  [
+   12677,
+   "PlantGrowthModel",
+   "<meshStandardMaterial color=\"#F472B6\" roughness={0.45} {...glowFor(\"cytokinin\")} />"
+  ],
+  [
+   12683,
+   "PlantGrowthModel",
+   "<meshStandardMaterial color=\"#A78BFA\" roughness={0.45} {...glowFor(\"ethylene\")} />"
+  ],
+  [
+   12877,
+   "CirculationModel",
+   "<meshStandardMaterial color=\"#A78BFA\" roughness={0.4} {...glowFor(\"pulmonaryVessels\")} />"
+  ],
+  [
+   12955,
+   "NephronModel",
+   "<meshStandardMaterial color=\"#A78BFA\" roughness={0.45} {...glowFor(\"distalTubule\")} />"
+  ],
+  [
+   12961,
+   "NephronModel",
+   "<meshStandardMaterial color=\"#F472B6\" roughness={0.45} {...glowFor(\"collectingDuct\")} />"
+  ],
+  [
+   13025,
+   "NeuronModel",
+   "<meshStandardMaterial color=\"#7C3AED\" roughness={0.4} {...glowFor(\"nucleus\")} />"
+  ],
+  [
+   13065,
+   "NeuronModel",
+   "<meshStandardMaterial color=\"#F472B6\" roughness={0.4} {...glowFor(\"synapse\")} />"
+  ],
+  [
+   13095,
+   "EndocrineSystemModel",
+   "{ id: \"hypothalamus\", pos: [0.1, 1.25, 0.6], r: 0.09, color: \"#C4B5FD\" },"
+  ],
+  [
+   13312,
+   "FlowerReproductionModel",
+   "<meshStandardMaterial color=\"#F472B6\" roughness={0.4} {...glowFor(\"embryoSac\")} />"
+  ],
+  [
+   13364,
+   "ReproductiveHealthModel",
+   "<meshStandardMaterial color=\"#A78BFA\" roughness={0.45} {...glowFor(\"iud\")} />"
+  ],
+  [
+   13367,
+   "ReproductiveHealthModel",
+   "<meshStandardMaterial color=\"#A78BFA\" roughness={0.45} {...glowFor(\"iud\")} />"
+  ],
+  [
+   13480,
+   "EvolutionModel",
+   "<meshStandardMaterial color=\"#C4B5FD\" roughness={0.5} {...glowFor(\"variation\")} />"
+  ],
+  [
+   13580,
+   "ImmuneSystemModel",
+   "<meshStandardMaterial color=\"#A78BFA\" roughness={0.45} {...glowFor(\"acquiredImmunity\")} />"
+  ],
+  [
+   13583,
+   "ImmuneSystemModel",
+   "<meshStandardMaterial color=\"#5B21B6\" roughness={0.4} {...glowFor(\"acquiredImmunity\")} />"
+  ],
+  [
+   13699,
+   "PlantRespirationModel",
+   "<meshStandardMaterial color=\"#F472B6\" roughness={0.4} {...glowFor(\"atpSynthase\")} />"
+  ],
+  [
+   13767,
+   "HumanReproductionModel",
+   "<meshStandardMaterial color=\"#F472B6\" roughness={0.4} {...glowFor(\"oogenesis\")} />"
+  ],
+  [
+   13791,
+   "HumanReproductionModel",
+   "<meshStandardMaterial color=\"#C4B5FD\" roughness={0.5} {...glowFor(\"placenta\")} />"
+  ],
+  [
+   14164,
+   "BiotechnologyPrinciplesModel",
+   "<meshStandardMaterial color=\"#DDD6FE\" roughness={0.4} {...glowFor(\"plasmid\")} />"
+  ],
+  [
+   14171,
+   "BiotechnologyPrinciplesModel",
+   "<meshStandardMaterial color=\"#C4B5FD\" roughness={0.4} {...glowFor(\"vector\")} />"
+  ],
+  [
+   14372,
+   "BiotechnologyApplicationsModel",
+   "<meshStandardMaterial color=\"#DDD6FE\" roughness={0.4} {...glowFor(\"antibody\")} />"
+  ],
+  [
+   14375,
+   "BiotechnologyApplicationsModel",
+   "<meshStandardMaterial color=\"#DDD6FE\" roughness={0.4} {...glowFor(\"antibody\")} />"
+  ],
+  [
+   14378,
+   "BiotechnologyApplicationsModel",
+   "<meshStandardMaterial color=\"#DDD6FE\" roughness={0.4} {...glowFor(\"antibody\")} />"
+  ],
+  [
+   14425,
+   "BiotechnologyApplicationsModel",
+   "<meshStandardMaterial color=\"#C4B5FD\" roughness={0.4} {...glowFor(\"sirna\")} />"
+  ],
+  [
+   14428,
+   "BiotechnologyApplicationsModel",
+   "<meshStandardMaterial color=\"#A78BFA\" roughness={0.4} {...glowFor(\"sirna\")} />"
+  ],
+  [
+   14605,
+   "OrganismsPopulationsModel",
+   "<meshStandardMaterial color=\"#C4B5FD\" roughness={0.4} {...glowFor(\"parasite\")} />"
+  ],
+  [
+   14696,
+   "EcosystemModel",
+   "<meshStandardMaterial color=\"#C4B5FD\" roughness={0.5} {...glowFor(\"decomposer\")} />"
+  ],
+  [
+   14790,
+   "EcosystemModel",
+   "<meshStandardMaterial color=\"#C4B5FD\" roughness={0.4} {...glowFor(\"decomposerCarbon\")} />"
+  ],
+  [
+   14847,
+   "BiodiversityConservationModel",
+   "<meshStandardMaterial color=\"#C4B5FD\" roughness={0.4} {...glowFor(\"geneticDiversity\")} />"
+  ],
+  [
+   14850,
+   "BiodiversityConservationModel",
+   "<meshStandardMaterial color=\"#A78BFA\" roughness={0.4} {...glowFor(\"geneticDiversity\")} />"
+  ],
+  [
+   14939,
+   "BiodiversityConservationModel",
+   "<meshStandardMaterial color=\"#DDD6FE\" roughness={0.5} {...glowFor(\"sacredGrove\")} />"
+  ],
+  [
+   17052,
+   "NeetAnalyzer",
+   "{ label:\"Strong Units\", el:<CircleProgress pct={Math.round(topics.filter(t=>t.pct>=70).length/topics.length*10"
+  ],
+  [
+   17139,
+   "PYQCenter",
+   "{[{k:\"PU\",label:\"PU Board\",qs:\"300+\",icon:\"📚\",c:T.g600,bg:T.g50},{k:\"KCET\",label:\"KCET\",qs:\"400+\",icon:\"🎯\",c:T"
+  ],
+  [
+   20295,
+   "QuestionsView",
+   "{ title: \"KCET Questions\", count: counts.KCET, icon: \"🎯\", c: T.purple, bg: \"#EDE9FE\", key: \"KCET\" },"
+  ],
+  [
+   23926,
+   "AITutor",
+   "background: msg.role===\"user\" ? `linear-gradient(135deg,${T.g600},${T.g400})` : \"linear-gradient(135deg,#7C3AE"
+  ],
+  [
+   23941,
+   "AITutor",
+   "<div style={{ width:\"34px\", height:\"34px\", borderRadius:\"50%\", background:\"linear-gradient(135deg,#7C3AED,#6D2"
+  ],
+  [
+   23994,
+   "AITutor",
+   "<div style={{ ...S.card, background:`linear-gradient(135deg,#7C3AED,#6D28D9)` }}>"
+  ],
+  [
+   24447,
+   "AIDashboard",
+   "<button onClick={()=>onNav(\"aiTutor\")} style={{ ...S.btn, background:\"linear-gradient(135deg,#7C3AED,#6D28D9)\""
+  ],
+  [
+   24453,
+   "AIDashboard",
+   "<div style={{ background:\"linear-gradient(135deg,#7C3AED,#4C1D95)\", borderRadius:\"18px\", padding:\"22px 26px\", "
+  ],
+  [
+   24463,
+   "AIDashboard",
+   "<button onClick={()=>onNav(\"aiTutor\")} style={{ ...S.btn, background:\"#fff\", color:\"#7C3AED\", fontSize:\"13px\","
+  ],
+  [
+   24469,
+   "AIDashboard",
+   "<CircleProgress pct={68} size={90} stroke={8} color=\"#A78BFA\" bg=\"rgba(255,255,255,0.15)\">"
+  ],
+  [
+   24635,
+   "FloatingAIButton",
+   "style={{ width:\"58px\", height:\"58px\", borderRadius:\"50%\", background:\"linear-gradient(135deg,#7C3AED,#6D28D9)\""
+  ],
+  [
+   25128,
+   "WeeklyChallenges",
+   "<div style={{ ...S.card, background:\"linear-gradient(135deg,#7C3AED,#6D28D9)\", padding:\"20px 24px\" }}>"
+  ],
+  [
+   25137,
+   "WeeklyChallenges",
+   "<button onClick={()=>onNav(\"rewardsStore\")} style={{ ...S.btn, background:\"#fff\", color:\"#7C3AED\", fontSize:\"1"
+  ],
+  [
+   25182,
+   "CommunityForum",
+   "{p.tags.map(tag=><span key={tag} style={{ ...S.badge(T.purple,\"#EDE9FE\"), fontSize:\"11px\" }}>#{tag}</span>)}"
+  ],
+  [
+   25212,
+   "CommunityForum",
+   "<div style={{ width:\"34px\", height:\"34px\", borderRadius:\"50%\", background:reply.isAI?\"linear-gradient(135deg,#"
+  ],
+  [
+   25218,
+   "CommunityForum",
+   "{reply.isAI&&<span style={{ ...S.badge(\"#7C3AED\",\"#EDE9FE\"), fontSize:\"10px\" }}>AI Tutor</span>}"
+  ],
+  [
+   25237,
+   "CommunityForum",
+   "<button style={{ ...S.btn, ...S.btnSm, background:\"linear-gradient(135deg,#7C3AED,#6D28D9)\", color:\"#fff\", fon"
+  ],
+  [
+   25314,
+   "CommunityForum",
+   "{p.tags.slice(0,2).map(tag=><span key={tag} style={{ ...S.badge(T.purple,\"#EDE9FE\"), fontSize:\"10.5px\" }}>#{ta"
+  ],
+  [
+   25582,
+   "MemoryGame",
+   "background: isMatched?`linear-gradient(135deg,${T.g600},${T.g400})`:isFlipped?\"linear-gradient(135deg,#7C3AED,"
+  ],
+  [
+   25665,
+   "QuickRevision",
+   "{ mins:60, label:\"60 Min Revision\", desc:\"Full revision sweep\", icon:\"📚\", c:T.purple, bg:\"#EDE9FE\" },"
+  ],
+  [
+   25827,
+   "RewardsStore",
+   "const catColors = { Content:{ c:T.purple,bg:\"#EDE9FE\" }, Badge:{ c:T.sky,bg:\"#E0F2FE\" }, Tests:{ c:T.g600,bg:T"
+  ],
+  [
+   25974,
+   "SidebarWithAI",
+   "<span style={{ background: item.badge===\"LIVE\"?\"#DC2626\":item.badge===\"AI\"?\"#7C3AED\":\"rgba(255,255,255,0.2)\", "
+  ],
+  [
+   26532,
+   "CurrentShell",
+   "<button onClick={() => handleNav(\"aiTutor\")} style={{ padding: \"7px 13px\", borderRadius: \"9px\", background: \"l"
+  ],
+  [
+   26535,
+   "CurrentShell",
+   "<button onClick={() => setMode(\"admin\")} style={{ padding: \"5px 10px\", borderRadius: \"8px\", background: \"#EDE9"
+  ]
+ ],
+ "T_purple_sites": [
+  [
+   17139,
+   "PYQCenter",
+   "{[{k:\"PU\",label:\"PU Board\",qs:\"300+\",icon:\"📚\",c:T.g600,bg:T.g50},{k:\"KCET\",label:\"KCET\",qs:\"400+\",icon:\"🎯\",c:T"
+  ],
+  [
+   20295,
+   "QuestionsView",
+   "{ title: \"KCET Questions\", count: counts.KCET, icon: \"🎯\", c: T.purple, bg: \"#EDE9FE\", key: \"KCET\" },"
+  ],
+  [
+   20463,
+   "ProgressView",
+   "{ label: \"Avg Test Score\", pct: avgScore, c: T.purple, icon: \"🧪\" },"
+  ],
+  [
+   25182,
+   "CommunityForum",
+   "{p.tags.map(tag=><span key={tag} style={{ ...S.badge(T.purple,\"#EDE9FE\"), fontSize:\"11px\" }}>#{tag}</span>)}"
+  ],
+  [
+   25277,
+   "CommunityForum",
+   "{ label:\"Active Students\", value:\"312\", icon:\"👥\", c:T.purple },"
+  ],
+  [
+   25314,
+   "CommunityForum",
+   "{p.tags.slice(0,2).map(tag=><span key={tag} style={{ ...S.badge(T.purple,\"#EDE9FE\"), fontSize:\"10.5px\" }}>#{ta"
+  ],
+  [
+   25445,
+   "FlashcardSystem",
+   "{[[\"✅ Known\",known.length,T.g400],[\" 🔄 Review\",unknown.length,\"#F59E0B\"],[\"📚 Total\",filtered.length,T.purple]]"
+  ],
+  [
+   25559,
+   "MemoryGame",
+   "<div style={{ fontSize:\"22px\", fontWeight:\"800\", color:T.purple }}>{moves}</div>"
+  ],
+  [
+   25665,
+   "QuickRevision",
+   "{ mins:60, label:\"60 Min Revision\", desc:\"Full revision sweep\", icon:\"📚\", c:T.purple, bg:\"#EDE9FE\" },"
+  ],
+  [
+   25827,
+   "RewardsStore",
+   "const catColors = { Content:{ c:T.purple,bg:\"#EDE9FE\" }, Badge:{ c:T.sky,bg:\"#E0F2FE\" }, Tests:{ c:T.g600,bg:T"
+  ]
+ ],
+ "alpha_suffix_sites": [
+  [
+   9661,
+   "ControlBar",
+   "student-facing",
+   "${T.g400}55",
+   "<button className=\"viz-btn\" onClick={onPlayPause} style={{ ...S.btn, ...S.btnPrimary, padding: \"7px "
+  ],
+  [
+   9667,
+   "ControlBar",
+   "student-facing",
+   "${T.g400}55",
+   "style={{ ...S.btn, ...S.btnSm, background: speed === s ? `linear-gradient(135deg, ${T.g500}, ${T.g60"
+  ],
+  [
+   10302,
+   "GuidedLearningCard",
+   "student-facing",
+   "${T.g400}55",
+   "style={{ ...S.btn, ...S.btnSm, ...S.btnPrimary, boxShadow: `0 2px 8px ${T.g400}55` }}>"
+  ],
+  [
+   15488,
+   "Biology3DViewer",
+   "student-facing",
+   "${T.g400}55",
+   "<button className=\"viz-btn\" onClick={() => setPlaying(p => !p)} style={{ ...S.btn, ...S.btnPrimary, "
+  ],
+  [
+   15494,
+   "Biology3DViewer",
+   "student-facing",
+   "${T.g400}55",
+   "style={{ ...S.btn, ...S.btnSm, background: speed === s ? `linear-gradient(135deg, ${T.g500}, ${T.g60"
+  ],
+  [
+   15571,
+   "Visualizer",
+   "student-facing",
+   "${T.g400}66",
+   "borderRadius: 8, boxShadow: `0 2px 8px ${T.g400}66`,"
+  ]
+ ]
+}

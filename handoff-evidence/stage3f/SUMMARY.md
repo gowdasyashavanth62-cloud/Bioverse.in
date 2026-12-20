@@ -1,0 +1,28 @@
+# Stage 3f Evidence Summary (QuestionsView Responsive Fix)
+
+- **Source file:** `Bioverse.in-main/src/App.jsx` (`27,091` lines, SHA-256 `ee0fbae15c9e1b6abbcd914365ad82c227bbb99ca19e4bab6f0d186500f0b3b9`)
+- **Production change (2 lines in `QuestionsView` only, `L20373` & `L20402`):**
+  - Added `const isCompact = useIsNarrow(640);`
+  - Changed count-card grid to `gridTemplateColumns: isCompact ? "1fr" : "repeat(3,1fr)"`
+  - No business-logic, state, API, RPC, token, CSS-variable, or other component changes.
+- **Focused Vitest suite (`6/6` files, `112/112` tests PASS):**
+  - `aiTutorResponsive.test.jsx` (`4/4`)
+  - `diagramEngineFrozen.test.jsx` (`6/6`)
+  - `uiMode.test.jsx` (`21/21`)
+  - `step5bQuestionAccess.test.jsx` (`18/18`)
+  - `myvizzionLogo.test.jsx` (`20/20`)
+  - `bioVizzionShellDesign.test.jsx` (`43/43` — updated Stage 3d `repeat(3,1fr)` assertion + added 8 unit-render checks for `QuestionsView`: UI-1 `1280/768/640/639/390/360px` & UI-2 `1280/390px`)
+- **Production build (`build-result-stage3f.txt`):** **PASS** (`628 modules`, `built in 7.10s`, PWA precache `16 entries`, `4097.47 KiB`).
+- **Frozen hashes & logo (`hash-verification.txt`):** `diagram_engine` (`L17311–20266`, `97e05ddd…`), `DIAGRAM_DATA` (`L106–923`, `7ff4a81d…`), `normalizeDiagram` (`L931–951`, `1c928d68…`), logo (`efa35b306e8e2ecc192e84cb484061a203283c9b4430ca8ea0d02a79f0a4716e`) — **all UNCHANGED**.
+- **Targeted Chrome verification (`targeted-browser-checks.json`, system Google Chrome `160.0.8195.44` via Playwright `channel="chrome"`):**
+  - **UI-1 `QuestionsView` unrevealed (`page-practice` / `practice-list`):** **`0px` overflow at ALL 8 widths** (`1280/1024/768/700/641/640` = **`3` cols**, `390/360` = **`1` col**).
+  - **UI-1 `QuestionsView` revealed (`practice-revealed`):** **`0px` overflow at ALL 8 widths** (`1280/1024/768/700/641/640` = **`3` cols**, `390/360` = **`1` col**).
+  - **UI-2 `QuestionsView` unrevealed (`page-question-bank` / `practice-list`):** **`0px` overflow at ALL 8 widths** (`1280/1024/768/700/641/640` = **`3` cols**, `390/360` = **`1` col**).
+  - **UI-2 `QuestionsView` revealed (`practice-revealed`):** **`0px` overflow at `1280/1024/768/700/641/640/390px`**, and **`13px` overflow at `360px` (`1` col)** — down from `+82px` baseline.
+    - *Root cause of newly unmasked `13px` (pre-existing, NOT caused by Stage 3f):* Q1's **2-column options grid** (`L20437`, `gridTemplateColumns: "1fr 1fr"`) expands to `271px` when `✓` appears on `B. Tryptophan ✓` (`A. Phenylalanine` `132.3px` + `B. Tryptophan ✓` `131.4px` + `7px` gap), producing `271 + 42 + 60 = 373px` inside `S.page` (`30px` horizontal padding). Matches baseline `chapter-questions-revealed: +13@360`. Left untouched pending explicit user decision because `L20437` was outside the approved count-card edit.
+  - **Interactions (both UIs):** Filter counts `All: 6`, `PU card: 2`, `KCET pill: 2`, `NEET pill: 2`, `All restored: 6`; `Show Answer` → `Hide Answer` reveal worked (`true`).
+  - **UI-1 sibling smoke (`0` new overflow):** `Home`, `Chapters`, `PYQ's`, `Flashcards`, `Quiz`, `Progress`, `Profile` (`1280/768/390/360px`) and `AITutor` (`1280/1024/768/390/360px`) = **`0px`** everywhere.
+  - **UI-2 legacy styles preserved:** `hasUI1Root: false`, `KCET` tag `rgb(99, 102, 241)` / `rgb(238, 242, 255)`, `Q1.` badge `rgb(156, 163, 175)` / `rgba(0, 0, 0, 0)`, PU card bg `rgb(236, 253, 245)`.
+  - **Console/page errors:** `0`.
+- **Breakpoint adjustment needed?** **NO** — `useIsNarrow(640)` yields `0px` count-card overflow at `640px`, `641px`, and `700px` in both UIs while keeping `3` columns at `1280`, `1024`, and `768px`.
+- **Remaining documented exceptions (untouched):** UI-2 `Dashboard +3@360`, UI-2 `AITutor`, and all other non-`QuestionsView` rows listed in `handoff-evidence/stage3-0/reports/responsive-baseline.md`.

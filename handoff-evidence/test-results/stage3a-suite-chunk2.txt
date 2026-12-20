@@ -1,0 +1,105 @@
+
+ RUN  v1.6.0 /home/claude/audit/Bioverse.in-main
+
+ ✓ test-src/dicotStemIdentify.test.jsx  (36 tests) 6193ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dicotStemMismatch.test.jsx  (42 tests) 6434ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dicotStemLabel.test.jsx  (32 tests) 6352ms
+ ✓ test-src/dnaDoubleHelixExam.test.jsx  (31 tests) 5374ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dicotStemFoundation.test.jsx  (115 tests) 480ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dnaDoubleHelixIdentify.test.jsx  (27 tests) 5307ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dnaDoubleHelixMismatch.test.jsx  (27 tests) 5231ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dnaDoubleHelixLabel.test.jsx  (27 tests) 4781ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dicotStemExplore.test.jsx  (29 tests) 3528ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/humanHeartExam.test.jsx  (21 tests) 4418ms
+ ✓ test-src/humanHeartIdentify.test.jsx  (21 tests) 7460ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dicotStemImportantPoints.test.jsx  (29 tests) 3431ms
+ ✓ test-src/humanHeartMismatch.test.jsx  (20 tests) 4502ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/examMode.test.jsx  (17 tests) 4266ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dnaDoubleHelixExplore.test.jsx  (27 tests) 2123ms
+ ✓ test-src/dnaDoubleHelixImportantPoints.test.jsx  (23 tests) 2667ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/humanHeartLabel.test.jsx  (18 tests) 4209ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/identifyMode.test.jsx  (14 tests) 6538ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/humanHeart.test.jsx  (23 tests) 1900ms
+ ✓ test-src/flowerStructure.test.jsx  (15 tests) 1645ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/ecosystemPyramid.test.jsx  (15 tests) 1776ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/dnaDoubleHelixFoundation.test.jsx  (22 tests) 225ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/humanHeartImportantPoints.test.jsx  (15 tests) 2427ms
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+stderr | file:/home/claude/audit/Bioverse.in-main/node_modules/three/build/three.module.js:54145:11
+WARNING: Multiple instances of Three.js being imported.
+
+ ✓ test-src/humanHeartExplore.test.jsx  (13 tests) 1553ms
+
+ Test Files  24 passed (24)
+      Tests  659 passed (659)
+   Start at  16:30:10
+   Duration  151.75s (transform 6.52s, setup 2.72s, collect 22.86s, tests 92.82s, environment 23.75s, prepare 4.03s)
+

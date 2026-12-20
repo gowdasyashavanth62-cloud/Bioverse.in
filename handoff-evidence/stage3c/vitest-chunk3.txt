@@ -1,0 +1,216 @@
+﻿
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.0[39m [90mC:/Users/yasha/OneDrive/Desktop/BIOVIZZION(Antigravity)/BIOVERSE_handoff_stage3a/Bioverse.in-main[39m
+
+node.exe : [90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bio
+verse.in-main\node_modules\three\build\three.module.js:54145:11[22m[39m
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([90mstderr[2m...45:11[22m[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | test-src/notesInline.test.jsx[2m > [22m[2mStudent Notes (chapter tab) — ConnectedNotesTab renders 
+in-page, not an external PDF viewer[2m > [22m[2merror state shows the polished message when rendering fails, 
+without breaking the rest of the page[22m[39m
+[Notes PDF] render failed { stage: [32m'unknown'[39m, message: [32m'boom'[39m }
+
+[90mstderr[2m | test-src/notesInline.test.jsx[2m > [22m[2mStudent Notes (chapter tab) — ConnectedNotesTab renders 
+in-page, not an external PDF viewer[2m > [22m[2mfails gracefully when the PDF has zero readable pages[22m[39m
+[Notes PDF] render failed { stage: [32m'unknown'[39m, message: [32m'This file has no readable pages.'[39m }
+
+[90mstderr[2m | test-src/notesInline.test.jsx[2m > [22m[2mStudent Notes Library (NotesView) — same in-page 
+behavior[2m > [22m[2mshows a loading state, then renders notes cards with 'Open Notes'[22m[39m
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead 
+to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace 
+the shorthand with separate values.
+    at div
+    at NotesView (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\tes
+t-src\AppUnderTest.jsx:36311:29)
+
+[90mstderr[2m | test-src/notesInline.test.jsx[2m > [22m[2mStudent Notes Library (NotesView) — same in-page 
+behavior[2m > [22m[2mclicking 'Open Notes' expands in-page via the in-app renderer, with no new tab[22m[39m
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead 
+to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace 
+the shorthand with separate values.
+    at div
+    at NotesView (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\tes
+t-src\AppUnderTest.jsx:36311:29)
+
+[90mstderr[2m | test-src/notesInline.test.jsx[2m > [22m[2mStudent Notes Library (NotesView) — same in-page 
+behavior[2m > [22m[2m'Close Notes' collapses the content back down[22m[39m
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead 
+to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace 
+the shorthand with separate values.
+    at div
+    at NotesView (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\tes
+t-src\AppUnderTest.jsx:36311:29)
+
+[90mstderr[2m | test-src/notesInline.test.jsx[2m > [22m[2mStudent Notes Library (NotesView) — same in-page 
+behavior[2m > [22m[2mopening one note does not open the other (isolation)[22m[39m
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead 
+to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace 
+the shorthand with separate values.
+    at div
+    at NotesView (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\tes
+t-src\AppUnderTest.jsx:36311:29)
+
+[90mstderr[2m | test-src/notesInline.test.jsx[2m > [22m[2mStudent Notes Library (NotesView) — same in-page 
+behavior[2m > [22m[2mno target="_blank" elements exist anywhere in the library flow[22m[39m
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead 
+to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace 
+the shorthand with separate values.
+    at div
+    at NotesView (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\tes
+t-src\AppUnderTest.jsx:36311:29)
+
+[90mstderr[2m | test-src/notesInline.test.jsx[2m > [22m[2mStudent Notes Library (NotesView) — same in-page 
+behavior[2m > [22m[2mexisting bookmark, note type, and download count still work/render[22m[39m
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead 
+to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace 
+the shorthand with separate values.
+    at div
+    at NotesView (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\tes
+t-src\AppUnderTest.jsx:36311:29)
+
+[90mstdout[2m | test-src/notesInline.test.jsx[2m > [22m[2mPdfPageRenderer — real (non-mocked) pdf.js integration[2m > [22m[2mthe real pdfjs-dist legacy build parses a real multi-page PDF and extracts real text (proves the CJS/UMD interop fix, independent of PdfPageRenderer)[22m[39m
+Warning: Cannot polyfill `DOMMatrix`, rendering may be broken: "Error: Cannot find module 'canvas'
+Require stack:
+- C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\node_modules\pdfjs-dist\legacy\build\pdf.js".
+Warning: Cannot polyfill `Path2D`, rendering may be broken: "Error: Cannot find module 'canvas'
+Require stack:
+- C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\node_modules\pdfjs-dist\legacy\build\pdf.js".
+Warning: fetchStandardFontData: failed to fetch file "LiberationSans-Regular.ttf" with "UnknownErrorException: The standard font "baseUrl" parameter must be specified, ensure that the "standardFontDataUrl" API parameter is provided.".
+
+ [32m✓[39m test-src/notesInline.test.jsx [2m ([22m[2m29 tests[22m[2m)[22m[33m 9125[2mms[22m[39m
+ [32m✓[39m test-src/monocotRootLabel.test.jsx [2m ([22m[2m30 tests[22m[2m)[22m[33m 21984[2mms[22m[39m
+ [32m✓[39m test-src/monocotRootMismatch.test.jsx [2m ([22m[2m31 tests[22m[2m)[22m[33m 25693[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/monocotRootExam.test.jsx [2m ([22m[2m50 tests[22m[2m)[22m[33m 27060[2mms[22m[39m
+ [32m✓[39m test-src/monocotStemLabel.test.jsx [2m ([22m[2m30 tests[22m[2m)[22m[33m 32240[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | test-src/labUuidMapping.test.jsx[2m > [22m[2mExisting Lab navigation and rendering (14)[2m > 
+[22m[2mChapterPage opens the Lab tab for a database-backed mapped chapter[22m[39m
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead 
+to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace 
+the shorthand with separate values.
+    at div
+    at ChapterPage (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\t
+est-src\AppUnderTest.jsx:26898:24)
+
+ [32m✓[39m test-src/labUuidMapping.test.jsx [2m ([22m[2m24 tests[22m[2m)[22m[33m 2948[2mms[22m[39m
+ [32m✓[39m test-src/plantCellLabel.test.jsx [2m ([22m[2m25 tests[22m[2m)[22m[33m 10863[2mms[22m[39m
+ [32m✓[39m test-src/monocotStemMismatch.test.jsx [2m ([22m[2m31 tests[22m[2m)[22m[33m 37236[2mms[22m[39m
+ [32m✓[39m test-src/monocotStemExam.test.jsx [2m ([22m[2m50 tests[22m[2m)[22m[33m 39701[2mms[22m[39m
+ [32m✓[39m test-src/plantCellIdentify.test.jsx [2m ([22m[2m28 tests[22m[2m)[22m[33m 40577[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/monocotStemFoundation.test.jsx [2m ([22m[2m27 tests[22m[2m)[22m[33m 10367[2mms[22m[39m
+ [32m✓[39m test-src/monocotStemExplore.test.jsx [2m ([22m[2m22 tests[22m[2m)[22m[33m 12098[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/monocotRootExplore.test.jsx [2m ([22m[2m22 tests[22m[2m)[22m[33m 8240[2mms[22m[39m
+ [32m✓[39m test-src/monocotRootFoundation.test.jsx [2m ([22m[2m21 tests[22m[2m)[22m[33m 4320[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/plantCellExplore.test.jsx [2m ([22m[2m17 tests[22m[2m)[22m[33m 3790[2mms[22m[39m
+ [32m✓[39m test-src/myvizzionLogo.test.jsx [2m ([22m[2m20 tests[22m[2m)[22m[33m 3479[2mms[22m[39m
+ [32m✓[39m test-src/mismatchMode.test.jsx [2m ([22m[2m11 tests[22m[2m)[22m[33m 2723[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/plantCellFoundation.test.jsx [2m ([22m[2m21 tests[22m[2m)[22m[33m 305[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/identifyMode.test.jsx [2m ([22m[2m14 tests[22m[2m)[22m[33m 11003[2mms[22m[39m
+ [32m✓[39m test-src/labDeleteGuard.test.jsx [2m ([22m[2m11 tests[22m[2m)[22m[33m 1233[2mms[22m[39m
+ [32m✓[39m test-src/monocotRootIdentify.test.jsx [2m ([22m[2m30 tests[22m[2m)[22m[33m 55628[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/labelMode.test.jsx [2m ([22m[2m10 tests[22m[2m)[22m[33m 2899[2mms[22m[39m
+ [32m✓[39m test-src/plantCellExam.test.jsx [2m ([22m[2m48 tests[22m[2m)[22m[33m 56853[2mms[22m[39m
+ [32m✓[39m test-src/monocotStemIdentify.test.jsx [2m ([22m[2m30 tests[22m[2m)[22m[33m 60862[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m24 passed[39m[22m[90m (24)[39m
+[2m      Tests [22m [1m[32m632 passed[39m[22m[90m (632)[39m
+[2m   Start at [22m 14:35:16
+[2m   Duration [22m 69.02s[2m (transform 5.54s, setup 12.57s, collect 83.83s, tests 481.23s, environment 80.66s, prepare 10.06s)[22m
+

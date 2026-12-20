@@ -1092,24 +1092,119 @@ const LEADERBOARD = [
 // ─── TOKENS ───────────────────────────────────────────────────────────────────
 
 const T = {
-  g900:"#022C22", g800:"#064E3B", g700:"#065F46", g600:"#0A5C36",
+  g900:"var(--bv-t-g900, #022C22)", g800:"var(--bv-t-g800, #064E3B)",
+  g700:"var(--bv-t-g700, #065F46)", g600:"var(--bv-t-g600, #0A5C36)",
   g500:"#059669", g400:"#10B981", g300:"#34D399", g200:"#6EE7B7",
   g100:"#A7F3D0", g50:"#ECFDF5", g25:"#F0FDF4",
-  surface:"#FFFFFF", bg:"#F8FFFE",
-  text:"#0D1F17", textMid:"#374151", textLight:"#6B7280", textFaint:"#9CA3AF",
-  border:"#E5F7EF",
+  surface:"var(--bv-t-surface, #FFFFFF)", bg:"#F8FFFE",
+  text:"var(--bv-t-text, #0D1F17)", textMid:"var(--bv-t-text-mid, #374151)",
+  textLight:"var(--bv-t-text-light, #6B7280)", textFaint:"var(--bv-t-text-faint, #9CA3AF)",
+  border:"var(--bv-t-border, #E5F7EF)",
   purple:"#7C3AED", blue:"#2563EB", amber:"#D97706", red:"#DC2626", sky:"#0EA5E9",
+};
+
+const BV_ROLES = {
+  primaryBg: "var(--bv-role-primary-bg, linear-gradient(135deg,#0A5C36,#10B981))",
+  primaryText: "var(--bv-role-primary-text, #fff)",
+  accent: "var(--bv-role-accent, #0A5C36)",
+  accentSoft: "var(--bv-role-accent-soft, #ECFDF5)",
+  accentText: "var(--bv-role-accent-text, #0A5C36)",
+  bioGreen: "var(--bv-role-bio-green, #059669)",
+  bioGreenSoft: "var(--bv-role-bio-green-soft, #ECFDF5)",
+  aiBg: "var(--bv-role-ai-bg, linear-gradient(135deg,#7C3AED,#6D28D9))",
+  aiAccent: "var(--bv-role-ai-accent, #7C3AED)",
+  aiShadow: "var(--bv-role-ai-shadow, 0 6px 20px rgba(124,58,237,0.45))",
+  aiRipple: "var(--bv-role-ai-ripple, rgba(124,58,237,0.2))",
+  inputBg: "var(--bv-role-input-bg, #F0FDF4)",
+  serif: "var(--bv-serif, inherit)",
+};
+
+const BV_LEGACY_RESET_VARS = {
+  "--bv-t-g900": "#022C22", "--bv-t-g800": "#064E3B",
+  "--bv-t-g700": "#065F46", "--bv-t-g600": "#0A5C36", "--bv-t-g600-80": "rgba(10, 92, 54, 0.8)", "--bv-t-g600-13": "#0A5C3622",
+  "--bv-t-surface": "#FFFFFF", "--bv-t-text": "#0D1F17",
+  "--bv-t-text-mid": "#374151", "--bv-t-text-light": "#6B7280",
+  "--bv-t-text-faint": "#9CA3AF", "--bv-t-border": "#E5F7EF",
+  "--bv-role-primary-bg": "linear-gradient(135deg,#0A5C36,#10B981)",
+  "--bv-role-primary-text": "#fff", "--bv-role-accent": "#0A5C36",
+  "--bv-role-accent-soft": "#ECFDF5", "--bv-role-accent-text": "#0A5C36",
+  "--bv-role-bio-green": "#059669",
+  "--bv-role-bio-green-soft": "#ECFDF5",
+  "--bv-role-ai-bg": "linear-gradient(135deg,#7C3AED,#6D28D9)",
+  "--bv-role-ai-accent": "#7C3AED",
+  "--bv-role-ai-shadow": "0 6px 20px rgba(124,58,237,0.45)",
+  "--bv-role-ai-ripple": "rgba(124,58,237,0.2)",
+  "--bv-ai-border": "none",
+  "--bv-role-input-bg": "#F0FDF4",
+  "--bv-serif": "initial",
+  "--bv-xp-bg": "#FEF3C7", "--bv-xp-color": "#D97706",
+  "--bv-level4-bg": "#EDE9FE", "--bv-level4-color": "#7C3AED",
+  // Stage 3d reset entries (exact legacy fallbacks)
+  "--bv-tag-kcet-bg": "#EEF2FF", "--bv-tag-kcet-c": "#6366F1",
+  "--bv-tag-neet-bg": "#FEF3C7", "--bv-tag-neet-c": "#D97706",
+  "--bv-tag-pu-bg": "#ECFDF5", "--bv-tag-pu-c": "#059669",
+  "--bv-tag-hard-bg": "#FEF2F2", "--bv-tag-hard-c": "#DC2626",
+  "--bv-qnum-bg": "transparent", "--bv-qnum-color": "#9CA3AF", "--bv-qnum-pad": "0",
+  "--bv-kcet-card-bg": "#EDE9FE", "--bv-kcet-card-c": "#7C3AED", "--bv-kcet-card-border-idle": "#7C3AED22",
+  "--bv-neet-card-c": "#DC2626",
+  "--bv-banner-bg": "linear-gradient(135deg,#0A5C36,#065F46)",
+  "--bv-banner-meta": "rgba(255,255,255,0.62)", "--bv-banner-bar": "#34D399",
+  "--bv-opt-sel-bg": "#ECFDF5", "--bv-opt-sel-border": "#0A5C36", "--bv-opt-sel-c": "#0A5C36",
+  "--bv-score-mid": "#F59E0B", "--bv-score-low": "#EF4444",
+  "--bv-syl-num-bg": "initial", "--bv-syl-exp-bg": "#ECFDF5", "--bv-syl-exp-border": "#10B981",
+  "--bv-note-btn-bg": "#F0FDF4", "--bv-note-btn-c": "#0A5C36", "--bv-note-btn-border": "#6EE7B7",
+  "--bv-saved-c": "#D97706",
+  "--bv-fc-front-bg": "linear-gradient(135deg,#064E3B,#022C22)",
+  "--bv-fc-back-bg": "linear-gradient(135deg,#0A5C36,#065F46)",
+  "--bv-fc-hint": "rgba(255,255,255,0.4)", "--bv-fc-stat-total": "#7C3AED",
+  "--bv-fc-filter-easy": "#0A5C36", "--bv-fc-filter-med": "#D97706", "--bv-fc-filter-hard": "#DC2626",
+  "--bv-mode-speed-bg": "#D97706", "--bv-mode-speed-end": "#D97706CC",
+  "--bv-mode-topic-bg": "#7C3AED", "--bv-mode-topic-end": "#7C3AEDCC", "--bv-mode-topic-border": "none",
+  "--bv-hub-card-top": "1px solid #E5F7EF", "--bv-timer-c": "#D97706",
+  "--bv-qbar-bg": "#A7F3D0", "--bv-qbar-fill": "#059669",
+  "--bv-ach-bg": "#F0FDF4", "--bv-ach-border": "#34D399", "--bv-ach-c": "#0A5C36",
+  "--bv-lb-self-bg": "#F0FDF4", "--bv-test-accent": "1px solid #E5F7EF",
+  // Stage 3e reset entries (exact legacy fallbacks)
+  "--bv-ai-minw": "auto",
+  "--bv-ai-msg-user-bg": "linear-gradient(135deg,#0A5C36,#059669)",
+  "--bv-ai-msg-user-c": "#fff",
+  "--bv-ai-coach-bg": "linear-gradient(135deg,#7C3AED,#6D28D9)",
+  "--bv-ai-coach-border": "1px solid #E5F7EF",
+  "--bv-ai-avatar-bg": "linear-gradient(135deg,#7C3AED,#6D28D9)",
+  "--bv-3e-purple-bg": "#EDE9FE", "--bv-3e-purple-c": "#7C3AED",
+  "--bv-3e-indigo-bg": "#EEF2FF", "--bv-3e-indigo-c": "#6366F1",
+  "--bv-3e-indigo-banner": "linear-gradient(135deg,#1E1B4B,#3730A3)",
+  "--bv-3e-indigo-plan": "linear-gradient(135deg,#1E1B4B,#312E81)",
+  "--bv-3e-indigo-card": "linear-gradient(135deg,#6366F1,#4338CA)",
+  "--bv-3e-amber-c": "#D97706",
+  "--bv-3e-ring-avg": "#7C3AED", "--bv-3e-ring-tests": "#D97706",
+  "--bv-3e-mem-flip-bg": "linear-gradient(135deg,#7C3AED,#6D28D9)",
+  "--bv-3e-mem-flip-border": "none",
+  "--bv-3e-mem-match-bg": "linear-gradient(135deg,#0A5C36,#10B981)",
+  "--bv-3e-ai-reply-bg": "linear-gradient(135deg,rgba(124,58,237,0.05),rgba(109,40,217,0.08))",
+  "--bv-3e-ai-reply-border": "rgba(124,58,237,0.2)",
+  "--bv-3e-cta-inv-c": "#7C3AED",
+  "--bv-3e-profile-avatar": "linear-gradient(135deg,#0A5C36,#10B981)",
+  "--bv-3e-profile-avatar-border": "none",
+  "--bv-3e-speed-active-bg": "linear-gradient(135deg,#059669,#0A5C36)",
+  "--bv-3e-speed-active-c": "#fff",
+  "--bv-3e-speed-active-border": "#0A5C36",
+  "--bv-orange": "initial", "--bv-orange-dark": "initial", "--bv-orange-soft": "initial",
+  "--bv-green": "initial", "--bv-green-dark": "initial", "--bv-green-soft": "initial",
+  "--bv-charcoal": "initial", "--bv-charcoal-2": "initial", "--bv-charcoal-3": "initial",
+  "--bv-ivory": "initial", "--bv-ivory-deep": "initial", "--bv-surface": "initial",
+  "--bv-ink": "initial", "--bv-ink-mid": "initial", "--bv-ink-soft": "initial", "--bv-border": "initial",
 };
 
 // ─── STYLES ───────────────────────────────────────────────────────────────────
 
 const S = {
   btn: { padding:"12px 22px", borderRadius:"12px", border:"none", cursor:"pointer", fontSize:"14px", fontWeight:"600", transition:"all 0.18s", display:"inline-flex", alignItems:"center", gap:"8px" },
-  btnPrimary: { background:`linear-gradient(135deg,${T.g600},${T.g400})`, color:"#fff", width:"100%", justifyContent:"center" },
-  btnOutline: { background:"transparent", color:T.g600, border:`2px solid ${T.g600}` },
+  btnPrimary: { background:BV_ROLES.primaryBg, color:BV_ROLES.primaryText, width:"100%", justifyContent:"center" },
+  btnOutline: { background:"transparent", color:BV_ROLES.accentText, border:`2px solid ${BV_ROLES.accent}` },
   btnGhost: { background:"transparent", color:T.textLight, border:"none" },
   btnSm: { padding:"7px 13px", fontSize:"12.5px", borderRadius:"9px" },
-  input: { width:"100%", padding:"12px 15px", borderRadius:"11px", border:`1.5px solid ${T.border}`, fontSize:"14.5px", outline:"none", background:T.g25, color:T.text, boxSizing:"border-box", marginBottom:"13px" },
+  input: { width:"100%", padding:"12px 15px", borderRadius:"11px", border:`1.5px solid ${T.border}`, fontSize:"14.5px", outline:"none", background:BV_ROLES.inputBg, color:T.text, boxSizing:"border-box", marginBottom:"13px" },
   label: { fontSize:"11px", fontWeight:"700", color:T.textMid, display:"block", marginBottom:"5px", textTransform:"uppercase", letterSpacing:"0.07em" },
   card: { background:T.surface, borderRadius:"15px", padding:"20px", border:`1px solid ${T.border}`, boxShadow:"0 1px 5px rgba(0,0,0,0.04)", transition:"all 0.2s" },
   page: { padding:"26px 30px", maxWidth:"1220px" },
@@ -1133,11 +1228,18 @@ const S = {
   h3: { fontSize:"15px", fontWeight:"700", color:T.text, margin:0 },
   sub: { fontSize:"13.5px", color:T.textLight, margin:0, lineHeight:"1.55" },
   secTitle: { fontSize:"16px", fontWeight:"700", color:T.text, margin:"0 0 13px" },
-  pBar: { height:"6px", background:"#E5F7EF", borderRadius:"99px", overflow:"hidden" },
+  pBar: { height:"6px", background:T.border, borderRadius:"99px", overflow:"hidden" },
   pFill: (p,c=T.g400) => ({ height:"100%", width:`${p}%`, background:`linear-gradient(90deg,${c},#34D399)`, borderRadius:"99px", transition:"width 0.8s ease" }),
   badge: (c=T.g400,bg=T.g50) => ({ background:bg, color:c, padding:"3px 9px", borderRadius:"99px", fontSize:"11.5px", fontWeight:"600", display:"inline-flex", alignItems:"center", gap:"3px" }),
   tag: (type) => {
-    const m={KCET:{bg:"#EEF2FF",c:"#6366F1"},NEET:{bg:"#FEF3C7",c:"#D97706"},PU:{bg:T.g50,c:"#059669"},Easy:{bg:T.g50,c:"#059669"},Medium:{bg:"#FEF3C7",c:"#D97706"},Hard:{bg:"#FEF2F2",c:"#DC2626"}};
+    const m={
+      KCET:{bg:"var(--bv-tag-kcet-bg, #EEF2FF)",c:"var(--bv-tag-kcet-c, #6366F1)"},
+      NEET:{bg:"var(--bv-tag-neet-bg, #FEF3C7)",c:"var(--bv-tag-neet-c, #D97706)"},
+      PU:{bg:"var(--bv-tag-pu-bg, #ECFDF5)",c:"var(--bv-tag-pu-c, #059669)"},
+      Easy:{bg:"var(--bv-tag-pu-bg, #ECFDF5)",c:"var(--bv-tag-pu-c, #059669)"},
+      Medium:{bg:"var(--bv-tag-neet-bg, #FEF3C7)",c:"var(--bv-tag-neet-c, #D97706)"},
+      Hard:{bg:"var(--bv-tag-hard-bg, #FEF2F2)",c:"var(--bv-tag-hard-c, #DC2626)"},
+    };
     const t=m[type]||m.PU;
     return { background:t.bg, color:t.c, padding:"3px 8px", borderRadius:"99px", fontSize:"11.5px", fontWeight:"600" };
   },
@@ -1176,10 +1278,10 @@ const Icon = ({ name, size=17, color="currentColor" }) => {
 };
 
 const XPBadge = ({ xp }) => (
-  <span style={{ ...S.badge(T.amber,"#FEF3C7"), fontWeight:"700", fontSize:"12.5px" }}>⚡ {(xp||0).toLocaleString()} XP</span>
+  <span style={{ ...S.badge("var(--bv-xp-color, #D97706)","var(--bv-xp-bg, #FEF3C7)"), fontWeight:"700", fontSize:"12.5px" }}>⚡ {(xp||0).toLocaleString()} XP</span>
 );
 
-const CircleProgress = ({ pct, size=80, stroke=7, color=T.g400, bg="#E5F7EF", children }) => {
+const CircleProgress = ({ pct, size=80, stroke=7, color=T.g400, bg="var(--bv-t-border, #E5F7EF)", children }) => {
   const r=(size-stroke*2)/2, circ=2*Math.PI*r, dash=circ*(1-pct/100);
   return (
     <div style={{ position:"relative", width:size, height:size, display:"flex", alignItems:"center", justifyContent:"center" }}>
@@ -2571,26 +2673,32 @@ function BioVisionHome({ user, onNav }) {
     </div>
   );
 
+  const lvlBg = userLevel.level === 4 ? BV.orangeSoft : userLevel.bg;
+  const lvlColor = userLevel.level === 4 ? BV_ROLES.accentText
+    : userLevel.level === 2 ? BV_ROLES.bioGreen
+    : userLevel.level === 1 ? "#525763"
+    : userLevel.level === 5 ? "#92400E"
+    : userLevel.color;
   return (
     <div style={S.page}>
       {/* Hero */}
       <div style={{ textAlign:"center", maxWidth:"640px", margin:"0 auto 30px" }}>
-        <div style={{ display:"inline-block", padding:"6px 16px", borderRadius:"20px", background:T.g50, border:`1px solid ${T.border}`, fontSize:"12px", color:T.g600, fontWeight:"600", marginBottom:"16px" }}>
+        <div style={{ display:"inline-block", padding:"6px 16px", borderRadius:"20px", background:BV.greenSoft, border:`1px solid ${BV.border}`, fontSize:"12px", color:BV_ROLES.bioGreen, fontWeight:"700", marginBottom:"16px" }}>
           {userLevel.icon} {userLevel.title} · Level {userLevel.level}
         </div>
-        <h1 style={{ ...S.h1, fontSize:"28px", lineHeight:1.15, marginBottom:"12px" }}>
-          Welcome back, <span style={{ background:`linear-gradient(135deg,${T.g600},${T.g400})`, WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>{firstName}</span> 👋
+        <h1 style={{ ...S.h1, fontSize:"28px", lineHeight:1.15, marginBottom:"12px", color:BV.ink }}>
+          Welcome back, <span style={{ color:BV.charcoal, borderBottom:`3px solid ${BV.orange}`, paddingBottom:"1px" }}>{firstName}</span> 👋
         </h1>
         <p style={{ ...S.sub, fontSize:"14px", lineHeight:1.6, marginBottom:"22px" }}>
           Karnataka PU Biology, made visual — pick up where you left off or explore something new.
         </p>
         <div style={{ display:"flex", gap:"10px", justifyContent:"center", flexWrap:"wrap" }}>
-          <button onClick={() => onNav(units[0] ? (units[0].level === "1st PU" ? "1stPU" : "2ndPU") : "1stPU")}
-            style={{ ...S.btn, background:`linear-gradient(135deg,${T.g600},${T.g400})`, color:"#fff", fontWeight:"700", padding:"11px 22px", fontSize:"13.5px" }}>
+          <button type="button" className="bvx-cta" onClick={() => onNav(units[0] ? (units[0].level === "1st PU" ? "1stPU" : "2ndPU") : "1stPU")}
+            style={{ ...S.btn, background:BV_ROLES.primaryBg, color:BV_ROLES.primaryText, fontWeight:"800", padding:"11px 22px", fontSize:"13.5px" }}>
             Continue Learning →
           </button>
-          <button onClick={() => onNav("gameHub")}
-            style={{ ...S.btn, background:"#fff", color:T.text, border:`1.5px solid ${T.border}`, fontWeight:"600", padding:"11px 22px", fontSize:"13.5px" }}>
+          <button type="button" className="bvx-btn-secondary" onClick={() => onNav("gameHub")}
+            style={{ ...S.btn, background:BV.surface, color:BV.ink, border:`1.5px solid ${BV.border}`, fontWeight:"600", padding:"11px 22px", fontSize:"13.5px" }}>
             Take a Quiz
           </button>
         </div>
@@ -2598,23 +2706,23 @@ function BioVisionHome({ user, onNav }) {
 
       {/* Real stats -- same statCards values Dashboard computes, no invented
           numbers. Presented as the reference's compact stats bar (white
-          tiles, green figures) instead of Dashboard's multi-colour tiles. */}
+          tiles, orange top accent, charcoal figures). */}
       <div style={{ ...S.grid4, marginBottom:"26px" }}>
         {statCards.map((s,i)=>(
-          <div key={i} style={{ background:"#fff", border:`1px solid ${T.border}`, borderRadius:"14px", padding:"16px", textAlign:"center" }}>
-            <div style={{ fontSize:"22px", fontWeight:"800", color:T.g600, lineHeight:1.1 }}>{s.value}</div>
-            <div style={{ fontSize:"11.5px", color:T.textFaint, marginTop:"5px" }}>{s.icon} {s.label}</div>
+          <div key={i} style={{ background:BV.surface, border:`1px solid ${BV.border}`, borderTop:`3px solid ${BV.orange}`, borderRadius:"14px", padding:"16px", textAlign:"center" }}>
+            <div style={{ fontSize:"22px", fontWeight:"800", color:BV.charcoal, lineHeight:1.1 }}>{s.value}</div>
+            <div style={{ fontSize:"11.5px", color:T.textLight, marginTop:"5px" }}>{s.icon} {s.label}</div>
           </div>
         ))}
       </div>
 
       {/* Level progress */}
-      <div style={{ ...S.card, padding:"16px 20px", marginBottom:"26px", background:`linear-gradient(135deg,${userLevel.bg},#fff)`, border:`1.5px solid ${userLevel.color}30` }}>
+      <div style={{ ...S.card, padding:"16px 20px", marginBottom:"26px", background:`linear-gradient(135deg,${lvlBg},${BV.surface})`, border:`1.5px solid ${BV.border}`, borderLeft:`4px solid ${userLevel.level === 4 ? BV.orange : lvlColor}` }}>
         <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:"8px" }}>
-          <div style={{ fontSize:"13px", fontWeight:"700", color:userLevel.color }}>{userLevel.title} Progress</div>
-          {nextLevel && <div style={{ fontSize:"12px", color:T.textFaint }}>{(nextLevel.minXP - userXP).toLocaleString()} XP to {nextLevel.title}</div>}
+          <div style={{ fontSize:"13px", fontWeight:"700", color:lvlColor }}>{userLevel.title} Progress</div>
+          {nextLevel && <div style={{ fontSize:"12px", color:T.textLight }}>{(nextLevel.minXP - userXP).toLocaleString()} XP to {nextLevel.title}</div>}
         </div>
-        <div style={S.pBar}><div style={S.pFill(levelPct, userLevel.color)}/></div>
+        <div style={S.pBar}><div style={S.pFill(levelPct, userLevel.level === 4 ? BV.orange : lvlColor)}/></div>
       </div>
 
       {/* Chapters -- real syllabus data, card-grid presentation */}
@@ -2630,12 +2738,12 @@ function BioVisionHome({ user, onNav }) {
             return (
               <button key={key} type="button" onClick={() => onNav(navKey)}
                 style={{ ...S.card, cursor:"pointer", textAlign:"left", display:"flex", gap:"12px", alignItems:"center", padding:"16px", font:"inherit" }}>
-                <div style={{ width:"40px", height:"40px", borderRadius:"11px", background:T.g50, display:"flex", alignItems:"center", justifyContent:"center", fontSize:"20px", flexShrink:0 }}>{c.icon||"📚"}</div>
+                <div style={{ width:"40px", height:"40px", borderRadius:"11px", background:BV.greenSoft, display:"flex", alignItems:"center", justifyContent:"center", fontSize:"20px", flexShrink:0 }}>{c.icon||"📚"}</div>
                 <div style={{ flex:1, minWidth:0 }}>
-                  <div style={{ fontSize:"13.5px", fontWeight:"700", color:T.text }}>{title}</div>
-                  <div style={{ fontSize:"11.5px", color:T.textFaint, marginTop:"2px" }}>{subtitle}</div>
+                  <div style={{ fontSize:"13.5px", fontWeight:"700", color:BV.ink }}>{title}</div>
+                  <div style={{ fontSize:"11.5px", color:T.textLight, marginTop:"2px" }}>{subtitle}</div>
                 </div>
-                <Icon name="arrow" size={13} color={T.textFaint}/>
+                <Icon name="arrow" size={13} color={T.textLight}/>
               </button>
             );
           })}
@@ -2650,9 +2758,9 @@ function BioVisionHome({ user, onNav }) {
             <button key={a.key} type="button" onClick={() => onNav(a.key)}
               style={{ ...S.card, cursor:"pointer", textAlign:"left", padding:"18px", font:"inherit" }}>
               <div style={{ fontSize:"24px", marginBottom:"9px" }}>{a.icon}</div>
-              <div style={{ fontSize:"13.5px", fontWeight:"700", color:T.text, marginBottom:"4px" }}>{a.title}</div>
-              <div style={{ fontSize:"11.5px", color:T.textFaint, marginBottom:"10px" }}>{a.desc}</div>
-              <span style={{ fontSize:"12px", fontWeight:"600", color:T.g600 }}>{a.action} →</span>
+              <div style={{ fontSize:"13.5px", fontWeight:"700", color:BV.ink, marginBottom:"4px" }}>{a.title}</div>
+              <div style={{ fontSize:"11.5px", color:T.textLight, marginBottom:"10px" }}>{a.desc}</div>
+              <span style={{ fontSize:"12px", fontWeight:"700", color:BV_ROLES.accentText }}>{a.action} →</span>
             </button>
           ))}
         </div>
@@ -2664,24 +2772,25 @@ function BioVisionHome({ user, onNav }) {
         {results.length === 0 ? (
           <div style={{ ...S.card, textAlign:"center", padding:"32px 20px" }}>
             <div style={{ fontSize:"36px", marginBottom:"10px" }}>🧪</div>
-            <div style={{ fontSize:"14px", fontWeight:"600", color:T.text }}>No tests taken yet</div>
-            <div style={{ fontSize:"12.5px", color:T.textFaint, marginTop:"4px" }}>Start a chapter test to see your results here</div>
-            <button onClick={()=>onNav("tests")} style={{ ...S.btn, ...S.btnPrimary, marginTop:"14px", width:"auto", padding:"9px 20px", fontSize:"13px" }}>Browse Tests</button>
+            <div style={{ fontSize:"14px", fontWeight:"600", color:BV.ink }}>No tests taken yet</div>
+            <div style={{ fontSize:"12.5px", color:T.textLight, marginTop:"4px" }}>Start a chapter test to see your results here</div>
+            <button type="button" className="bvx-cta" onClick={()=>onNav("tests")} style={{ ...S.btn, ...S.btnPrimary, marginTop:"14px", width:"auto", padding:"9px 20px", fontSize:"13px" }}>Browse Tests</button>
           </div>
         ) : (
           <div style={S.grid3}>
             {results.map((r) => {
               const pct = Math.round((r.score/r.total)*100);
+              const scoreColor = pct>=75?BV_ROLES.bioGreen:pct>=50?"#92400E":"#DC2626";
               return (
                 <div key={r.id} style={{ ...S.card, padding:"14px 16px" }}>
                   <div style={{ display:"flex", justifyContent:"space-between", marginBottom:"5px" }}>
-                    <div style={{ fontSize:"13px", fontWeight:"600" }}>{r.tests?.title || "Test"}</div>
-                    <div style={{ fontSize:"14px", fontWeight:"800", color: pct>=75?T.g400:pct>=50?"#F59E0B":"#EF4444" }}>{pct}%</div>
+                    <div style={{ fontSize:"13px", fontWeight:"600", color:BV.ink }}>{r.tests?.title || "Test"}</div>
+                    <div style={{ fontSize:"14px", fontWeight:"800", color:scoreColor }}>{pct}%</div>
                   </div>
-                  <div style={{ fontSize:"11.5px", color:T.textFaint, marginBottom:"7px" }}>
+                  <div style={{ fontSize:"11.5px", color:T.textLight, marginBottom:"7px" }}>
                     {r.score}/{r.total} correct · {r.tests?.chapters?.chapter_name || ""}
                   </div>
-                  <div style={S.pBar}><div style={S.pFill(pct, pct>=75?T.g400:pct>=50?"#F59E0B":"#EF4444")}/></div>
+                  <div style={S.pBar}><div style={S.pFill(pct, scoreColor)}/></div>
                 </div>
               );
             })}
@@ -2754,7 +2863,7 @@ function SyllabusView({ level, onChapter }) {
       <div style={{ fontSize:"32px", marginBottom:"10px" }}>⚠️</div>
       <div style={{ fontSize:"14px", fontWeight:"700", color:T.text, marginBottom:"6px" }}>Couldn't load the syllabus</div>
       <div style={{ fontSize:"12.5px", color:T.textFaint, marginBottom:"16px" }}>{loadError}</div>
-      <button onClick={load} style={{ ...S.btn, background:`linear-gradient(135deg,${T.g600},${T.g400})`, color:"#fff", padding:"9px 20px", margin:"0 auto" }}>
+      <button onClick={load} style={{ ...S.btn, background:BV_ROLES.primaryBg, color:BV_ROLES.primaryText, padding:"9px 20px", margin:"0 auto" }}>
         ↻ Retry
       </button>
     </div>
@@ -2776,9 +2885,9 @@ function SyllabusView({ level, onChapter }) {
           <div key={unit.id||ui} style={{ marginBottom:"11px" }}>
             <div onClick={()=>setExpanded(expanded===unit.id?null:unit.id)}
               style={{ ...S.card, cursor:"pointer", padding:"14px 18px", display:"flex", alignItems:"center", justifyContent:"space-between",
-                background:expanded===unit.id?T.g50:T.surface, borderColor:expanded===unit.id?T.g400:T.border }}>
+                background:expanded===unit.id?"var(--bv-syl-exp-bg, #ECFDF5)":T.surface, borderColor:expanded===unit.id?"var(--bv-syl-exp-border, #10B981)":T.border }}>
               <div style={{ display:"flex", alignItems:"center", gap:11 }}>
-                <div style={{ width:"32px", height:"32px", borderRadius:"8px", background:`linear-gradient(135deg,${data?.color||T.g600},${data?.accent||T.g400})`, display:"flex", alignItems:"center", justifyContent:"center", color:"#fff", fontSize:"12px", fontWeight:"700" }}>{ui+1}</div>
+                <div style={{ width:"32px", height:"32px", borderRadius:"8px", background:`var(--bv-syl-num-bg, linear-gradient(135deg,${data?.color||T.g600},${data?.accent||T.g400}))`, display:"flex", alignItems:"center", justifyContent:"center", color:"#fff", fontSize:"12px", fontWeight:"700", flexShrink:0 }}>{ui+1}</div>
                 <div>
                   <div style={{ fontSize:"14px", fontWeight:"700" }}>{unit.name||unit.title}</div>
                   <div style={{ fontSize:"11.5px", color:T.textLight }}>{chapters.length} chapters</div>
@@ -2793,13 +2902,13 @@ function SyllabusView({ level, onChapter }) {
                   return (
                     <div key={ch.id} onClick={()=>onChapter(ch,level)}
                       style={{ ...S.card, padding:"13px 15px", cursor:"pointer", display:"flex", alignItems:"center", gap:"13px" }}
-                      onMouseEnter={e=>{e.currentTarget.style.borderColor=data?.color||T.g600;e.currentTarget.style.transform="translateX(4px)";}}
+                      onMouseEnter={e=>{e.currentTarget.style.borderColor=`var(--bv-role-accent, ${data?.color||T.g600})`;e.currentTarget.style.transform="translateX(4px)";}}
                       onMouseLeave={e=>{e.currentTarget.style.borderColor=T.border;e.currentTarget.style.transform="";}}>
                       <span style={{ fontSize:"17px" }}>📖</span>
                       <div style={{ flex:1 }}>
                         <div style={{ display:"flex", justifyContent:"space-between", marginBottom:"5px" }}>
                           <span style={{ fontSize:"13px", fontWeight:"600" }}>{ch.chapter_name||ch.title}</span>
-                          <span style={{ fontSize:"11.5px", color:pct>=100?"#10B981":T.textFaint, fontWeight:"600" }}>{pct>=100?"✅":pct>0?`${pct}%`:"—"}</span>
+                          <span style={{ fontSize:"11.5px", color:pct>=100?"var(--bv-role-bio-green, #10B981)":T.textFaint, fontWeight:"600" }}>{pct>=100?"✅":pct>0?`${pct}%`:"—"}</span>
                         </div>
                         <div style={S.pBar}><div style={S.pFill(pct)}/></div>
                       </div>
@@ -9664,7 +9773,7 @@ function ControlBar({ playing, onPlayPause, onRestart, onStepBack, onStepForward
       <div style={{ display: "flex", gap: 4, marginLeft: 6 }}>
         {[0.5, 1, 2].map(s => (
           <button key={s} className="viz-btn" onClick={() => onSpeedChange(s)}
-            style={{ ...S.btn, ...S.btnSm, background: speed === s ? `linear-gradient(135deg, ${T.g500}, ${T.g600})` : "#fff", color: speed === s ? "#fff" : T.textMid, border: `1.5px solid ${speed === s ? T.g600 : T.border}`, boxShadow: speed === s ? `0 2px 8px ${T.g400}55` : "0 1px 3px rgba(0,0,0,0.05)" }}>
+            style={{ ...S.btn, ...S.btnSm, background: speed === s ? "var(--bv-3e-speed-active-bg, linear-gradient(135deg,#059669,#0A5C36))" : "#fff", color: speed === s ? "var(--bv-3e-speed-active-c, #fff)" : T.textMid, border: `1.5px solid ${speed === s ? "var(--bv-3e-speed-active-border, #0A5C36)" : T.border}`, boxShadow: speed === s ? `0 2px 8px ${T.g400}55` : "0 1px 3px rgba(0,0,0,0.05)" }}>
             {s}x
           </button>
         ))}
@@ -15491,7 +15600,7 @@ function Biology3DViewer({ chapter, model, animation }) {
             <div style={{ display: "flex", gap: 4, marginLeft: 6 }}>
               {[0.5, 1, 2].map(s => (
                 <button key={s} className="viz-btn" onClick={() => setSpeed(s)}
-                  style={{ ...S.btn, ...S.btnSm, background: speed === s ? `linear-gradient(135deg, ${T.g500}, ${T.g600})` : "#fff", color: speed === s ? "#fff" : T.textMid, border: `1.5px solid ${speed === s ? T.g600 : T.border}`, boxShadow: speed === s ? `0 2px 8px ${T.g400}55` : "0 1px 3px rgba(0,0,0,0.05)" }}>
+                  style={{ ...S.btn, ...S.btnSm, background: speed === s ? "var(--bv-3e-speed-active-bg, linear-gradient(135deg,#059669,#0A5C36))" : "#fff", color: speed === s ? "var(--bv-3e-speed-active-c, #fff)" : T.textMid, border: `1.5px solid ${speed === s ? "var(--bv-3e-speed-active-border, #0A5C36)" : T.border}`, boxShadow: speed === s ? `0 2px 8px ${T.g400}55` : "0 1px 3px rgba(0,0,0,0.05)" }}>
                   {s}x
                 </button>
               ))}
@@ -15669,7 +15778,7 @@ function ChapterPage({ chapter, level, onBack }) {
         <div style={{ fontSize:"48px", marginBottom:"14px" }}>⚠️</div>
         <div style={{ fontSize:"16px", fontWeight:"700", color:T.text, marginBottom:"8px" }}>Couldn't load "{chapterName}"</div>
         <div style={{ fontSize:"13.5px", color:T.textLight, lineHeight:"1.6", maxWidth:"400px", margin:"0 auto 20px" }}>{loadError}</div>
-        <button onClick={load} style={{ ...S.btn, background:`linear-gradient(135deg,${T.g600},${T.g400})`, color:"#fff", padding:"9px 20px", margin:"0 auto" }}>
+        <button onClick={load} style={{ ...S.btn, background:BV_ROLES.primaryBg, color:BV_ROLES.primaryText, padding:"9px 20px", margin:"0 auto" }}>
           ↻ Retry
         </button>
       </div>
@@ -15697,25 +15806,25 @@ function ChapterPage({ chapter, level, onBack }) {
   return (
     <div style={S.page}>
       <button onClick={onBack} style={{ ...S.btn, ...S.btnGhost, padding:"6px 0", marginBottom:"13px", fontSize:"13px", color:T.textLight }}>← Back</button>
-      <div style={{ background:`linear-gradient(135deg,${T.g600},${T.g700})`, borderRadius:"16px", padding:"20px 24px", marginBottom:"20px" }}>
-        <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:"9px" }}>
+      <div style={{ background:"var(--bv-banner-bg, linear-gradient(135deg,#0A5C36,#065F46))", borderRadius:"16px", padding:"20px 24px", marginBottom:"20px" }}>
+        <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:"9px", flexWrap:"wrap", gap:8 }}>
           <h1 style={{ ...S.h2, color:"#fff", margin:0 }}>{chapterName}</h1>
           <span style={S.badge("#34D399","rgba(52,211,153,0.15)")}>{level}</span>
         </div>
-        <div style={{ display:"flex", gap:16, marginBottom:"12px" }}>
+        <div style={{ display:"flex", gap:16, marginBottom:"12px", flexWrap:"wrap" }}>
           {[`🎥 ${videos.length} videos`,`📝 ${notes.length} notes`,`❓ ${questions.length} questions`].map((t,i)=>(
-            <span key={i} style={{ color:"rgba(255,255,255,0.62)", fontSize:"12px" }}>{t}</span>
+            <span key={i} style={{ color:"var(--bv-banner-meta, rgba(255,255,255,0.62))", fontSize:"12px" }}>{t}</span>
           ))}
         </div>
         <div style={{ height:"5px", background:"rgba(255,255,255,0.17)", borderRadius:"99px" }}>
-          <div style={{ height:"100%", width:`${progress?.pct||0}%`, background:"#34D399", borderRadius:"99px" }}/>
+          <div style={{ height:"100%", width:`${progress?.pct||0}%`, background:"var(--bv-banner-bar, #34D399)", borderRadius:"99px" }}/>
         </div>
-        <div style={{ color:"rgba(255,255,255,0.52)", fontSize:"11px", marginTop:"4px" }}>{progress?.pct||0}% complete</div>
+        <div style={{ color:"var(--bv-banner-meta, rgba(255,255,255,0.52))", fontSize:"11px", marginTop:"4px" }}>{progress?.pct||0}% complete</div>
       </div>
       <div style={{ display:"flex", gap:"7px", marginBottom:"18px", flexWrap:"wrap" }}>
         {tabs.map(t=>(
           <button key={t.key} onClick={()=>setTab(t.key)}
-            style={{ ...S.btn, ...S.btnSm, background:tab===t.key?T.g600:"#fff", color:tab===t.key?"#fff":T.textMid, border:`1.5px solid ${tab===t.key?T.g600:T.border}` }}>
+            style={{ ...S.btn, ...S.btnSm, background:tab===t.key?BV_ROLES.primaryBg:"#fff", color:tab===t.key?BV_ROLES.primaryText:T.textMid, border:`1.5px solid ${tab===t.key?BV_ROLES.accent:T.border}` }}>
             {t.label}
           </button>
         ))}
@@ -16163,12 +16272,12 @@ function ConnectedQuestionsTab({ questions }) {
 
   return (
     <div>
-      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:"14px" }}>
+      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:"14px", flexWrap:"wrap", gap:8 }}>
         <h2 style={S.secTitle}>Questions ({filtered.length})</h2>
-        <div style={{ display:"flex", gap:6 }}>
+        <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
           {["All","PU","KCET","NEET"].map(f=>(
             <button key={f} onClick={()=>setFilter(f)}
-              style={{ ...S.btn, ...S.btnSm, background:filter===f?T.g600:"#fff", color:filter===f?"#fff":T.textMid, border:`1.5px solid ${filter===f?T.g600:T.border}`, fontSize:"12px" }}>{f}</button>
+              style={{ ...S.btn, ...S.btnSm, background:filter===f?BV_ROLES.primaryBg:"#fff", color:filter===f?BV_ROLES.primaryText:T.textMid, border:`1.5px solid ${filter===f?BV_ROLES.accent:T.border}`, fontSize:"12px" }}>{f}</button>
           ))}
         </div>
       </div>
@@ -16179,25 +16288,25 @@ function ConnectedQuestionsTab({ questions }) {
           const opts = [q.option_a,q.option_b,q.option_c,q.option_d];
           return (
             <div key={q.id} style={S.card}>
-              <div style={{ display:"flex", gap:7, marginBottom:"9px" }}>
-                <span style={{ fontSize:"12px", fontWeight:"700", color:T.textFaint }}>Q{qi+1}.</span>
+              <div style={{ display:"flex", gap:7, marginBottom:"9px", alignItems:"center", flexWrap:"wrap" }}>
+                <span style={{ fontSize:"12px", fontWeight:"700", background:"var(--bv-qnum-bg, transparent)", color:"var(--bv-qnum-color, #9CA3AF)", padding:"var(--bv-qnum-pad, 0)", borderRadius:"99px" }}>Q{qi+1}.</span>
                 <span style={S.tag(q.exam_type)}>{q.exam_type}</span>
                 <span style={S.tag(q.difficulty)}>{q.difficulty}</span>
                 {q.year && <span style={S.badge(T.textFaint,"#F3F4F6")}>{q.year}</span>}
               </div>
-              <p style={{ fontSize:"14px", fontWeight:"500", marginBottom:"11px", lineHeight:"1.55" }}>{q.question}</p>
+              <p style={{ fontFamily:BV_ROLES.serif, fontSize:"14px", fontWeight:"500", marginBottom:"11px", lineHeight:"1.55" }}>{q.question}</p>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"6px", marginBottom:"11px" }}>
                 {opts.map((opt,oi)=>{
                   const rev=v.revealed, ok=oi===correctIdx;
                   return (
-                    <div key={oi} style={{ padding:"8px 12px", borderRadius:"8px", border:`1.5px solid ${rev?(ok?"#10B981":T.border):T.border}`, background:rev?(ok?T.g50:"#F9FAFB"):"#F9FAFB", fontSize:"13px", display:"flex", gap:6 }}>
+                    <div key={oi} style={{ fontFamily:BV_ROLES.serif, padding:"8px 12px", borderRadius:"8px", border:`1.5px solid ${rev?(ok?"#10B981":T.border):T.border}`, background:rev?(ok?BV_ROLES.bioGreenSoft:"#F9FAFB"):"#F9FAFB", fontSize:"13px", display:"flex", gap:6 }}>
                       <span style={{ fontWeight:"700", color:T.textFaint }}>{optionKeys[oi]}.</span>{opt}
-                      {rev&&ok&&<span style={{ marginLeft:"auto", color:T.g400, fontWeight:"700" }}>✓</span>}
+                      {rev&&ok&&<span style={{ marginLeft:"auto", color:BV_ROLES.bioGreen, fontWeight:"700" }}>✓</span>}
                     </div>
                   );
                 })}
               </div>
-              {v.revealed&&v.explanation&&<div style={{ background:T.g50, borderRadius:"8px", padding:"10px 12px", marginBottom:"9px", fontSize:"13px", color:T.g700 }}>💡 {v.explanation}</div>}
+              {v.revealed&&v.explanation&&<div style={{ background:BV_ROLES.bioGreenSoft, borderRadius:"8px", padding:"10px 12px", marginBottom:"9px", fontSize:"13px", color:T.g700 }}>💡 {v.explanation}</div>}
               {v.error&&<div role="alert" style={{ background:"#FEF3C7", borderRadius:"8px", padding:"9px 12px", marginBottom:"9px", fontSize:"12.5px", color:"#92400E" }}>{v.error}</div>}
               <button onClick={()=>toggle(q.id)} disabled={v.busy} style={{ ...S.btn, ...S.btnOutline, ...S.btnSm }}>
                 {v.busy?"Checking...":v.revealed?"Hide Answer":"Show Answer"}
@@ -16288,7 +16397,7 @@ function ConnectedTestsTab({ tests, chapterId }) {
               </div>
             </div>
             <button onClick={()=>startTest(t)} disabled={loadingTest}
-              style={{ ...S.btn, ...S.btnSm, background:`linear-gradient(135deg,${T.g600},${T.g400})`, color:"#fff" }}>
+              style={{ ...S.btn, ...S.btnSm, background:BV_ROLES.primaryBg, color:BV_ROLES.primaryText }}>
               {loadingTest?"Loading…":"Start Test"}
             </button>
           </div>
@@ -16304,7 +16413,7 @@ function ConnectedTestsTab({ tests, chapterId }) {
     return (
       <div style={{ ...S.card, textAlign:"center", padding:"40px" }}>
         <div style={{ fontSize:"52px", marginBottom:"12px" }}>{pct>=80?"🏆":pct>=60?"😊":"📚"}</div>
-        <div style={{ fontSize:"40px", fontWeight:"900", color:pct>=80?T.g400:pct>=60?"#F59E0B":"#EF4444" }}>{score}/{total}</div>
+        <div style={{ fontSize:"40px", fontWeight:"900", color:pct>=80?BV_ROLES.bioGreen:pct>=60?"var(--bv-score-mid, #F59E0B)":"var(--bv-score-low, #EF4444)" }}>{score}/{total}</div>
         <div style={{ fontSize:"16px", color:T.textMid, marginTop:"6px" }}>{pct}% accuracy</div>
         <div style={{ fontSize:"12.5px", color:T.textFaint, marginTop:"4px" }}>Result saved to your progress!</div>
         <button onClick={()=>setActiveTest(null)} style={{ ...S.btn, ...S.btnPrimary, marginTop:"20px", width:"auto", padding:"11px 28px" }}>Back to Tests</button>
@@ -16315,23 +16424,23 @@ function ConnectedTestsTab({ tests, chapterId }) {
   const m=Math.floor(timeLeft/60), sec=timeLeft%60;
   return (
     <div>
-      <div style={{ ...S.card, background:`linear-gradient(135deg,${T.g600},${T.g700})`, padding:"14px 18px", marginBottom:"16px" }}>
+      <div style={{ ...S.card, background:"var(--bv-banner-bg, linear-gradient(135deg,#0A5C36,#065F46))", padding:"14px 18px", marginBottom:"16px" }}>
         <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
           <span style={{ color:"#fff", fontWeight:"700" }}>🧪 {activeTest.title}</span>
           <span style={{ color:timeLeft<60?"#FCA5A5":"#34D399", fontWeight:"800" }}>{m}:{sec.toString().padStart(2,"0")}</span>
         </div>
         <div style={{ height:"4px", background:"rgba(255,255,255,0.2)", borderRadius:"99px", marginTop:"9px" }}>
-          <div style={{ height:"100%", width:`${Object.keys(answers).length/testQuestions.length*100}%`, background:"#34D399", borderRadius:"99px" }}/>
+          <div style={{ height:"100%", width:`${Object.keys(answers).length/testQuestions.length*100}%`, background:"var(--bv-banner-bar, #34D399)", borderRadius:"99px" }}/>
         </div>
       </div>
       {testQuestions.map((q,qi)=>(
         <div key={q.id} style={{ ...S.card, marginBottom:"12px" }}>
-          <p style={{ fontSize:"14px", fontWeight:"600", marginBottom:"11px" }}><span style={{ color:T.textFaint,marginRight:"6px" }}>Q{qi+1}.</span>{q.question}</p>
+          <p style={{ fontFamily:BV_ROLES.serif, fontSize:"14px", fontWeight:"600", marginBottom:"11px" }}><span style={{ background:"var(--bv-qnum-bg, transparent)", color:"var(--bv-qnum-color, #9CA3AF)", padding:"var(--bv-qnum-pad, 0)", borderRadius:"99px", marginRight:"6px", fontSize:"12.5px" }}>Q{qi+1}.</span>{q.question}</p>
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:6 }}>
             {[q.option_a,q.option_b,q.option_c,q.option_d].map((opt,oi)=>(
               <div key={oi} onClick={()=>setAnswers(a=>({...a,[q.id]:oi}))}
-                style={{ padding:"8px 12px", borderRadius:"8px", border:`2px solid ${answers[q.id]===oi?T.g600:T.border}`, background:answers[q.id]===oi?T.g50:"#F9FAFB", cursor:"pointer", fontSize:"13px", display:"flex", gap:6, transition:"all 0.14s" }}>
-                <span style={{ fontWeight:"700", color:answers[q.id]===oi?T.g600:T.textFaint }}>{["A","B","C","D"][oi]}.</span>{opt}
+                style={{ fontFamily:BV_ROLES.serif, padding:"8px 12px", borderRadius:"8px", border:`2px solid ${answers[q.id]===oi?"var(--bv-opt-sel-border, #0A5C36)":T.border}`, background:answers[q.id]===oi?"var(--bv-opt-sel-bg, #ECFDF5)":"#F9FAFB", cursor:"pointer", fontSize:"13px", display:"flex", gap:6, transition:"all 0.14s" }}>
+                <span style={{ fontWeight:"700", color:answers[q.id]===oi?"var(--bv-opt-sel-c, #0A5C36)":T.textFaint }}>{["A","B","C","D"][oi]}.</span>{opt}
               </div>
             ))}
           </div>
@@ -16347,9 +16456,9 @@ function ConnectedTestsTab({ tests, chapterId }) {
 // ─── SHARED QUIZ ENGINE (used by all 4 game modes) ─────────────────────────
 
 const MODE_META = {
-  daily_challenge: { label: "Daily Challenge", icon: "📅", color: T.g600,  timed: false },
-  speed_quiz:      { label: "Speed Quiz",      icon: "⚡", color: T.amber, timed: true  },
-  topic_battle:    { label: "Topic Battle",    icon: "⚔️", color: T.purple,timed: false },
+  daily_challenge: { label: "Daily Challenge", icon: "📅", color: T.g600,  colorEnd: "var(--bv-t-g600-80, rgba(10, 92, 54, 0.8))", timed: false },
+  speed_quiz:      { label: "Speed Quiz",      icon: "⚡", color: "var(--bv-mode-speed-bg, #D97706)", colorEnd: "var(--bv-mode-speed-end, #D97706CC)", timed: true  },
+  topic_battle:    { label: "Topic Battle",    icon: "⚔️", color: "var(--bv-mode-topic-bg, #7C3AED)", colorEnd: "var(--bv-mode-topic-end, #7C3AEDCC)", border: "var(--bv-mode-topic-border, none)", timed: false },
   practice_arena:  { label: "Practice Arena",  icon: "🎯", color: T.blue,  timed: false },
 };
 
@@ -16520,26 +16629,26 @@ function QuizPlayer({ mode, chapterId, chapterName, numQuestions, onExit, onFini
 
   return (
     <div style={{ ...S.card, padding:"26px" }}>
-      <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:16 }}>
+      <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:16, flexWrap:"wrap", gap:8 }}>
         <div style={{ fontSize:13, fontWeight:700, color:T.textLight }}>
           {meta.icon} {meta.label}{chapterName ? ` · ${chapterName}` : ""} — Question {idx+1} of {session.questions.length}
         </div>
-        {meta.timed && <div style={{ fontSize:14, fontWeight:800, color: timeLeft <= 10 ? T.red : T.amber }}>⏱ {timeLeft}s</div>}
+        {meta.timed && <div style={{ fontSize:14, fontWeight:800, color: timeLeft <= 10 ? T.red : "var(--bv-timer-c, #D97706)" }}>⏱ {timeLeft}s</div>}
       </div>
-      <div style={{ height:6, background:T.g100, borderRadius:3, marginBottom:20 }}>
-        <div style={{ height:"100%", width:`${((idx)/session.questions.length)*100}%`, background:T.g500, borderRadius:3 }}/>
+      <div style={{ height:6, background:"var(--bv-qbar-bg, #A7F3D0)", borderRadius:3, marginBottom:20 }}>
+        <div style={{ height:"100%", width:`${((idx)/session.questions.length)*100}%`, background:"var(--bv-qbar-fill, #059669)", borderRadius:3 }}/>
       </div>
-      <div style={{ fontSize:17, fontWeight:700, color:T.text, marginBottom:18 }}>{q.question}</div>
+      <div style={{ fontFamily:BV_ROLES.serif, fontSize:17, fontWeight:700, color:T.text, marginBottom:18 }}>{q.question}</div>
       <div style={{ display:"grid", gap:10, marginBottom:22 }}>
         {options.map(([letter, text]) => (
           <button key={letter} onClick={()=>select(q.id, letter)}
             style={{
-              textAlign:"left", padding:"13px 16px", borderRadius:10, cursor:"pointer",
-              border: answers[q.id]===letter ? `2px solid ${T.g600}` : `1.5px solid ${T.border}`,
-              background: answers[q.id]===letter ? T.g25 : "#fff",
+              fontFamily:BV_ROLES.serif, textAlign:"left", padding:"13px 16px", borderRadius:10, cursor:"pointer",
+              border: answers[q.id]===letter ? "2px solid var(--bv-opt-sel-border, #0A5C36)" : `1.5px solid ${T.border}`,
+              background: answers[q.id]===letter ? "var(--bv-opt-sel-bg, #ECFDF5)" : "#fff",
               fontSize:14, fontWeight: answers[q.id]===letter ? 700 : 500, color:T.text,
             }}>
-            <span style={{ fontWeight:800, color:T.g600, marginRight:8 }}>{letter}.</span>{text}
+            <span style={{ fontWeight:800, color:"var(--bv-opt-sel-c, #0A5C36)", marginRight:8 }}>{letter}.</span>{text}
           </button>
         ))}
       </div>
@@ -16564,13 +16673,13 @@ function AchievementBadgeGrid({ achievements, unlockedIds, compact }) {
         const unlocked = unlockedIds.has(a.id);
         return (
           <div key={a.id} style={{
-            background: unlocked ? T.g25 : "#F3F4F6", border:`1.5px solid ${unlocked?T.g300:T.border}`,
+            background: unlocked ? "var(--bv-ach-bg, #F0FDF4)" : "#F3F4F6", border:`1.5px solid ${unlocked?"var(--bv-ach-border, #34D399)":T.border}`,
             borderRadius:12, padding:"14px", textAlign:"center", opacity: unlocked ? 1 : 0.55,
           }}>
             <div style={{ fontSize:28, marginBottom:6, filter: unlocked ? "none" : "grayscale(1)" }}>{a.icon || "🏅"}</div>
             <div style={{ fontSize:12.5, fontWeight:700, color:T.text }}>{a.title}</div>
             {!compact && <div style={{ fontSize:11, color:T.textFaint, marginTop:3 }}>{a.description}</div>}
-            <div style={{ fontSize:11, fontWeight:700, color: unlocked ? T.g600 : T.textFaint, marginTop:5 }}>
+            <div style={{ fontSize:11, fontWeight:700, color: unlocked ? "var(--bv-ach-c, #0A5C36)" : T.textFaint, marginTop:5 }}>
               {unlocked ? "✓ Unlocked" : `🔒 +${a.xp_reward} XP`}
             </div>
           </div>
@@ -16710,7 +16819,7 @@ function GameHub({ user, onNav }) {
 
       <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))", gap:12, marginBottom:26 }}>
         {[["⚡ XP", xp], ["🔥 Streak", `${streak}d`], ["🏆 Rank", rank ? `#${rank}` : "—"], ["🎖 Level", xpLevelLabel(xp)]].map(([l,v])=>(
-          <div key={l} style={{ ...S.card, textAlign:"center", padding:"14px" }}>
+          <div key={l} style={{ ...S.card, borderTop: "var(--bv-hub-card-top, 1px solid #E5F7EF)", textAlign:"center", padding:"14px" }}>
             <div style={{ fontSize:11, color:T.textFaint, fontWeight:700 }}>{l}</div>
             <div style={{ fontSize:18, fontWeight:800, color:T.g700 }}>{v}</div>
           </div>
@@ -16720,8 +16829,8 @@ function GameHub({ user, onNav }) {
       <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))", gap:14, marginBottom:30 }}>
         {Object.entries(MODE_META).map(([key, m]) => (
           <button key={key} onClick={()=>openMode(key)}
-            style={{ textAlign:"left", padding:"20px", borderRadius:16, border:"none", cursor:"pointer",
-              background:`linear-gradient(135deg, ${m.color}, ${m.color}CC)`, color:"#fff" }}>
+            style={{ textAlign:"left", padding:"20px", borderRadius:16, border:m.border || "none", cursor:"pointer",
+              background:`linear-gradient(135deg, ${m.color}, ${m.colorEnd || `${m.color}CC`})`, color:"#fff" }}>
             <div style={{ fontSize:30, marginBottom:8 }}>{m.icon}</div>
             <div style={{ fontSize:16, fontWeight:800 }}>{m.label}</div>
             <div style={{ fontSize:12.5, opacity:0.9, marginTop:4 }}>
@@ -16745,7 +16854,7 @@ function GameHub({ user, onNav }) {
           <div key={row.id} style={{
             display:"flex", alignItems:"center", gap:12, padding:"11px 16px",
             borderBottom:`1px solid ${T.border}`,
-            background: row.id === user?.id ? T.g25 : "transparent",
+            background: row.id === user?.id ? "var(--bv-lb-self-bg, #F0FDF4)" : "transparent",
           }}>
             <div style={{ width:26, fontWeight:800, color:T.g600 }}>#{row.rank}</div>
             <div style={{ flex:1, fontWeight: row.id===user?.id ? 800 : 500, color:T.text }}>{row.full_name}{row.id===user?.id ? " (you)" : ""}</div>
@@ -16794,13 +16903,13 @@ function Achievements() {
         <h1 style={{ ...S.h1, marginBottom:"3px" }}>🏆 Achievements</h1>
         <p style={S.sub}>Earn badges and XP by reaching milestones in your study journey</p>
       </div>
-      <div style={{ background:`linear-gradient(135deg,${T.g600},${T.g700})`, borderRadius:"16px", padding:"20px", marginBottom:"20px" }}>
+      <div style={{ background:"var(--bv-banner-bg, linear-gradient(135deg,#0A5C36,#065F46))", borderRadius:"16px", padding:"20px", marginBottom:"20px" }}>
         <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:"14px" }}>
           {[["Badges",`${unlocked.length}/${achievements.length}`,"🏅"],["XP from Badges",unlocked.reduce((s,a)=>s+a.xp_reward,0)+"⚡","⚡"],["Locked",`${locked.length} to go`,"🔒"]].map(([l,v,ic],i)=>(
             <div key={i} style={{ textAlign:"center" }}>
               <div style={{ fontSize:"22px", marginBottom:"3px" }}>{ic}</div>
               <div style={{ fontSize:"18px", fontWeight:"800", color:"#fff" }}>{v}</div>
-              <div style={{ fontSize:"11px", color:"rgba(255,255,255,0.55)" }}>{l}</div>
+              <div style={{ fontSize:"11px", color:"var(--bv-banner-meta, rgba(255,255,255,0.55))" }}>{l}</div>
             </div>
           ))}
         </div>
@@ -16864,7 +16973,7 @@ function StudyPlanner() {
             <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:"5px", marginBottom:"13px" }}>
               {[1,2,3,4,5,6,7,8].map(h=>(
                 <button key={h} onClick={()=>setPlan(p=>({...p,hours:h}))}
-                  style={{ ...S.btn, padding:"9px 5px", fontSize:"13.5px", fontWeight:"700", background:plan.hours===h?T.g600:"#F3F4F6", color:plan.hours===h?"#fff":T.textMid, border:"none", justifyContent:"center" }}>
+                  style={{ ...S.btn, padding:"9px 5px", fontSize:"13.5px", fontWeight:"700", background:plan.hours===h?BV_ROLES.primaryBg:"#F3F4F6", color:plan.hours===h?BV_ROLES.primaryText:T.textMid, border:"none", justifyContent:"center" }}>
                   {h}h
                 </button>
               ))}
@@ -16897,7 +17006,7 @@ function StudyPlanner() {
             <div style={{ display:"grid", gridTemplateColumns:"repeat(7,1fr)", gap:"4px" }}>
               {["S","M","T","W","T","F","S"].map((d,i)=><div key={i} style={{ textAlign:"center", fontSize:"11px", fontWeight:"600", color:T.textFaint, padding:"3px 0" }}>{d}</div>)}
               {calData.map((d,i)=>(
-                <div key={i} style={{ aspectRatio:"1", borderRadius:"6px", display:"flex", alignItems:"center", justifyContent:"center", fontSize:"11.5px", fontWeight:d.today?"800":"400", background:d.today?T.g600:d.study&&d.day>0?T.g100:"#F3F4F6", color:d.today?"#fff":d.study&&d.day>0?T.g700:T.textFaint, border:d.today?`2px solid ${T.g400}`:"2px solid transparent" }}>
+                <div key={i} style={{ aspectRatio:"1", borderRadius:"6px", display:"flex", alignItems:"center", justifyContent:"center", fontSize:"11.5px", fontWeight:d.today?"800":"400", background:d.today?"var(--bv-3e-profile-avatar, #0A5C36)":d.study&&d.day>0?T.g100:"#F3F4F6", color:d.today?"#fff":d.study&&d.day>0?T.g700:T.textFaint, border:d.today?`2px solid ${BV_ROLES.accent}`:"2px solid transparent" }}>
                   {d.day>0&&d.day<=30?d.day:""}
                 </div>
               ))}
@@ -16948,9 +17057,9 @@ function KcetAnalyzer() {
         <h1 style={{ ...S.h1, marginBottom:"3px" }}>🎯 KCET Biology Readiness</h1>
         <p style={S.sub}>AI-powered analysis of your KCET preparation across all chapters</p>
       </div>
-      <div style={{ background:`linear-gradient(135deg,${T.g600},${T.g700})`, borderRadius:"18px", padding:"24px", marginBottom:"20px" }}>
+      <div style={{ background:"var(--bv-banner-bg, linear-gradient(135deg,#0A5C36,#065F46))", borderRadius:"18px", padding:"24px", marginBottom:"20px" }}>
         <div style={{ display:"grid", gridTemplateColumns:"auto 1fr", gap:"28px", alignItems:"center" }}>
-          <CircleProgress pct={Math.round(est/180*100)} size={106} stroke={9} color="#34D399" bg="rgba(255,255,255,0.14)">
+          <CircleProgress pct={Math.round(est/180*100)} size={106} stroke={9} color="var(--bv-banner-bar, #34D399)" bg="rgba(255,255,255,0.14)">
             <div style={{ fontSize:"22px", fontWeight:"900", color:"#fff" }}>{est}</div>
             <div style={{ fontSize:"10.5px", color:"rgba(255,255,255,0.55)" }}>/ 180</div>
           </CircleProgress>
@@ -17043,10 +17152,10 @@ function NeetAnalyzer() {
         <h1 style={{ ...S.h1, marginBottom:"3px" }}>🧠 NEET Biology Readiness</h1>
         <p style={S.sub}>Deep analysis of your NEET Biology preparation — unit & chapter level</p>
       </div>
-      <div style={{ background:"linear-gradient(135deg,#1E1B4B,#3730A3)", borderRadius:"18px", padding:"24px", marginBottom:"20px" }}>
+      <div style={{ background:"var(--bv-3e-indigo-banner, linear-gradient(135deg,#1E1B4B,#3730A3))", borderRadius:"18px", padding:"24px", marginBottom:"20px" }}>
         <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:"14px", textAlign:"center" }}>
           {[
-            { label:"Predicted Score", el:<CircleProgress pct={Math.round(predicted/360*100)} size={84} stroke={8} color="#818CF8" bg="rgba(255,255,255,0.12)"><div style={{ fontSize:"17px", fontWeight:"900", color:"#fff" }}>{predicted}</div><div style={{ fontSize:"9.5px", color:"rgba(255,255,255,0.48)" }}>/360</div></CircleProgress> },
+            { label:"Predicted Score", el:<CircleProgress pct={Math.round(predicted/360*100)} size={84} stroke={8} color="var(--bv-banner-bar, #818CF8)" bg="rgba(255,255,255,0.12)"><div style={{ fontSize:"17px", fontWeight:"900", color:"#fff" }}>{predicted}</div><div style={{ fontSize:"9.5px", color:"rgba(255,255,255,0.48)" }}>/360</div></CircleProgress> },
             { label:"Accuracy", el:<CircleProgress pct={accuracy} size={84} stroke={8} color="#F59E0B" bg="rgba(255,255,255,0.12)"><div style={{ fontSize:"17px", fontWeight:"900", color:"#fff" }}>{accuracy}%</div></CircleProgress> },
             { label:"Completion", el:<CircleProgress pct={65} size={84} stroke={8} color="#34D399" bg="rgba(255,255,255,0.12)"><div style={{ fontSize:"17px", fontWeight:"900", color:"#fff" }}>65%</div></CircleProgress> },
             { label:"Strong Units", el:<CircleProgress pct={Math.round(topics.filter(t=>t.pct>=70).length/topics.length*100)} size={84} stroke={8} color="#F472B6" bg="rgba(255,255,255,0.12)"><div style={{ fontSize:"17px", fontWeight:"900", color:"#fff" }}>{topics.filter(t=>t.pct>=70).length}/10</div></CircleProgress> },
@@ -17082,7 +17191,7 @@ function NeetAnalyzer() {
         <div>
           <h2 style={S.secTitle}>🧠 AI Recommendations</h2>
           <div style={{ display:"flex", flexDirection:"column", gap:"11px" }}>
-            <div style={{ background:"linear-gradient(135deg,#1E1B4B,#312E81)", borderRadius:"14px", padding:"18px" }}>
+            <div style={{ background:"var(--bv-3e-indigo-plan, linear-gradient(135deg,#1E1B4B,#312E81))", borderRadius:"14px", padding:"18px" }}>
               <div style={{ fontSize:"15px", fontWeight:"700", color:"#fff", marginBottom:"3px" }}>🎯 NEET Target: 300+</div>
               <div style={{ fontSize:"12.5px", color:"rgba(255,255,255,0.62)", marginBottom:"13px" }}>Currently at {predicted}. Here's your plan:</div>
               {[{ area:"Reproduction", action:"Complete 16 Qs + 2 videos", gain:"+18 marks" },{ area:"Biotechnology", action:"Focus on rDNA technology", gain:"+12 marks" },{ area:"Human Welfare", action:"Disease chapter deep study", gain:"+10 marks" }].map((r,i)=>(
@@ -17136,7 +17245,7 @@ function PYQCenter() {
         <p style={S.sub}>Previous Year Questions from PU Board, KCET, and NEET with full solutions</p>
       </div>
       <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:"12px", marginBottom:"18px" }}>
-        {[{k:"PU",label:"PU Board",qs:"300+",icon:"📚",c:T.g600,bg:T.g50},{k:"KCET",label:"KCET",qs:"400+",icon:"🎯",c:T.purple,bg:"#EDE9FE"},{k:"NEET",label:"NEET",qs:"500+",icon:"🏆",c:T.red,bg:"#FEF2F2"}].map(t=>(
+        {[{k:"PU",label:"PU Board",qs:"300+",icon:"📚",c:BV_ROLES.bioGreen,bg:BV_ROLES.bioGreenSoft},{k:"KCET",label:"KCET",qs:"400+",icon:"🎯",c:"var(--bv-kcet-card-c, #7C3AED)",bg:"var(--bv-kcet-card-bg, #EDE9FE)"},{k:"NEET",label:"NEET",qs:"500+",icon:"🏆",c:"var(--bv-neet-card-c, #DC2626)",bg:"#FEF2F2"}].map(t=>(
           <div key={t.k} onClick={()=>setActiveType(t.k)}
             style={{ ...S.card, cursor:"pointer", textAlign:"center", padding:"16px", border:`2px solid ${activeType===t.k?t.c:T.border}`, background:activeType===t.k?t.bg:T.surface }}>
             <div style={{ fontSize:"26px", marginBottom:"6px" }}>{t.icon}</div>
@@ -17163,32 +17272,32 @@ function PYQCenter() {
       </div>
       <div style={{ display:"flex", justifyContent:"space-between", marginBottom:"11px" }}>
         <span style={{ fontSize:"12.5px", color:T.textLight }}>{filtered.length} questions found</span>
-        <span style={S.badge(T.g400,T.g50)}>Showing {activeType} PYQs</span>
+        <span style={S.badge(BV_ROLES.bioGreen,BV_ROLES.bioGreenSoft)}>Showing {activeType} PYQs</span>
       </div>
       <div style={{ display:"flex", flexDirection:"column", gap:"11px" }}>
         {filtered.length===0&&<div style={{ ...S.card, textAlign:"center", padding:"32px", color:T.textLight }}>No questions match this filter. Try changing the year or chapter.</div>}
         {filtered.map((q,qi)=>(
           <div key={q.id} style={S.card}>
-            <div style={{ display:"flex", gap:7, marginBottom:"9px", flexWrap:"wrap" }}>
-              <span style={{ fontSize:"12px", fontWeight:"700", color:T.textFaint }}>Q{qi+1}.</span>
+            <div style={{ display:"flex", gap:7, marginBottom:"9px", flexWrap:"wrap", alignItems:"center" }}>
+              <span style={{ fontSize:"12px", fontWeight:"700", background:"var(--bv-qnum-bg, transparent)", color:"var(--bv-qnum-color, #9CA3AF)", padding:"var(--bv-qnum-pad, 0)", borderRadius:"99px" }}>Q{qi+1}.</span>
               <span style={S.tag(q.type)}>{q.type}</span>
               <span style={S.tag(q.difficulty)}>{q.difficulty}</span>
               {q.year&&<span style={S.badge(T.textFaint,"#F3F4F6")}>{q.year}</span>}
               {q.chapter&&<span style={{ fontSize:"11.5px", color:T.textFaint }}>📖 {q.chapter}</span>}
             </div>
-            <p style={{ fontSize:"14px", fontWeight:"500", marginBottom:"11px", lineHeight:"1.55" }}>{q.text}</p>
+            <p style={{ fontFamily:BV_ROLES.serif, fontSize:"14px", fontWeight:"500", marginBottom:"11px", lineHeight:"1.55" }}>{q.text}</p>
             <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"6px", marginBottom:"11px" }}>
               {q.options.map((opt,oi)=>{
                 const rev=showAns[q.id], ok=oi===q.correct;
                 return (
-                  <div key={oi} style={{ padding:"8px 12px", borderRadius:"8px", border:`1.5px solid ${rev?(ok?"#10B981":T.border):T.border}`, background:rev?(ok?T.g50:"#F9FAFB"):"#F9FAFB", fontSize:"13px", display:"flex", gap:6, alignItems:"center" }}>
+                  <div key={oi} style={{ fontFamily:BV_ROLES.serif, padding:"8px 12px", borderRadius:"8px", border:`1.5px solid ${rev?(ok?"#10B981":T.border):T.border}`, background:rev?(ok?BV_ROLES.bioGreenSoft:"#F9FAFB"):"#F9FAFB", fontSize:"13px", display:"flex", gap:6, alignItems:"center" }}>
                     <span style={{ fontWeight:"700", color:T.textFaint }}>{String.fromCharCode(65+oi)}.</span>{opt}
-                    {rev&&ok&&<span style={{ marginLeft:"auto", color:T.g400, fontWeight:"700" }}>✓</span>}
+                    {rev&&ok&&<span style={{ marginLeft:"auto", color:BV_ROLES.bioGreen, fontWeight:"700" }}>✓</span>}
                   </div>
                 );
               })}
             </div>
-            {showAns[q.id]&&<div style={{ background:T.g50, borderRadius:"8px", padding:"10px 12px", marginBottom:"9px", fontSize:"13px", color:T.g700 }}>💡 <strong>Explanation:</strong> {q.explanation}</div>}
+            {showAns[q.id]&&<div style={{ background:BV_ROLES.bioGreenSoft, borderRadius:"8px", padding:"10px 12px", marginBottom:"9px", fontSize:"13px", color:T.g700 }}>💡 <strong>Explanation:</strong> {q.explanation}</div>}
             <button onClick={()=>setShowAns(s=>({...s,[q.id]:!s[q.id]}))} style={{ ...S.btn, ...S.btnOutline, ...S.btnSm }}>
               {showAns[q.id]?"Hide Solution":"Show Solution"}
             </button>
@@ -20230,12 +20339,12 @@ function NotesView() {
               <div style={{ display: "flex", gap: 6 }}>
                 <span style={S.badge(T.red, "#FEF2F2")}>{n.note_type || "PDF"}</span>
                 <span style={{ fontSize: "11.5px", color: T.textFaint }}>{n.download_count || 0} downloads</span>
-                {bookmarked.includes(n.id) && <span style={S.badge(T.amber, "#FEF3C7")}>🔖 Saved</span>}
+                {bookmarked.includes(n.id) && <span style={S.badge("var(--bv-saved-c, #D97706)", "#FEF3C7")}>🔖 Saved</span>}
               </div>
               {n.pdf_url
                 ? <button onClick={()=>toggleNote(n)} disabled={busyId===n.id} aria-expanded={isOpen}
                     aria-label={`${isOpen ? "Close" : "Open"} notes: ${n.title}`}
-                    style={{ ...S.btn, width: "100%", justifyContent: "center", marginTop: "13px", background: T.g25, color: T.g600, fontWeight: "600", fontSize: "12.5px", border: `1px solid ${T.g200}`, display: "flex", cursor: busyId===n.id ? "default" : "pointer", opacity: busyId===n.id ? 0.7 : 1 }}>
+                    style={{ ...S.btn, width: "100%", justifyContent: "center", marginTop: "13px", background: "var(--bv-note-btn-bg, #F0FDF4)", color: "var(--bv-note-btn-c, #0A5C36)", fontWeight: "600", fontSize: "12.5px", border: "1px solid var(--bv-note-btn-border, #6EE7B7)", display: "flex", cursor: busyId===n.id ? "default" : "pointer", opacity: busyId===n.id ? 0.7 : 1 }}>
                     {busyId===n.id ? "⏳ Opening…" : isOpen ? "Close Notes" : "Open Notes"}
                   </button>
                 : <div style={{ ...S.btn, width: "100%", justifyContent: "center", marginTop: "13px", background: "#F3F4F6", color: T.textFaint, fontWeight: "600", fontSize: "12.5px" }}>No file attached</div>
@@ -20261,6 +20370,7 @@ function QuestionsView() {
   const [chapterNames, setChapterNames] = useState({});
   const [loading, setLoading] = useState(true);
   const { toggle, view } = useAnswerReveal();
+  const isCompact = useIsNarrow(640);
 
   useEffect(() => {
     // Student Question Bank reads the answer-free student_questions view.
@@ -20289,22 +20399,22 @@ function QuestionsView() {
         <h1 style={{ ...S.h1, marginBottom: "3px" }}>❓ Question Bank</h1>
         <p style={S.sub}>{questions.length} questions available across PU, KCET & NEET</p>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "13px", marginBottom: "22px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: isCompact ? "1fr" : "repeat(3,1fr)", gap: "13px", marginBottom: "22px" }}>
         {[
-          { title: "PU Board Questions", count: counts.PU, icon: "📚", c: T.g600, bg: T.g50, key: "PU" },
-          { title: "KCET Questions", count: counts.KCET, icon: "🎯", c: T.purple, bg: "#EDE9FE", key: "KCET" },
-          { title: "NEET Questions", count: counts.NEET, icon: "🏆", c: T.red, bg: "#FEF2F2", key: "NEET" },
+          { title: "PU Board Questions", count: counts.PU, icon: "📚", c: BV_ROLES.bioGreen, borderIdle: "var(--bv-t-g600-13, #0A5C3622)", bg: BV_ROLES.bioGreenSoft, key: "PU" },
+          { title: "KCET Questions", count: counts.KCET, icon: "🎯", c: "var(--bv-kcet-card-c, #7C3AED)", borderIdle: "var(--bv-kcet-card-border-idle, #7C3AED22)", bg: "var(--bv-kcet-card-bg, #EDE9FE)", key: "KCET" },
+          { title: "NEET Questions", count: counts.NEET, icon: "🏆", c: "var(--bv-neet-card-c, #DC2626)", bg: "#FEF2F2", key: "NEET" },
         ].map((c, i) => (
-          <div key={i} onClick={() => setFilter(c.key)} style={{ background: c.bg, borderRadius: "16px", padding: "24px", border: `1.5px solid ${filter === c.key ? c.c : c.c + "22"}`, cursor: "pointer" }}>
+          <div key={i} onClick={() => setFilter(c.key)} style={{ background: c.bg, borderRadius: "16px", padding: "24px", border: `1.5px solid ${filter === c.key ? c.c : (c.borderIdle || (c.c + "22"))}`, cursor: "pointer" }}>
             <span style={{ fontSize: "36px", display: "block", marginBottom: "12px" }}>{c.icon}</span>
             <div style={{ fontSize: "24px", fontWeight: "800", color: c.c }}>{c.count}</div>
             <div style={{ fontSize: "14px", fontWeight: "600", marginTop: "3px" }}>{c.title}</div>
           </div>
         ))}
       </div>
-      <div style={{ display: "flex", gap: 6, marginBottom: "16px" }}>
+      <div style={{ display: "flex", gap: 6, marginBottom: "16px", flexWrap: "wrap" }}>
         {["All", "PU", "KCET", "NEET"].map(f => (
-          <button key={f} onClick={() => setFilter(f)} style={{ ...S.btn, ...S.btnSm, background: filter === f ? T.g600 : "#fff", color: filter === f ? "#fff" : T.textMid, border: `1.5px solid ${filter === f ? T.g600 : T.border}` }}>{f}</button>
+          <button key={f} onClick={() => setFilter(f)} style={{ ...S.btn, ...S.btnSm, background: filter === f ? BV_ROLES.primaryBg : "#fff", color: filter === f ? BV_ROLES.primaryText : T.textMid, border: `1.5px solid ${filter === f ? BV_ROLES.accent : T.border}` }}>{f}</button>
         ))}
       </div>
       {filtered.length === 0 ? (
@@ -20317,25 +20427,25 @@ function QuestionsView() {
             const correctIdx = v.revealed ? ["A", "B", "C", "D"].indexOf(v.correctAnswer) : -1;
             return (
               <div key={q.id} style={S.card}>
-                <div style={{ display: "flex", gap: 7, marginBottom: "9px" }}>
-                  <span style={{ fontSize: "12.5px", fontWeight: "700", color: T.textFaint }}>Q{qi + 1}.</span>
+                <div style={{ display: "flex", gap: 7, marginBottom: "9px", alignItems: "center", flexWrap: "wrap" }}>
+                  <span style={{ fontSize: "12.5px", fontWeight: "700", background: "var(--bv-qnum-bg, transparent)", color: "var(--bv-qnum-color, #9CA3AF)", padding: "var(--bv-qnum-pad, 0)", borderRadius: "99px" }}>Q{qi + 1}.</span>
                   <span style={S.tag(q.exam_type)}>{q.exam_type}</span>
                   <span style={S.tag(q.difficulty)}>{q.difficulty}</span>
                   {chapterNames[q.chapter_id] && <span style={{ fontSize: "12px", color: T.textFaint }}>📖 {chapterNames[q.chapter_id]}</span>}
                 </div>
-                <p style={{ fontSize: "14.5px", fontWeight: "500", marginBottom: "12px", lineHeight: "1.55" }}>{q.question}</p>
+                <p style={{ fontFamily: BV_ROLES.serif, fontSize: "14.5px", fontWeight: "500", marginBottom: "12px", lineHeight: "1.55" }}>{q.question}</p>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "7px", marginBottom: "12px" }}>
                   {opts.map((opt, oi) => {
                     const rev = v.revealed, ok = oi === correctIdx;
                     return (
-                      <div key={oi} style={{ padding: "9px 13px", borderRadius: "9px", border: `1.5px solid ${rev ? (ok ? "#10B981" : T.border) : T.border}`, background: rev ? (ok ? T.g50 : "#F9FAFB") : "#F9FAFB", fontSize: "13.5px", display: "flex", gap: 6 }}>
+                      <div key={oi} style={{ fontFamily: BV_ROLES.serif, padding: "9px 13px", borderRadius: "9px", border: `1.5px solid ${rev ? (ok ? "#10B981" : T.border) : T.border}`, background: rev ? (ok ? BV_ROLES.bioGreenSoft : "#F9FAFB") : "#F9FAFB", fontSize: "13.5px", display: "flex", gap: 6 }}>
                         <span style={{ fontWeight: "700", color: T.textFaint }}>{["A", "B", "C", "D"][oi]}.</span>{opt}
-                        {rev && ok && <span style={{ marginLeft: "auto", color: T.g400, fontWeight: "700" }}>✓</span>}
+                        {rev && ok && <span style={{ marginLeft: "auto", color: BV_ROLES.bioGreen, fontWeight: "700" }}>✓</span>}
                       </div>
                     );
                   })}
                 </div>
-                {v.revealed && v.explanation && <div style={{ background: T.g50, borderRadius: "9px", padding: "11px 13px", marginBottom: "10px", fontSize: "13.5px", color: T.g700 }}>💡 {v.explanation}</div>}
+                {v.revealed && v.explanation && <div style={{ background: BV_ROLES.bioGreenSoft, borderRadius: "9px", padding: "11px 13px", marginBottom: "10px", fontSize: "13.5px", color: T.g700 }}>💡 {v.explanation}</div>}
                 {v.error && <div role="alert" style={{ background: "#FEF3C7", borderRadius: "9px", padding: "10px 13px", marginBottom: "10px", fontSize: "13px", color: "#92400E" }}>{v.error}</div>}
                 <button onClick={() => toggle(q.id)} disabled={v.busy} style={{ ...S.btn, ...S.btnOutline, ...S.btnSm }}>{v.busy ? "Checking..." : v.revealed ? "Hide Answer" : "Show Answer"}</button>
               </div>
@@ -20393,13 +20503,13 @@ function TestsView() {
                   const done = !!result;
                   const pct = done ? Math.round((result.score / result.total) * 100) : 0;
                   return (
-                    <div key={t.id} style={{ ...S.card, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 18px" }}>
+                    <div key={t.id} style={{ ...S.card, borderLeft: "var(--bv-test-accent, 1px solid #E5F7EF)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "10px", padding: "16px 18px" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "13px" }}>
-                        <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: done ? T.g50 : T.g25, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px", flexShrink: 0 }}>{done ? "✅" : "🧪"}</div>
+                        <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: done ? BV_ROLES.bioGreenSoft : BV_ROLES.accentSoft, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px", flexShrink: 0 }}>{done ? "✅" : "🧪"}</div>
                         <div>
-                          <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: "2px" }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: "2px", flexWrap: "wrap" }}>
                             <span style={{ fontSize: "14px", fontWeight: "600" }}>{t.title}</span>
-                            {done && <span style={S.badge(T.g400, T.g50)}>Score: {pct}%</span>}
+                            {done && <span style={S.badge(BV_ROLES.bioGreen, BV_ROLES.bioGreenSoft)}>Score: {pct}%</span>}
                           </div>
                           <div style={{ display: "flex", gap: 13 }}>
                             <span style={{ fontSize: "12px", color: T.textFaint }}>❓ {t.total_questions} Qs</span>
@@ -20460,11 +20570,11 @@ function ProgressView() {
       <div style={{ ...S.grid4, marginBottom: "20px" }}>
         {[
           { label: "Overall Syllabus", pct: overallPct, c: T.g400, icon: "📚" },
-          { label: "Avg Test Score", pct: avgScore, c: T.purple, icon: "🧪" },
+          { label: "Avg Test Score", pct: avgScore, c: "var(--bv-3e-ring-avg, #7C3AED)", icon: "🧪" },
           { label: "Videos Watched", pct: videosWatched, c: T.sky, icon: "🎥" },
-          { label: "Tests Taken", pct: results.length, c: T.amber, icon: "📊" },
+          { label: "Tests Taken", pct: results.length, c: "var(--bv-3e-ring-tests, #D97706)", icon: "📊" },
         ].map((item, i) => (
-          <div key={i} style={{ ...S.card, textAlign: "center", padding: "18px 14px" }}>
+          <div key={i} style={{ ...S.card, borderTop: "var(--bv-hub-card-top, 1px solid #E5F7EF)", textAlign: "center", padding: "18px 14px" }}>
             <div style={{ display: "flex", justifyContent: "center", marginBottom: "7px" }}>
               <CircleProgress pct={typeof item.pct === "number" ? Math.min(item.pct, 100) : 0} size={68} stroke={6} color={item.c}>
                 <div style={{ fontSize: "13px", fontWeight: "800" }}>{item.pct}{i < 2 ? "%" : ""}</div>
@@ -20494,12 +20604,12 @@ function ProgressView() {
                   <div key={r.id} style={S.card}>
                     <div style={{ ...S.flexBetween, marginBottom: "5px" }}>
                       <div style={{ fontSize: "13.5px", fontWeight: "600" }}>{r.tests?.title || "Test"}</div>
-                      <div style={{ fontSize: "15px", fontWeight: "800", color: pct >= 75 ? T.g400 : pct >= 50 ? "#F59E0B" : "#EF4444" }}>{pct}%</div>
+                      <div style={{ fontSize: "15px", fontWeight: "800", color: pct >= 75 ? BV_ROLES.bioGreen : pct >= 50 ? "var(--bv-score-mid, #F59E0B)" : "var(--bv-score-low, #EF4444)" }}>{pct}%</div>
                     </div>
                     <div style={{ fontSize: "11.5px", color: T.textFaint, marginBottom: "7px" }}>
                       {r.score}/{r.total} correct · {r.time_taken ? `${Math.floor(r.time_taken / 60)}m ${r.time_taken % 60}s` : ""} · {new Date(r.created_at).toLocaleDateString("en-IN")}
                     </div>
-                    <div style={S.pBar}><div style={S.pFill(pct, pct >= 75 ? T.g400 : pct >= 50 ? "#F59E0B" : "#EF4444")} /></div>
+                    <div style={S.pBar}><div style={S.pFill(pct, pct >= 75 ? BV_ROLES.bioGreen : pct >= 50 ? "var(--bv-score-mid, #F59E0B)" : "var(--bv-score-low, #EF4444)")} /></div>
                   </div>
                 );
               })}
@@ -20598,7 +20708,7 @@ function ProfileView({ user, uiMode, onUiModeChange }) {
       <div style={{ display: "grid", gridTemplateColumns: isNarrow ? "1fr" : "290px 1fr", gap: "18px" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "13px" }}>
           <div style={{ ...S.card, textAlign: "center", padding: "26px 18px" }}>
-            <div style={{ width: "76px", height: "76px", borderRadius: "50%", background: `linear-gradient(135deg,${T.g600},${T.g400})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "32px", fontWeight: "800", color: "#fff", margin: "0 auto 13px" }}>
+            <div style={{ width: "76px", height: "76px", borderRadius: "50%", background: "var(--bv-3e-profile-avatar, linear-gradient(135deg,#0A5C36,#10B981))", border: "var(--bv-3e-profile-avatar-border, none)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "32px", fontWeight: "800", color: "#fff", margin: "0 auto 13px" }}>
               {(profile?.full_name || profile?.email || "S")[0].toUpperCase()}
             </div>
             <div style={{ fontSize: "16px", fontWeight: "700" }}>{profile?.full_name || "Student"}</div>
@@ -20641,7 +20751,7 @@ function ProfileView({ user, uiMode, onUiModeChange }) {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "18px" }}>
               <h2 style={S.h3}>Personal Information</h2>
               {editing
-                ? <button onClick={saveProfile} style={{ ...S.btn, background: `linear-gradient(135deg,${T.g600},${T.g400})`, color: "#fff", ...S.btnSm }}>Save Changes</button>
+                ? <button onClick={saveProfile} style={{ ...S.btn, background: BV_ROLES.primaryBg, color: BV_ROLES.primaryText, ...S.btnSm }}>Save Changes</button>
                 : <button onClick={() => setEditing(true)} style={{ ...S.btn, ...S.btnOutline, ...S.btnSm }}>Edit Profile</button>}
             </div>
             {[
@@ -20676,8 +20786,8 @@ function ProfileView({ user, uiMode, onUiModeChange }) {
             <div style={{ fontSize: "12px", color: T.textFaint, marginBottom: "13px" }}>Interface Style</div>
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
               {[
-                { key: UI_MODES.BIOVISION, icon: "🧬", label: "BioVision-style UI", desc: "Default" },
-                { key: UI_MODES.CURRENT, icon: "🟢", label: "Current BioVerse UI", desc: null },
+                { key: UI_MODES.BIOVISION, icon: "🧬", label: "BioVizzion-style UI", desc: "Default" },
+                { key: UI_MODES.CURRENT, icon: "🟢", label: "BioVizzion-style UI-2", desc: null },
               ].map(opt => {
                 const selected = (uiMode || UI_MODES.BIOVISION) === opt.key;
                 return (
@@ -20689,8 +20799,8 @@ function ProfileView({ user, uiMode, onUiModeChange }) {
                     style={{
                       display: "flex", alignItems: "center", gap: "12px", textAlign: "left",
                       padding: "13px 15px", borderRadius: "11px", cursor: "pointer", width: "100%",
-                      border: `1.5px solid ${selected ? T.g600 : T.border}`,
-                      background: selected ? T.g50 : "#fff",
+                      border: `1.5px solid ${selected ? "var(--bv-opt-sel-border, #0A5C36)" : T.border}`,
+                      background: selected ? "var(--bv-opt-sel-bg, #ECFDF5)" : "#fff",
                       font: "inherit",
                     }}
                   >
@@ -20699,7 +20809,7 @@ function ProfileView({ user, uiMode, onUiModeChange }) {
                       <span style={{ display: "block", fontSize: "13.5px", fontWeight: "700", color: T.text }}>{opt.label}</span>
                       {opt.desc && <span style={{ display: "block", fontSize: "11px", color: T.textFaint, marginTop: "2px" }}>{opt.desc}</span>}
                     </span>
-                    {selected && <span style={{ color: T.g600, fontWeight: "700", fontSize: "13px" }}>✓ Selected</span>}
+                    {selected && <span style={{ color: "var(--bv-opt-sel-c, #0A5C36)", fontWeight: "700", fontSize: "13px" }}>✓ Selected</span>}
                   </button>
                 );
               })}
@@ -20721,7 +20831,7 @@ function ProfileView({ user, uiMode, onUiModeChange }) {
                         <div style={{ fontSize: "13.5px", fontWeight: "600" }}>{r.tests?.title || "Test"}</div>
                         <div style={{ fontSize: "11.5px", color: T.textFaint }}>{r.score}/{r.total} · {new Date(r.created_at).toLocaleDateString("en-IN")}</div>
                       </div>
-                      <span style={{ fontSize: "16px", fontWeight: "800", color: pct >= 75 ? T.g400 : pct >= 50 ? "#F59E0B" : "#EF4444" }}>{pct}%</span>
+                      <span style={{ fontSize: "16px", fontWeight: "800", color: pct >= 75 ? BV_ROLES.bioGreen : pct >= 50 ? "var(--bv-score-mid, #F59E0B)" : "var(--bv-score-low, #EF4444)" }}>{pct}%</span>
                     </div>
                   );
                 })}
@@ -23906,7 +24016,7 @@ function AITutor({ currentChapter, currentLevel, user }) {
           { k:"test", l:"🧪 AI Test Creator" },
         ].map(tab=>(
           <button key={tab.k} onClick={()=>setActiveTab(tab.k)}
-            style={{ ...S.btn, ...S.btnSm, background:activeTab===tab.k?T.g600:"#fff", color:activeTab===tab.k?"#fff":T.textMid, border:`1.5px solid ${activeTab===tab.k?T.g600:T.border}` }}>
+            style={{ ...S.btn, ...S.btnSm, background:activeTab===tab.k?BV_ROLES.primaryBg:"#fff", color:activeTab===tab.k?BV_ROLES.primaryText:T.textMid, border:`1.5px solid ${activeTab===tab.k?BV_ROLES.accent:T.border}` }}>
             {tab.l}
           </button>
         ))}
@@ -23915,21 +24025,21 @@ function AITutor({ currentChapter, currentLevel, user }) {
       {/* CHAT TAB */}
       {activeTab==="chat" && (
         <div style={{ display:"grid", gridTemplateColumns: isNarrow ? "1fr" : "1fr 300px", gap:"16px", alignItems:"start" }}>
-          <div>
+          <div style={{ minWidth:"var(--bv-ai-minw, auto)" }}>
             {/* Chat window */}
-            <div style={{ ...S.card, padding:0, overflow:"hidden", display:"flex", flexDirection:"column", height: isNarrow ? "68vh" : "520px" }}>
+            <div style={{ ...S.card, minWidth:"var(--bv-ai-minw, auto)", maxWidth:"100%", padding:0, overflow:"hidden", display:"flex", flexDirection:"column", height: isNarrow ? "68vh" : "520px" }}>
               {/* Messages */}
               <div style={{ flex:1, overflowY:"auto", padding:"18px" }}>
                 {messages.map((msg, i) => (
                   <div key={i} style={{ display:"flex", gap:10, marginBottom:"16px", flexDirection: msg.role==="user"?"row-reverse":"row" }}>
                     <div style={{ width:"34px", height:"34px", borderRadius:"50%", flexShrink:0, display:"flex", alignItems:"center", justifyContent:"center", fontSize:"16px",
-                      background: msg.role==="user" ? `linear-gradient(135deg,${T.g600},${T.g400})` : "linear-gradient(135deg,#7C3AED,#6D28D9)" }}>
+                      background: msg.role==="user" ? "var(--bv-3e-profile-avatar, linear-gradient(135deg,#0A5C36,#10B981))" : "var(--bv-ai-avatar-bg, linear-gradient(135deg,#7C3AED,#6D28D9))" }}>
                       {msg.role==="user" ? (user?.name?.[0]?.toUpperCase()||"S") : "🤖"}
                     </div>
-                    <div style={{ maxWidth:"82%", background: msg.role==="user" ? `linear-gradient(135deg,${T.g600},${T.g500})` : T.g25,
+                    <div style={{ maxWidth:"82%", background: msg.role==="user" ? "var(--bv-ai-msg-user-bg, linear-gradient(135deg,#0A5C36,#059669))" : T.g25,
                       borderRadius: msg.role==="user" ? "16px 4px 16px 16px" : "4px 16px 16px 16px",
                       padding:"12px 16px", border: msg.role==="assistant"?`1px solid ${T.border}`:"none" }}>
-                      <div style={{ color: msg.role==="user"?"#fff":T.textMid }}>
+                      <div style={{ color: msg.role==="user"?"var(--bv-ai-msg-user-c, #fff)":T.textMid }}>
                         {msg.role==="assistant" ? formatMessage(msg.content) :
                           <span style={{ fontSize:"13.5px", lineHeight:"1.55" }}>{msg.content}</span>}
                       </div>
@@ -23938,11 +24048,11 @@ function AITutor({ currentChapter, currentLevel, user }) {
                 ))}
                 {loading && (
                   <div style={{ display:"flex", gap:10, marginBottom:"16px" }}>
-                    <div style={{ width:"34px", height:"34px", borderRadius:"50%", background:"linear-gradient(135deg,#7C3AED,#6D28D9)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:"16px", flexShrink:0 }}>🤖</div>
+                    <div style={{ width:"34px", height:"34px", borderRadius:"50%", background:"var(--bv-ai-avatar-bg, linear-gradient(135deg,#7C3AED,#6D28D9))", display:"flex", alignItems:"center", justifyContent:"center", fontSize:"16px", flexShrink:0 }}>🤖</div>
                     <div style={{ background:T.g25, borderRadius:"4px 16px 16px 16px", padding:"14px 18px", border:`1px solid ${T.border}` }}>
                       <div style={{ display:"flex", gap:5, alignItems:"center" }}>
                         {[0,1,2].map(i=>(
-                          <div key={i} style={{ width:"7px", height:"7px", borderRadius:"50%", background:T.g400, animation:`aiPulse 1.2s ease-in-out ${i*0.2}s infinite` }}/>
+                          <div key={i} style={{ width:"7px", height:"7px", borderRadius:"50%", background:BV_ROLES.accent, animation:`aiPulse 1.2s ease-in-out ${i*0.2}s infinite` }}/>
                         ))}
                         <span style={{ fontSize:"12px", color:T.textFaint, marginLeft:"6px" }}>BioVerse AI is thinking…</span>
                       </div>
@@ -23953,7 +24063,7 @@ function AITutor({ currentChapter, currentLevel, user }) {
               </div>
 
               {/* Quick actions */}
-              <div style={{ padding:"10px 16px", borderTop:`1px solid ${T.border}`, display:"flex", gap:6, overflowX:"auto" }}>
+              <div style={{ minWidth:"var(--bv-ai-minw, auto)", maxWidth:"100%", padding:"10px 16px", borderTop:`1px solid ${T.border}`, display:"flex", gap:6, overflowX:"auto" }}>
                 {AI_QUICK_ACTIONS.map((a,i)=>(
                   <button key={i} onClick={()=>sendMessage(a.prompt)}
                     style={{ ...S.btn, ...S.btnSm, background:T.g25, color:T.g600, border:`1px solid ${T.border}`, whiteSpace:"nowrap", fontSize:"12px", padding:"6px 12px" }}>
@@ -23967,10 +24077,10 @@ function AITutor({ currentChapter, currentLevel, user }) {
                 <input value={input} onChange={e=>setInput(e.target.value)}
                   onKeyDown={e=>e.key==="Enter"&&!e.shiftKey&&!loading&&sendMessage()}
                   placeholder="Ask anything about Biology… (Enter to send)"
-                  style={{ ...S.input, marginBottom:0, flex:1, borderRadius:"99px", paddingLeft:"16px", fontSize:"13.5px" }}
+                  style={{ ...S.input, marginBottom:0, flex:1, minWidth:"var(--bv-ai-minw, auto)", borderRadius:"99px", paddingLeft:"16px", fontSize:"13.5px" }}
                   disabled={loading}/>
                 <button onClick={()=>sendMessage()} disabled={loading||!input.trim()}
-                  style={{ ...S.btn, background:`linear-gradient(135deg,${T.g600},${T.g400})`, color:"#fff", padding:"10px 20px", fontSize:"13.5px", opacity:loading||!input.trim()?0.6:1 }}>
+                  style={{ ...S.btn, background:BV_ROLES.primaryBg, color:BV_ROLES.primaryText, padding:"10px 20px", fontSize:"13.5px", opacity:loading||!input.trim()?0.6:1, flexShrink:0 }}>
                   Send ↑
                 </button>
               </div>
@@ -23978,7 +24088,7 @@ function AITutor({ currentChapter, currentLevel, user }) {
           </div>
 
           {/* Sidebar suggestions */}
-          <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
+          <div style={{ display:"flex", flexDirection:"column", gap:12, minWidth:"var(--bv-ai-minw, auto)" }}>
             <div style={S.card}>
               <h3 style={{ ...S.h3, marginBottom:"12px" }}>💡 Suggested Questions</h3>
               <div style={{ display:"flex", flexDirection:"column", gap:6 }}>
@@ -23991,7 +24101,7 @@ function AITutor({ currentChapter, currentLevel, user }) {
               </div>
             </div>
 
-            <div style={{ ...S.card, background:`linear-gradient(135deg,#7C3AED,#6D28D9)` }}>
+            <div style={{ ...S.card, background:"var(--bv-ai-coach-bg, linear-gradient(135deg,#7C3AED,#6D28D9))", border:"var(--bv-ai-coach-border, 1px solid #E5F7EF)" }}>
               <div style={{ fontSize:"13px", fontWeight:"700", color:"#fff", marginBottom:"8px" }}>🏆 AI Coach Says</div>
               <div style={{ fontSize:"12.5px", color:"rgba(255,255,255,0.82)", lineHeight:"1.6" }}>
                 {currentChapter
@@ -24019,8 +24129,8 @@ function AITutor({ currentChapter, currentLevel, user }) {
                   { type:"lastminute", icon:"🔥", label:"Last Minute Sheet", desc:"Critical points only — for exam day revision" },
                 ].map(n=>(
                   <button key={n.type} onClick={()=>generateNotes(n.type)} disabled={noteLoading}
-                    style={{ ...S.btn, background: noteType===n.type ? `linear-gradient(135deg,${T.g600},${T.g400})` : T.g25,
-                      color: noteType===n.type?"#fff":T.g600, border:`1.5px solid ${noteType===n.type?T.g600:T.border}`,
+                    style={{ ...S.btn, background: noteType===n.type ? BV_ROLES.primaryBg : T.g25,
+                      color: noteType===n.type?BV_ROLES.primaryText:T.g600, border:`1.5px solid ${noteType===n.type?BV_ROLES.accent:T.border}`,
                       padding:"14px 16px", justifyContent:"flex-start", gap:12, width:"100%", opacity:noteLoading&&noteType!==n.type?0.5:1 }}>
                     <span style={{ fontSize:"22px" }}>{n.icon}</span>
                     <div style={{ textAlign:"left" }}>
@@ -24354,7 +24464,7 @@ Explanation: [Brief explanation]`;
 
   if(phase==="test") return (
     <div>
-      <div style={{ ...S.card, background:`linear-gradient(135deg,${T.g600},${T.g700})`, padding:"14px 18px", marginBottom:"16px" }}>
+      <div style={{ ...S.card, background:"var(--bv-banner-bg, linear-gradient(135deg,#0A5C36,#065F46))", padding:"14px 18px", marginBottom:"16px" }}>
         <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
           <div>
             <div style={{ fontSize:"14px", fontWeight:"700", color:"#fff" }}>🧪 AI Test — {settings.chapter}</div>
@@ -24366,17 +24476,17 @@ Explanation: [Brief explanation]`;
           </div>
         </div>
         <div style={{ height:"4px", background:"rgba(255,255,255,0.2)", borderRadius:"99px", marginTop:"10px" }}>
-          <div style={{ height:"100%", width:`${Object.keys(answers).length/questions.length*100}%`, background:"#34D399", borderRadius:"99px" }}/>
+          <div style={{ height:"100%", width:`${Object.keys(answers).length/questions.length*100}%`, background:"var(--bv-banner-bar, #34D399)", borderRadius:"99px" }}/>
         </div>
       </div>
       {questions.map((q,qi)=>(
         <div key={q.id} style={{ ...S.card, marginBottom:"12px" }}>
-          <p style={{ fontSize:"14px", fontWeight:"600", marginBottom:"11px" }}><span style={{ color:T.textFaint,marginRight:"6px" }}>Q{qi+1}.</span>{q.text}</p>
+          <p style={{ fontFamily:BV_ROLES.serif, fontSize:"14px", fontWeight:"600", marginBottom:"11px" }}><span style={{ background:"var(--bv-qnum-bg, transparent)", color:"var(--bv-qnum-color, #9CA3AF)", padding:"var(--bv-qnum-pad, 0)", borderRadius:"99px", marginRight:"6px", fontSize:"12.5px" }}>Q{qi+1}.</span>{q.text}</p>
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:6 }}>
             {q.options.map((opt,oi)=>(
               <div key={oi} onClick={()=>setAnswers(a=>({...a,[q.id]:oi}))}
-                style={{ padding:"8px 12px", borderRadius:"8px", border:`2px solid ${answers[q.id]===oi?T.g600:T.border}`, background:answers[q.id]===oi?T.g50:"#F9FAFB", cursor:"pointer", fontSize:"13px", display:"flex", gap:6, transition:"all 0.14s" }}>
-                <span style={{ fontWeight:"700", color:answers[q.id]===oi?T.g600:T.textFaint }}>{String.fromCharCode(65+oi)}.</span>{opt}
+                style={{ fontFamily:BV_ROLES.serif, padding:"8px 12px", borderRadius:"8px", border:`2px solid ${answers[q.id]===oi?"var(--bv-opt-sel-border, #0A5C36)":T.border}`, background:answers[q.id]===oi?"var(--bv-opt-sel-bg, #ECFDF5)":"#F9FAFB", cursor:"pointer", fontSize:"13px", display:"flex", gap:6, transition:"all 0.14s" }}>
+                <span style={{ fontWeight:"700", color:answers[q.id]===oi?"var(--bv-opt-sel-c, #0A5C36)":T.textFaint }}>{String.fromCharCode(65+oi)}.</span>{opt}
               </div>
             ))}
           </div>
@@ -24444,13 +24554,13 @@ function AIDashboard({ user, onNav }) {
           <h1 style={{ ...S.h1, marginBottom:"3px" }}>🧠 AI Learning Dashboard</h1>
           <p style={S.sub}>Mastery scores, exam readiness, and personalized AI recommendations</p>
         </div>
-        <button onClick={()=>onNav("aiTutor")} style={{ ...S.btn, background:"linear-gradient(135deg,#7C3AED,#6D28D9)", color:"#fff", gap:8 }}>
+        <button onClick={()=>onNav("aiTutor")} style={{ ...S.btn, background:BV_ROLES.primaryBg, color:BV_ROLES.primaryText, gap:8 }}>
           🤖 Open AI Tutor
         </button>
       </div>
 
       {/* AI Coach Banner */}
-      <div style={{ background:"linear-gradient(135deg,#7C3AED,#4C1D95)", borderRadius:"18px", padding:"22px 26px", marginBottom:"20px", display:"grid", gridTemplateColumns:"1fr auto", gap:20, alignItems:"center" }}>
+      <div style={{ background:"var(--bv-ai-coach-bg, linear-gradient(135deg,#7C3AED,#4C1D95))", border:"var(--bv-ai-coach-border, none)", borderRadius:"18px", padding:"22px 26px", marginBottom:"20px", display:"grid", gridTemplateColumns:"1fr auto", gap:20, alignItems:"center" }}>
         <div>
           <div style={{ fontSize:"11px", fontWeight:"700", color:"rgba(255,255,255,0.55)", textTransform:"uppercase", letterSpacing:"0.1em", marginBottom:"6px" }}>🏆 AI Coach Today</div>
           <div style={{ fontSize:"18px", fontWeight:"800", color:"#fff", marginBottom:"8px" }}>
@@ -24460,13 +24570,13 @@ function AIDashboard({ user, onNav }) {
             <button onClick={()=>onNav("aiTutor")} style={{ ...S.btn, background:"rgba(255,255,255,0.15)", color:"#fff", border:"1px solid rgba(255,255,255,0.25)", fontSize:"13px", padding:"8px 16px" }}>
               📖 Explain Ecology
             </button>
-            <button onClick={()=>onNav("aiTutor")} style={{ ...S.btn, background:"#fff", color:"#7C3AED", fontSize:"13px", padding:"8px 16px" }}>
+            <button onClick={()=>onNav("aiTutor")} style={{ ...S.btn, background:"#fff", color:"var(--bv-3e-cta-inv-c, #7C3AED)", fontSize:"13px", padding:"8px 16px" }}>
               ❓ Practice MCQs
             </button>
           </div>
         </div>
         <div style={{ textAlign:"center" }}>
-          <CircleProgress pct={68} size={90} stroke={8} color="#A78BFA" bg="rgba(255,255,255,0.15)">
+          <CircleProgress pct={68} size={90} stroke={8} color="var(--bv-banner-bar, #A78BFA)" bg="rgba(255,255,255,0.15)">
             <div style={{ fontSize:"18px", fontWeight:"900", color:"#fff" }}>68%</div>
             <div style={{ fontSize:"9px", color:"rgba(255,255,255,0.55)" }}>Overall</div>
           </CircleProgress>
@@ -24476,7 +24586,7 @@ function AIDashboard({ user, onNav }) {
 
       {/* KCET + NEET readiness cards */}
       <div style={{ ...S.grid2, marginBottom:"20px" }}>
-        <div style={{ ...S.card, background:"linear-gradient(135deg,#6366F1,#4338CA)", padding:"20px" }}>
+        <div style={{ ...S.card, background:"var(--bv-3e-indigo-card, linear-gradient(135deg,#6366F1,#4338CA))", padding:"20px" }}>
           <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start" }}>
             <div>
               <div style={{ fontSize:"12px", fontWeight:"700", color:"rgba(255,255,255,0.6)", textTransform:"uppercase", letterSpacing:"0.08em", marginBottom:"4px" }}>🎯 KCET Predicted Score</div>
@@ -24629,10 +24739,10 @@ function FloatingAIButton({ onClick }) {
   return (
     <div style={{ position:"fixed", bottom:"28px", right:"28px", zIndex:200 }}>
       {pulse&&(
-        <div style={{ position:"absolute", inset:"-6px", borderRadius:"50%", background:"rgba(124,58,237,0.2)", animation:"aiRipple 1.5s ease-out infinite" }}/>
+        <div style={{ position:"absolute", inset:"-6px", borderRadius:"50%", background:BV_ROLES.aiRipple, animation:"aiRipple 1.5s ease-out infinite" }}/>
       )}
       <button onClick={onClick}
-        style={{ width:"58px", height:"58px", borderRadius:"50%", background:"linear-gradient(135deg,#7C3AED,#6D28D9)", border:"none", cursor:"pointer", fontSize:"24px", boxShadow:"0 6px 20px rgba(124,58,237,0.45)", display:"flex", alignItems:"center", justifyContent:"center", transition:"transform 0.2s" }}
+        style={{ width:"58px", height:"58px", borderRadius:"50%", background:BV_ROLES.aiBg, border:"var(--bv-ai-border, none)", cursor:"pointer", fontSize:"24px", boxShadow:BV_ROLES.aiShadow, display:"flex", alignItems:"center", justifyContent:"center", transition:"transform 0.2s" }}
         onMouseEnter={e=>e.currentTarget.style.transform="scale(1.1)"}
         onMouseLeave={e=>e.currentTarget.style.transform="scale(1)"}>
         🤖
@@ -24947,22 +25057,24 @@ function LevelBadge({ xp, size="sm" }) {
   const level = getUserLevel(xp);
   const next  = getNextLevel(xp);
   const pct   = next ? Math.round((xp - level.minXP) / (next.minXP - level.minXP) * 100) : 100;
+  const badgeBg = level.level === 4 ? "var(--bv-level4-bg, #EDE9FE)" : level.bg;
+  const badgeColor = level.level === 4 ? "var(--bv-level4-color, #7C3AED)" : level.color;
   if (size === "sm") return (
-    <span style={{ background:level.bg, color:level.color, padding:"3px 9px", borderRadius:"99px", fontSize:"11.5px", fontWeight:"700", display:"inline-flex", alignItems:"center", gap:"4px" }}>
+    <span style={{ background:badgeBg, color:badgeColor, padding:"3px 9px", borderRadius:"99px", fontSize:"11.5px", fontWeight:"700", display:"inline-flex", alignItems:"center", gap:"4px" }}>
       {level.icon} {level.title}
     </span>
   );
   return (
     <div style={{ ...S.card, textAlign:"center", padding:"22px" }}>
       <div style={{ fontSize:"44px", marginBottom:"8px" }}>{level.icon}</div>
-      <div style={{ fontSize:"18px", fontWeight:"800", color:level.color }}>{level.title}</div>
+      <div style={{ fontSize:"18px", fontWeight:"800", color:badgeColor }}>{level.title}</div>
       <div style={{ fontSize:"12.5px", color:T.textFaint, marginTop:"3px" }}>Level {level.level}</div>
       <div style={{ marginTop:"13px" }}>
         <div style={{ display:"flex", justifyContent:"space-between", fontSize:"11.5px", color:T.textFaint, marginBottom:"5px" }}>
           <span>{xp.toLocaleString()} XP</span>
           {next && <span>Next: {next.minXP.toLocaleString()} XP</span>}
         </div>
-        <div style={S.pBar}><div style={S.pFill(pct, level.color)}/></div>
+        <div style={S.pBar}><div style={S.pFill(pct, badgeColor)}/></div>
         {next && <div style={{ fontSize:"11px", color:T.textFaint, marginTop:"4px" }}>{(next.minXP - xp).toLocaleString()} XP to {next.title}</div>}
       </div>
     </div>
@@ -25000,7 +25112,7 @@ function LeaderboardView({ user }) {
       {rows.length > 0 && (
       <>
       {/* Top 3 podium */}
-      <div style={{ background:`linear-gradient(135deg,${T.g600},${T.g800})`, borderRadius:"18px", padding:"28px 22px", marginBottom:"20px" }}>
+      <div style={{ background:"var(--bv-banner-bg, linear-gradient(135deg,#0A5C36,#064E3B))", borderRadius:"18px", padding:"28px 22px", marginBottom:"20px" }}>
         <div style={{ display:"grid", gridTemplateColumns:"1fr 1.2fr 1fr", gap:"12px", alignItems:"flex-end" }}>
           {[["🥈", 56, 22, "2nd Place", "linear-gradient(135deg,#94A3B8,#64748B)"],
             ["👑", 68, 26, "🏆 Champion", "linear-gradient(135deg,#F59E0B,#D97706)"],
@@ -25027,8 +25139,8 @@ function LeaderboardView({ user }) {
         {rows.map((s,i)=>(
           <div key={s.id} style={{ display:"flex", alignItems:"center", gap:"13px", padding:"14px 18px",
             borderBottom:`1px solid ${T.border}`,
-            background: s.id===user?.id ? T.g25 : "transparent",
-            borderLeft: s.id===user?.id ? `3px solid ${T.g400}` : "3px solid transparent" }}>
+            background: s.id===user?.id ? "var(--bv-lb-self-bg, #F0FDF4)" : "transparent",
+            borderLeft: s.id===user?.id ? `3px solid ${BV_ROLES.accent}` : "3px solid transparent" }}>
             <div style={{ width:"28px", textAlign:"center", fontSize:"15px", fontWeight:"800",
               color:i===0?"#F59E0B":i===1?"#9CA3AF":i===2?"#D97706":T.textFaint }}>
               {i===0?"🏆":i===1?"🥈":i===2?"🥉":s.rank}
@@ -25045,7 +25157,7 @@ function LeaderboardView({ user }) {
               </div>
             </div>
             <div style={{ textAlign:"right" }}>
-              <div style={{ fontSize:"15px", fontWeight:"800", color:T.amber }}>⚡{Number(s.xp).toLocaleString()}</div>
+              <div style={{ fontSize:"15px", fontWeight:"800", color:"var(--bv-3e-amber-c, #D97706)" }}>⚡{Number(s.xp).toLocaleString()}</div>
               <div style={{ fontSize:"11px", color:T.textFaint }}>XP</div>
             </div>
           </div>
@@ -25085,7 +25197,7 @@ function WeeklyChallenges({ onNav }) {
           <p style={S.sub}>Complete challenges to earn bonus XP, badges, and rewards</p>
         </div>
         <div style={{ textAlign:"right" }}>
-          <div style={{ fontSize:"18px", fontWeight:"800", color:T.amber }}>⚡ 780 XP</div>
+          <div style={{ fontSize:"18px", fontWeight:"800", color:"var(--bv-3e-amber-c, #D97706)" }}>⚡ 780 XP</div>
           <div style={{ fontSize:"11.5px", color:T.textFaint }}>Resets in 4d 12h</div>
         </div>
       </div>
@@ -25100,7 +25212,7 @@ function WeeklyChallenges({ onNav }) {
               <div style={{ flex:1 }}>
                 <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:"4px" }}>
                   <div style={{ fontSize:"14.5px", fontWeight:"700", color:T.text }}>{ch.title}</div>
-                  <span style={{ ...S.badge(T.amber,"#FEF3C7"), fontSize:"12px" }}>⚡+{ch.xp} XP</span>
+                  <span style={{ ...S.badge("var(--bv-3e-amber-c, #D97706)","#FEF3C7"), fontSize:"12px" }}>⚡+{ch.xp} XP</span>
                 </div>
                 <div style={{ fontSize:"13px", color:T.textLight, marginBottom:"10px" }}>{ch.desc}</div>
                 <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:"6px" }}>
@@ -25125,7 +25237,7 @@ function WeeklyChallenges({ onNav }) {
       </div>
 
       {/* Rewards Store teaser */}
-      <div style={{ ...S.card, background:"linear-gradient(135deg,#7C3AED,#6D28D9)", padding:"20px 24px" }}>
+      <div style={{ ...S.card, background:"var(--bv-ai-coach-bg, linear-gradient(135deg,#7C3AED,#6D28D9))", border:"var(--bv-ai-coach-border, 1px solid #E5F7EF)", padding:"20px 24px" }}>
         <div style={{ display:"flex", alignItems:"center", gap:"16px" }}>
           <div style={{ fontSize:"36px" }}>🎁</div>
           <div style={{ flex:1 }}>
@@ -25134,7 +25246,7 @@ function WeeklyChallenges({ onNav }) {
               Spend your XP on exclusive notes, test packs, and special badges!
             </div>
           </div>
-          <button onClick={()=>onNav("rewardsStore")} style={{ ...S.btn, background:"#fff", color:"#7C3AED", fontSize:"13px", padding:"9px 18px", flexShrink:0 }}>
+          <button onClick={()=>onNav("rewardsStore")} style={{ ...S.btn, background:"#fff", color:"var(--bv-3e-cta-inv-c, #7C3AED)", fontSize:"13px", padding:"9px 18px", flexShrink:0 }}>
             Open Store
           </button>
         </div>
@@ -25164,8 +25276,8 @@ function CommunityForum({ user }) {
   const catColors = {
     "1st PU Biology":  { c:T.g600, bg:T.g50 },
     "2nd PU Biology":  { c:T.g700, bg:"#D1FAE5" },
-    "KCET Biology":    { c:"#6366F1", bg:"#EEF2FF" },
-    "NEET Biology":    { c:T.amber, bg:"#FEF3C7" },
+    "KCET Biology":    { c:"var(--bv-3e-indigo-c, #6366F1)", bg:"var(--bv-3e-indigo-bg, #EEF2FF)" },
+    "NEET Biology":    { c:"var(--bv-3e-amber-c, #D97706)", bg:"#FEF3C7" },
   };
 
   if(view==="post" && activePost) {
@@ -25179,7 +25291,7 @@ function CommunityForum({ user }) {
           <div style={{ display:"flex", gap:8, marginBottom:"12px", flexWrap:"wrap" }}>
             <span style={{ ...S.badge(cc.c,cc.bg) }}>{p.category}</span>
             <span style={{ ...S.badge(T.textFaint,"#F3F4F6") }}>📖 {p.chapter}</span>
-            {p.tags.map(tag=><span key={tag} style={{ ...S.badge(T.purple,"#EDE9FE"), fontSize:"11px" }}>#{tag}</span>)}
+            {p.tags.map(tag=><span key={tag} style={{ ...S.badge("var(--bv-3e-purple-c, #7C3AED)","var(--bv-3e-purple-bg, #EDE9FE)"), fontSize:"11px" }}>#{tag}</span>)}
             {p.solved&&<span style={{ ...S.badge(T.g400,T.g50) }}>✅ Solved</span>}
           </div>
           <h1 style={{ fontSize:"20px", fontWeight:"800", color:T.text, marginBottom:"12px", lineHeight:"1.3" }}>{p.title}</h1>
@@ -25208,14 +25320,14 @@ function CommunityForum({ user }) {
             { author:"Meera Patil", avatar:"M", text:"I was confused too! The key thing to remember: both strands are templates. So you get 2 new DNA molecules, each with 1 old + 1 new strand. Hope that helps!", time:"45m ago", isAI:false },
             { author:"Kiran Nair", avatar:"K", text:"Check out the BioVerse notes on this chapter — there's a really clear diagram that shows each step!", time:"30m ago", isAI:false },
           ].map((reply, i)=>(
-            <div key={i} style={{ display:"flex", gap:11, marginBottom:"14px", padding:"13px", borderRadius:"11px", background:reply.isAI?"linear-gradient(135deg,rgba(124,58,237,0.05),rgba(109,40,217,0.08))":T.g25, border:`1px solid ${reply.isAI?"rgba(124,58,237,0.2)":T.border}` }}>
-              <div style={{ width:"34px", height:"34px", borderRadius:"50%", background:reply.isAI?"linear-gradient(135deg,#7C3AED,#6D28D9)":`linear-gradient(135deg,${T.g600},${T.g400})`, display:"flex", alignItems:"center", justifyContent:"center", color:"#fff", fontSize:"14px", fontWeight:"700", flexShrink:0 }}>
+            <div key={i} style={{ display:"flex", gap:11, marginBottom:"14px", padding:"13px", borderRadius:"11px", background:reply.isAI?"var(--bv-3e-ai-reply-bg, linear-gradient(135deg,rgba(124,58,237,0.05),rgba(109,40,217,0.08)))":T.g25, border:`1px solid ${reply.isAI?"var(--bv-3e-ai-reply-border, rgba(124,58,237,0.2))":T.border}` }}>
+              <div style={{ width:"34px", height:"34px", borderRadius:"50%", background:reply.isAI?"var(--bv-ai-avatar-bg, linear-gradient(135deg,#7C3AED,#6D28D9))":`linear-gradient(135deg,${T.g600},${T.g400})`, display:"flex", alignItems:"center", justifyContent:"center", color:"#fff", fontSize:"14px", fontWeight:"700", flexShrink:0 }}>
                 {reply.avatar}
               </div>
               <div style={{ flex:1 }}>
                 <div style={{ display:"flex", gap:8, alignItems:"center", marginBottom:"5px" }}>
                   <span style={{ fontSize:"13px", fontWeight:"700" }}>{reply.author}</span>
-                  {reply.isAI&&<span style={{ ...S.badge("#7C3AED","#EDE9FE"), fontSize:"10px" }}>AI Tutor</span>}
+                  {reply.isAI&&<span style={{ ...S.badge("var(--bv-3e-purple-c, #7C3AED)","var(--bv-3e-purple-bg, #EDE9FE)"), fontSize:"10px" }}>AI Tutor</span>}
                   <span style={{ fontSize:"11.5px", color:T.textFaint }}>{reply.time}</span>
                 </div>
                 <p style={{ fontSize:"13.5px", color:T.textMid, lineHeight:"1.6", margin:0 }}>{reply.text}</p>
@@ -25234,7 +25346,7 @@ function CommunityForum({ user }) {
               style={{ ...S.btn, background:`linear-gradient(135deg,${T.g600},${T.g400})`, color:"#fff", opacity:!replyText.trim()?0.5:1 }}>
               Post Reply +20 XP
             </button>
-            <button style={{ ...S.btn, ...S.btnSm, background:"linear-gradient(135deg,#7C3AED,#6D28D9)", color:"#fff", fontSize:"12.5px" }}
+            <button style={{ ...S.btn, ...S.btnSm, background:"var(--bv-ai-avatar-bg, linear-gradient(135deg,#7C3AED,#6D28D9))", border:"var(--bv-ai-border, none)", color:"#fff", fontSize:"12.5px" }}
               onClick={()=>setReplyText("Ask AI: "+p.title)}>
               🤖 Ask AI to Answer
             </button>
@@ -25252,7 +25364,7 @@ function CommunityForum({ user }) {
           <h1 style={{ ...S.h1, marginBottom:"3px" }}>👥 Student Community</h1>
           <p style={S.sub}>Ask doubts, share notes, and discuss with fellow students</p>
         </div>
-        <button onClick={()=>setNewPostModal(true)} style={{ ...S.btn, background:`linear-gradient(135deg,${T.g600},${T.g400})`, color:"#fff" }}>
+        <button onClick={()=>setNewPostModal(true)} style={{ ...S.btn, background:BV_ROLES.primaryBg, color:BV_ROLES.primaryText }}>
           ✍️ Ask Question
         </button>
       </div>
@@ -25274,9 +25386,9 @@ function CommunityForum({ user }) {
       <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:"11px", marginBottom:"18px" }}>
         {[
           { label:"Posts This Week", value:"47", icon:"📝", c:T.g600 },
-          { label:"Active Students", value:"312", icon:"👥", c:T.purple },
+          { label:"Active Students", value:"312", icon:"👥", c:"var(--bv-3e-purple-c, #7C3AED)" },
           { label:"Questions Solved", value:"89%", icon:"✅", c:T.sky },
-          { label:"Avg Response Time", value:"23 min", icon:"⏱", c:T.amber },
+          { label:"Avg Response Time", value:"23 min", icon:"⏱", c:"var(--bv-3e-amber-c, #D97706)" },
         ].map((s,i)=>(
           <div key={i} style={{ ...S.card, textAlign:"center", padding:"14px" }}>
             <div style={{ fontSize:"22px", marginBottom:"5px" }}>{s.icon}</div>
@@ -25311,7 +25423,7 @@ function CommunityForum({ user }) {
                 <span style={{ fontSize:"12px", color:T.textFaint }}>👍 {p.likes + (liked.includes(p.id)?1:0)}</span>
                 <span style={{ fontSize:"12px", color:T.textFaint }}>💬 {p.replies}</span>
                 <div style={{ marginLeft:"auto", display:"flex", gap:5 }}>
-                  {p.tags.slice(0,2).map(tag=><span key={tag} style={{ ...S.badge(T.purple,"#EDE9FE"), fontSize:"10.5px" }}>#{tag}</span>)}
+                  {p.tags.slice(0,2).map(tag=><span key={tag} style={{ ...S.badge("var(--bv-3e-purple-c, #7C3AED)","var(--bv-3e-purple-bg, #EDE9FE)"), fontSize:"10.5px" }}>#{tag}</span>)}
                 </div>
               </div>
             </div>
@@ -25379,10 +25491,10 @@ function FlashcardSystem() {
           <h1 style={{ ...S.h1, marginBottom:"3px" }}>🃏 Flashcard System</h1>
           <p style={S.sub}>Master Biology concepts one card at a time</p>
         </div>
-        <div style={{ display:"flex", gap:7 }}>
+        <div style={{ display:"flex", gap:7, flexWrap:"wrap" }}>
           {["browse","learn","quiz"].map(m=>(
             <button key={m} onClick={()=>{setMode(m);setCurrent(0);setFlipped(false);setKnown([]);setUnknown([]);setQuizAnswers({});setQuizSubmitted(false);}}
-              style={{ ...S.btn, ...S.btnSm, background:mode===m?T.g600:"#fff", color:mode===m?"#fff":T.textMid, border:`1.5px solid ${mode===m?T.g600:T.border}`, textTransform:"capitalize", fontSize:"12.5px" }}>
+              style={{ ...S.btn, ...S.btnSm, background:mode===m?BV_ROLES.primaryBg:"#fff", color:mode===m?BV_ROLES.primaryText:T.textMid, border:`1.5px solid ${mode===m?BV_ROLES.accent:T.border}`, textTransform:"capitalize", fontSize:"12.5px" }}>
               {m === "browse" ? "📖 Browse" : m === "learn" ? "🧠 Learn" : "⚡ Quiz"}
             </button>
           ))}
@@ -25390,10 +25502,10 @@ function FlashcardSystem() {
       </div>
 
       {/* Difficulty filter */}
-      <div style={{ display:"flex", gap:7, marginBottom:"18px" }}>
+      <div style={{ display:"flex", gap:7, marginBottom:"18px", flexWrap:"wrap" }}>
         {["All","Easy","Medium","Hard"].map(d=>(
           <button key={d} onClick={()=>{setFilter(d);setCurrent(0);setFlipped(false);}}
-            style={{ ...S.btn, ...S.btnSm, background:filter===d?(d==="Easy"?T.g600:d==="Medium"?T.amber:d==="Hard"?"#DC2626":T.g600):"#fff", color:filter===d?"#fff":T.textMid, border:`1.5px solid ${filter===d?"transparent":T.border}`, fontSize:"12px" }}>
+            style={{ ...S.btn, ...S.btnSm, background:filter===d?(d==="Easy"?"var(--bv-fc-filter-easy, #0A5C36)":d==="Medium"?"var(--bv-fc-filter-med, #D97706)":d==="Hard"?"var(--bv-fc-filter-hard, #DC2626)":"var(--bv-fc-filter-easy, #0A5C36)"):"#fff", color:filter===d?"#fff":T.textMid, border:`1.5px solid ${filter===d?"transparent":T.border}`, fontSize:"12px" }}>
             {d}
           </button>
         ))}
@@ -25412,14 +25524,14 @@ function FlashcardSystem() {
 
           {/* Flip card */}
           <div onClick={()=>setFlipped(f=>!f)} style={{ cursor:"pointer", marginBottom:"16px" }}>
-            <div style={{ background:flipped?`linear-gradient(135deg,${T.g600},${T.g700})`:`linear-gradient(135deg,${T.g800},${T.g900})`, borderRadius:"20px", padding:"48px 32px", textAlign:"center", minHeight:"220px", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", boxShadow:`0 12px 36px rgba(10,92,54,0.25)`, transition:"all 0.35s ease" }}>
+            <div style={{ background:flipped?"var(--bv-fc-back-bg, linear-gradient(135deg,#0A5C36,#065F46))":"var(--bv-fc-front-bg, linear-gradient(135deg,#064E3B,#022C22))", borderRadius:"20px", padding:"48px 32px", textAlign:"center", minHeight:"220px", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", boxShadow:`0 12px 36px rgba(10,92,54,0.25)`, transition:"all 0.35s ease" }}>
               <div style={{ fontSize:"13px", fontWeight:"600", color:"rgba(255,255,255,0.5)", textTransform:"uppercase", letterSpacing:"0.1em", marginBottom:"14px" }}>
                 {flipped ? "ANSWER" : "QUESTION — tap to reveal"}
               </div>
-              <div style={{ fontSize:flipped?"16px":"18px", fontWeight:"700", color:"#fff", lineHeight:"1.6", whiteSpace:"pre-line" }}>
+              <div style={{ fontFamily:BV_ROLES.serif, fontSize:flipped?"16px":"18px", fontWeight:"700", color:"#fff", lineHeight:"1.6", whiteSpace:"pre-line" }}>
                 {flipped ? card.back : card.front}
               </div>
-              {!flipped && <div style={{ fontSize:"13px", color:"rgba(255,255,255,0.4)", marginTop:"14px" }}>👆 Tap to flip</div>}
+              {!flipped && <div style={{ fontSize:"13px", color:"var(--bv-fc-hint, rgba(255,255,255,0.4))", marginTop:"14px" }}>👆 Tap to flip</div>}
             </div>
           </div>
 
@@ -25429,20 +25541,20 @@ function FlashcardSystem() {
               <button onClick={markUnknown} style={{ ...S.btn, background:"#FEF2F2", color:"#DC2626", border:"2px solid #FECACA", justifyContent:"center", padding:"13px" }}>
                 😕 Need More Review
               </button>
-              <button onClick={markKnown} style={{ ...S.btn, background:T.g50, color:T.g600, border:`2px solid ${T.g200}`, justifyContent:"center", padding:"13px" }}>
+              <button onClick={markKnown} style={{ ...S.btn, background:BV_ROLES.bioGreenSoft, color:BV_ROLES.bioGreen, border:`2px solid ${T.g200}`, justifyContent:"center", padding:"13px" }}>
                 ✅ Got It!
               </button>
             </div>
           ) : (
             <div style={{ display:"flex", gap:10, justifyContent:"center", marginBottom:"14px" }}>
               <button onClick={prev} style={{ ...S.btn, ...S.btnOutline, padding:"11px 28px" }}>← Prev</button>
-              <button onClick={next} style={{ ...S.btn, background:`linear-gradient(135deg,${T.g600},${T.g400})`, color:"#fff", padding:"11px 28px" }}>Next →</button>
+              <button onClick={next} style={{ ...S.btn, background:BV_ROLES.primaryBg, color:BV_ROLES.primaryText, padding:"11px 28px" }}>Next →</button>
             </div>
           )}
 
           {/* Mini stats */}
           <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:"9px" }}>
-            {[["✅ Known",known.length,T.g400],[" 🔄 Review",unknown.length,"#F59E0B"],["📚 Total",filtered.length,T.purple]].map(([l,v,c],i)=>(
+            {[["✅ Known",known.length,BV_ROLES.bioGreen],[" 🔄 Review",unknown.length,"var(--bv-score-mid, #F59E0B)"],["📚 Total",filtered.length,"var(--bv-fc-stat-total, #7C3AED)"]].map(([l,v,c],i)=>(
               <div key={i} style={{ ...S.card, textAlign:"center", padding:"12px" }}>
                 <div style={{ fontSize:"20px", fontWeight:"800", color:c }}>{v}</div>
                 <div style={{ fontSize:"11px", color:T.textFaint }}>{l}</div>
@@ -25462,8 +25574,8 @@ function FlashcardSystem() {
               </div>
               <div style={{ fontSize:"14px", fontWeight:"600", color:T.text, marginBottom:"6px" }}>{card.front}</div>
               <div style={{ fontSize:"12.5px", color:T.textLight, lineHeight:"1.5" }}>{card.back.split("\n")[0]}</div>
-              {known.includes(card.id) && <div style={{ ...S.badge(T.g400,T.g50), marginTop:"9px", display:"inline-flex" }}>✅ Known</div>}
-              {unknown.includes(card.id) && <div style={{ ...S.badge("#F59E0B","#FEF3C7"), marginTop:"9px", display:"inline-flex" }}>🔄 Review</div>}
+              {known.includes(card.id) && <div style={{ ...S.badge(BV_ROLES.bioGreen,BV_ROLES.bioGreenSoft), marginTop:"9px", display:"inline-flex" }}>✅ Known</div>}
+              {unknown.includes(card.id) && <div style={{ ...S.badge("var(--bv-score-mid, #F59E0B)","#FEF3C7"), marginTop:"9px", display:"inline-flex" }}>🔄 Review</div>}
             </div>
           ))}
         </div>
@@ -25474,7 +25586,7 @@ function FlashcardSystem() {
           <p style={{ ...S.sub, marginBottom:"18px" }}>Match each term to its correct definition. One attempt only!</p>
           {filtered.slice(0,5).map((card,i)=>(
             <div key={card.id} style={{ ...S.card, marginBottom:"12px" }}>
-              <div style={{ fontSize:"14px", fontWeight:"600", marginBottom:"11px" }}>Q{i+1}. {card.front}</div>
+              <div style={{ fontSize:"14px", fontWeight:"600", marginBottom:"11px" }}><span style={{ background:"var(--bv-qnum-bg, transparent)", color:"var(--bv-qnum-color, #9CA3AF)", padding:"var(--bv-qnum-pad, 0)", borderRadius:"99px", marginRight:"6px", fontSize:"12.5px" }}>Q{i+1}.</span><span style={{ fontFamily:BV_ROLES.serif }}>{card.front}</span></div>
               <textarea value={quizAnswers[card.id]||""} onChange={e=>setQuizAnswers(a=>({...a,[card.id]:e.target.value}))}
                 style={{ ...S.input, minHeight:"60px", resize:"none", marginBottom:0 }} placeholder="Write your answer..."/>
             </div>
@@ -25556,7 +25668,7 @@ function MemoryGame() {
             <div style={{ fontSize:"11px", color:T.textFaint }}>Matched</div>
           </div>
           <div style={{ textAlign:"center" }}>
-            <div style={{ fontSize:"22px", fontWeight:"800", color:T.purple }}>{moves}</div>
+            <div style={{ fontSize:"22px", fontWeight:"800", color:"var(--bv-3e-purple-c, #7C3AED)" }}>{moves}</div>
             <div style={{ fontSize:"11px", color:T.textFaint }}>Moves</div>
           </div>
           <button onClick={reset} style={{ ...S.btn, ...S.btnOutline, ...S.btnSm }}>🔄 Reset</button>
@@ -25579,7 +25691,8 @@ function MemoryGame() {
           return (
             <div key={card.id} onClick={()=>flip(card)}
               style={{ borderRadius:"12px", padding:"14px 11px", textAlign:"center", cursor:isMatched?"default":"pointer", minHeight:"90px", display:"flex", alignItems:"center", justifyContent:"center", transition:"all 0.3s",
-                background: isMatched?`linear-gradient(135deg,${T.g600},${T.g400})`:isFlipped?"linear-gradient(135deg,#7C3AED,#6D28D9)":"linear-gradient(135deg,#1E293B,#334155)",
+                background: isMatched?"var(--bv-3e-mem-match-bg, linear-gradient(135deg,#0A5C36,#10B981))":isFlipped?"var(--bv-3e-mem-flip-bg, linear-gradient(135deg,#7C3AED,#6D28D9))":"linear-gradient(135deg,#1E293B,#334155)",
+                border: isFlipped?"var(--bv-3e-mem-flip-border, none)":"none",
                 boxShadow: isMatched?"0 4px 14px rgba(16,185,129,0.3)":isFlipped?"0 4px 14px rgba(124,58,237,0.3)":"0 2px 8px rgba(0,0,0,0.15)",
                 transform: isFlipped||isMatched?"scale(1.03)":"scale(1)" }}>
               <div style={{ fontSize:"12.5px", fontWeight:"600", color: isMatched||isFlipped?"#fff":"rgba(255,255,255,0.3)", lineHeight:"1.4" }}>
@@ -25662,7 +25775,7 @@ function QuickRevision() {
         {[
           { mins:15, label:"15 Min Revision", desc:"Critical facts only", icon:"⚡", c:"#DC2626", bg:"#FEF2F2" },
           { mins:30, label:"30 Min Revision", desc:"Key concepts + tricks", icon:"🎯", c:T.g600, bg:T.g50 },
-          { mins:60, label:"60 Min Revision", desc:"Full revision sweep", icon:"📚", c:T.purple, bg:"#EDE9FE" },
+          { mins:60, label:"60 Min Revision", desc:"Full revision sweep", icon:"📚", c:"var(--bv-3e-purple-c, #7C3AED)", bg:"var(--bv-3e-purple-bg, #EDE9FE)" },
         ].map(opt=>(
           <div key={opt.mins} onClick={()=>setDuration(opt.mins)}
             style={{ ...S.card, cursor:"pointer", textAlign:"center", padding:"28px 20px", border:`2px solid ${duration===opt.mins?opt.c:T.border}`, background:duration===opt.mins?opt.bg:T.surface }}
@@ -25743,7 +25856,7 @@ function LiveClasses() {
   const [toast, setToast] = useState("");
   const showToast = msg => { setToast(msg); setTimeout(()=>setToast(""),2500); };
 
-  const catColors = { KCET:{ c:"#6366F1",bg:"#EEF2FF" }, NEET:{ c:T.amber,bg:"#FEF3C7" }, "1st PU":{ c:T.g600,bg:T.g50 }, "2nd PU":{ c:T.g700,bg:"#D1FAE5" } };
+  const catColors = { KCET:{ c:"var(--bv-3e-indigo-c, #6366F1)",bg:"var(--bv-3e-indigo-bg, #EEF2FF)" }, NEET:{ c:"var(--bv-3e-amber-c, #D97706)",bg:"#FEF3C7" }, "1st PU":{ c:T.g600,bg:T.g50 }, "2nd PU":{ c:T.g700,bg:"#D1FAE5" } };
 
   return (
     <div style={S.page}>
@@ -25797,7 +25910,7 @@ function LiveClasses() {
               </div>
               <button onClick={()=>{ setRegistered(r=>[...new Set([...r,cls.id])]); showToast(`Registered for "${cls.title}"! Reminder set.`); }}
                 disabled={registered.includes(cls.id)}
-                style={{ ...S.btn, ...S.btnSm, background:registered.includes(cls.id)?T.g50:`linear-gradient(135deg,${T.g600},${T.g400})`, color:registered.includes(cls.id)?T.g600:"#fff", flexShrink:0, fontSize:"12.5px" }}>
+                style={{ ...S.btn, ...S.btnSm, background:registered.includes(cls.id)?BV_ROLES.bioGreenSoft:BV_ROLES.primaryBg, color:registered.includes(cls.id)?BV_ROLES.bioGreen:BV_ROLES.primaryText, flexShrink:0, fontSize:"12.5px" }}>
                 {registered.includes(cls.id)?"✓ Registered":"Register Free"}
               </button>
             </div>
@@ -25824,7 +25937,7 @@ function RewardsStore({ userXP = 2750 }) {
     showToast(`${item.title} redeemed! Enjoy 🎉`);
   };
 
-  const catColors = { Content:{ c:T.purple,bg:"#EDE9FE" }, Badge:{ c:T.sky,bg:"#E0F2FE" }, Tests:{ c:T.g600,bg:T.g50 } };
+  const catColors = { Content:{ c:"var(--bv-3e-purple-c, #7C3AED)",bg:"var(--bv-3e-purple-bg, #EDE9FE)" }, Badge:{ c:T.sky,bg:"#E0F2FE" }, Tests:{ c:T.g600,bg:T.g50 } };
 
   return (
     <div style={S.page}>
@@ -25837,7 +25950,7 @@ function RewardsStore({ userXP = 2750 }) {
         <div style={{ ...S.card, padding:"12px 18px", display:"flex", gap:10, alignItems:"center" }}>
           <span style={{ fontSize:"20px" }}>⚡</span>
           <div>
-            <div style={{ fontSize:"20px", fontWeight:"800", color:T.amber }}>{xp.toLocaleString()} XP</div>
+            <div style={{ fontSize:"20px", fontWeight:"800", color:"var(--bv-3e-amber-c, #D97706)" }}>{xp.toLocaleString()} XP</div>
             <div style={{ fontSize:"11px", color:T.textFaint }}>Available to spend</div>
           </div>
         </div>
@@ -25857,9 +25970,9 @@ function RewardsStore({ userXP = 2750 }) {
               <div style={{ fontSize:"15px", fontWeight:"700", marginBottom:"5px" }}>{item.title}</div>
               <div style={{ fontSize:"12.5px", color:T.textLight, marginBottom:"14px", lineHeight:"1.5" }}>{item.desc}</div>
               <div style={{ ...S.flexBetween }}>
-                <div style={{ fontSize:"16px", fontWeight:"800", color:canAfford?T.amber:"#9CA3AF" }}>⚡ {item.cost} XP</div>
+                <div style={{ fontSize:"16px", fontWeight:"800", color:canAfford?"var(--bv-3e-amber-c, #D97706)":"#9CA3AF" }}>⚡ {item.cost} XP</div>
                 <button onClick={()=>buy(item)} disabled={!canAfford||owned}
-                  style={{ ...S.btn, ...S.btnSm, background:owned?T.g50:canAfford?`linear-gradient(135deg,${T.g600},${T.g400})`:"#F3F4F6", color:owned?T.g600:canAfford?"#fff":"#9CA3AF", fontSize:"12.5px" }}>
+                  style={{ ...S.btn, ...S.btnSm, background:owned?BV_ROLES.bioGreenSoft:canAfford?BV_ROLES.primaryBg:"#F3F4F6", color:owned?BV_ROLES.bioGreen:canAfford?BV_ROLES.primaryText:"#9CA3AF", fontSize:"12.5px" }}>
                   {owned?"✓ Owned":canAfford?"Redeem":"Need More XP"}
                 </button>
               </div>
@@ -25926,14 +26039,17 @@ function SidebarWithAI({ active, onNav, user, isMobile, open, onClose }) {
     <>
       {isMobile&&open&&<div onClick={onClose} style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.48)", zIndex:99 }}/>}
       <div style={st}>
-        <div style={{ padding:"20px 16px 14px", borderBottom:"1px solid rgba(255,255,255,0.09)", display:"flex", alignItems:"center", gap:10 }}>
-          <span style={{ fontSize:"22px" }}>🧬</span>
-          <div style={{ flex:1 }}>
-            <div style={{ fontSize:"16px", fontWeight:"800", color:"#fff" }}>BioVerse</div>
-            <div style={{ fontSize:"10px", color:"rgba(255,255,255,0.4)", marginTop:"1px" }}>Karnataka PU · AI + Community</div>
+        {isMobile ? (
+          /* Drawer header (phones): the BioVerse block is gone; only the standalone close control remains (backdrop click also closes). The logo lives in the topbar on phones. */
+          <div style={{ padding:"14px 16px", borderBottom:"1px solid rgba(255,255,255,0.09)", display:"flex", alignItems:"center", justifyContent:"flex-end" }}>
+            <button onClick={onClose} style={{ ...S.btn, ...S.btnGhost, padding:"4px" }}><Icon name="close" size={16} color="#fff"/></button>
           </div>
-          {isMobile&&<button onClick={onClose} style={{ ...S.btn, ...S.btnGhost, padding:"4px" }}><Icon name="close" size={16} color="#fff"/></button>}
-        </div>
+        ) : (
+          /* Desktop/tablet: official MY VIZZION logo at the top-left of the sidebar, replacing the BioVerse block (Patch 3a). */
+          <div style={{ padding:"16px 16px 14px", borderBottom:"1px solid rgba(255,255,255,0.09)", display:"flex", alignItems:"center" }}>
+            <MyVizzionLogo height={44} />
+          </div>
+        )}
 
         {/* User card */}
         <div style={{ padding:"11px 14px 10px", borderBottom:"1px solid rgba(255,255,255,0.07)" }}>
@@ -26315,6 +26431,21 @@ function GlobalAppStyles() {
   );
 }
 
+// ── Official MyVizzion logo (supplied asset, rendered untouched) ─────────
+// The file in /public/brand is the original logo exactly as supplied. It is
+// never recoloured, cropped, filtered or redrawn: only its height is set and
+// width stays "auto", so the original proportions are always preserved. The
+// asset has a pure-black (#000) background, so it sits on a matching #000
+// strip and blends into the header edge-to-edge.
+const MYVIZZION_LOGO_SRC = "/brand/myvizzion-logo.png";
+function MyVizzionLogo({ height = 44 }) {
+  return (
+    <div data-testid="myvizzion-logo" style={{ background: "#000", borderRadius: 8, padding: "2px 6px", display: "flex", alignItems: "center", flexShrink: 0 }}>
+      <img src={MYVIZZION_LOGO_SRC} alt="MyVizzion" style={{ height, width: "auto", display: "block" }} />
+    </div>
+  );
+}
+
 // ── BioVision shell (default UI) ─────────────────────────────────────────
 // Navigation mapping: each BioVision nav item maps to an EXISTING BioVerse
 // page key (the same ones the current sidebar already uses) -- no new
@@ -26331,15 +26462,111 @@ const BIOVISION_NAV_ITEMS = [
   { key: "profile",   label: "Profile",    navKey: "profile",   isActive: (page) => page === "profile" },
 ];
 
+// ── MY VIZZION design tokens (default BioVizzion-style UI only) ──────────
+// Taken from the MY VIZZION KCET Biology PDF: orange primary, green secondary,
+// warm ivory reading surfaces, charcoal for premium/brand bands. These are
+// deliberately NOT merged into the global T tokens, so the second UI (UI-2)
+// and every shared page keep their current colours. They are also exposed as
+// CSS custom properties (--bv-*) on the BioVisionShell root so later patches
+// can restyle pages with var(--bv-orange) etc. without touching UI-2.
+const BV = {
+  orange: "#FF8C00", orangeDark: "#E67E00", orangeSoft: "#FFF1DC",
+  green: "#16A34A", greenDark: "#15803D", greenSoft: "#E8F6EC",
+  charcoal: "#12141A", charcoal2: "#1E2028", charcoal3: "#272A33",
+  ivory: "#F5F3EE", ivoryDeep: "#ECE8DF", surface: "#FFFFFF",
+  ink: "#12141A", inkMid: "#3F4350", inkSoft: "#6B7280",
+  onDark: "#F5F3EE", onDarkMuted: "rgba(245,243,238,0.72)", onDarkFaint: "rgba(245,243,238,0.5)",
+  border: "#E4DFD3", borderDark: "rgba(245,243,238,0.14)",
+  font: "'Inter',-apple-system,BlinkMacSystemFont,sans-serif",
+};
+const BV_CSS_VARS = {
+  "--bv-orange": BV.orange, "--bv-orange-dark": BV.orangeDark, "--bv-orange-soft": BV.orangeSoft,
+  "--bv-green": BV.green, "--bv-green-dark": BV.greenDark, "--bv-green-soft": BV.greenSoft,
+  "--bv-charcoal": BV.charcoal, "--bv-charcoal-2": BV.charcoal2, "--bv-charcoal-3": BV.charcoal3,
+  "--bv-ivory": BV.ivory, "--bv-ivory-deep": BV.ivoryDeep, "--bv-surface": BV.surface,
+  "--bv-ink": BV.ink, "--bv-ink-mid": BV.inkMid, "--bv-ink-soft": BV.inkSoft, "--bv-border": BV.border,
+  // Stage 3c UI-1 palette, role, typography & widget overrides (strictly scoped to [data-ui="biovizzion"])
+  "--bv-t-g900": BV.charcoal, "--bv-t-g800": BV.charcoal2, "--bv-t-g700": BV.charcoal3,
+  "--bv-t-g600": BV.greenDark, "--bv-t-g600-80": "#166534", "--bv-t-g600-13": "rgba(255, 140, 0, 0.25)",
+  "--bv-t-surface": BV.surface, "--bv-t-text": BV.ink, "--bv-t-text-mid": BV.inkMid,
+  "--bv-t-text-light": "#525763", "--bv-t-text-faint": "#5B616E", "--bv-t-border": BV.border,
+  "--bv-role-primary-bg": BV.orange, "--bv-role-primary-text": BV.charcoal,
+  "--bv-role-accent": BV.orange, "--bv-role-accent-soft": BV.orangeSoft, "--bv-role-accent-text": "#9A4B00",
+  "--bv-role-bio-green": "#166534", "--bv-role-bio-green-soft": BV.greenSoft,
+  "--bv-role-ai-bg": `linear-gradient(135deg,${BV.charcoal},${BV.charcoal3})`,
+  "--bv-role-ai-accent": BV.orange,
+  "--bv-role-ai-shadow": "0 6px 20px rgba(18,20,26,0.35)",
+  "--bv-role-ai-ripple": "rgba(255,140,0,0.28)",
+  "--bv-ai-border": `1.5px solid ${BV.orange}`,
+  "--bv-role-input-bg": BV.surface,
+  "--bv-serif": "Georgia,'Times New Roman',Times,serif",
+  "--bv-xp-bg": BV.orangeSoft, "--bv-xp-color": "#9A4B00",
+  "--bv-level4-bg": BV.orangeSoft, "--bv-level4-color": "#9A4B00",
+  // Stage 3d UI-1 learning pages overrides (strictly scoped to [data-ui="biovizzion"])
+  "--bv-tag-kcet-bg": BV.orangeSoft, "--bv-tag-kcet-c": "#9A4B00",
+  "--bv-tag-neet-bg": "#FEF3C7", "--bv-tag-neet-c": "#92400E",
+  "--bv-tag-pu-bg": BV.greenSoft, "--bv-tag-pu-c": "#166534",
+  "--bv-tag-hard-bg": "#FEF2F2", "--bv-tag-hard-c": "#991B1B",
+  "--bv-qnum-bg": BV.orangeSoft, "--bv-qnum-color": "#9A4B00", "--bv-qnum-pad": "2px 8px",
+  "--bv-kcet-card-bg": BV.orangeSoft, "--bv-kcet-card-c": "#9A4B00", "--bv-kcet-card-border-idle": "rgba(255, 140, 0, 0.3)",
+  "--bv-neet-card-c": "#991B1B",
+  "--bv-banner-bg": `linear-gradient(135deg,${BV.charcoal},${BV.charcoal3})`,
+  "--bv-banner-meta": "rgba(245,243,238,0.78)", "--bv-banner-bar": BV.orange,
+  "--bv-opt-sel-bg": BV.orangeSoft, "--bv-opt-sel-border": BV.orange, "--bv-opt-sel-c": "#9A4B00",
+  "--bv-score-mid": "#92400E", "--bv-score-low": "#991B1B",
+  "--bv-syl-num-bg": BV.charcoal, "--bv-syl-exp-bg": BV.orangeSoft, "--bv-syl-exp-border": BV.orange,
+  "--bv-note-btn-bg": BV.orangeSoft, "--bv-note-btn-c": "#9A4B00", "--bv-note-btn-border": BV.orange,
+  "--bv-saved-c": "#92400E",
+  "--bv-fc-front-bg": `linear-gradient(135deg,${BV.charcoal},${BV.charcoal2})`,
+  "--bv-fc-back-bg": "linear-gradient(135deg,#15803D,#166534)",
+  "--bv-fc-hint": "rgba(255,255,255,0.72)", "--bv-fc-stat-total": BV.charcoal,
+  "--bv-fc-filter-easy": "#166534", "--bv-fc-filter-med": "#92400E", "--bv-fc-filter-hard": "#991B1B",
+  "--bv-mode-speed-bg": "#92400E", "--bv-mode-speed-end": "#B45309",
+  "--bv-mode-topic-bg": BV.charcoal, "--bv-mode-topic-end": BV.charcoal3, "--bv-mode-topic-border": `2px solid ${BV.orange}`,
+  "--bv-hub-card-top": `3px solid ${BV.orange}`, "--bv-timer-c": "#92400E",
+  "--bv-qbar-bg": BV.border, "--bv-qbar-fill": BV.orange,
+  "--bv-ach-bg": BV.greenSoft, "--bv-ach-border": "#166534", "--bv-ach-c": "#166534",
+  "--bv-lb-self-bg": BV.orangeSoft, "--bv-test-accent": `4px solid ${BV.orange}`,
+  // Stage 3e UI-1 overrides (strictly scoped to [data-ui="biovizzion"])
+  "--bv-ai-minw": "0",
+  "--bv-ai-msg-user-bg": BV.charcoal,
+  "--bv-ai-msg-user-c": BV.onDark,
+  "--bv-ai-coach-bg": `linear-gradient(135deg,${BV.charcoal},${BV.charcoal3})`,
+  "--bv-ai-coach-border": `2px solid ${BV.orange}`,
+  "--bv-ai-avatar-bg": `linear-gradient(135deg,${BV.charcoal},${BV.charcoal3})`,
+  "--bv-3e-purple-bg": BV.orangeSoft, "--bv-3e-purple-c": "#9A4B00",
+  "--bv-3e-indigo-bg": BV.orangeSoft, "--bv-3e-indigo-c": "#9A4B00",
+  "--bv-3e-indigo-banner": `linear-gradient(135deg,${BV.charcoal},${BV.charcoal3})`,
+  "--bv-3e-indigo-plan": `linear-gradient(135deg,${BV.charcoal},${BV.charcoal2})`,
+  "--bv-3e-indigo-card": `linear-gradient(135deg,${BV.charcoal2},${BV.charcoal3})`,
+  "--bv-3e-amber-c": "#92400E",
+  "--bv-3e-ring-avg": BV.charcoal, "--bv-3e-ring-tests": "#92400E",
+  "--bv-3e-mem-flip-bg": `linear-gradient(135deg,${BV.charcoal},${BV.charcoal3})`,
+  "--bv-3e-mem-flip-border": `2px solid ${BV.orange}`,
+  "--bv-3e-mem-match-bg": "linear-gradient(135deg,#15803D,#166534)",
+  "--bv-3e-ai-reply-bg": BV.orangeSoft,
+  "--bv-3e-ai-reply-border": "rgba(255,140,0,0.4)",
+  "--bv-3e-cta-inv-c": "#9A4B00",
+  "--bv-3e-profile-avatar": BV.charcoal,
+  "--bv-3e-profile-avatar-border": `3px solid ${BV.orange}`,
+  "--bv-3e-speed-active-bg": BV.orange,
+  "--bv-3e-speed-active-c": BV.charcoal,
+  "--bv-3e-speed-active-border": BV.orange,
+};
+
 function BioVisionNav({ page, isMobile, user, onNav, mobileNavOpen, onToggleMobileNav, onCloseMobileNav }) {
+  const navBtnStyle = (active, mobile) => ({
+    padding: mobile ? "11px 12px" : "8px 14px", borderRadius: 10, border: "none", cursor: "pointer",
+    fontSize: mobile ? 13.5 : 12.5, fontWeight: 700, textAlign: mobile ? "left" : "center",
+    background: active ? BV.orange : "transparent",
+    color: active ? BV.charcoal : BV.onDarkMuted,
+    letterSpacing: "0.01em",
+  });
   return (
-    <div style={{ position: "sticky", top: 0, zIndex: 50, background: "rgba(255,255,255,0.93)", backdropFilter: "blur(16px)", borderBottom: `1px solid ${T.border}` }}>
-      <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "12px 20px", display: "flex", alignItems: "center", gap: "16px" }}>
-        {/* Left: brand -- BioVerse identity, not the reference HTML's branding */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
-          <div style={{ width: 32, height: 32, borderRadius: 9, background: `linear-gradient(135deg,${T.g600},${T.g400})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>🧬</div>
-          <div style={{ fontSize: 15, fontWeight: 800, color: T.text }}>BioVerse</div>
-        </div>
+    <div style={{ position: "sticky", top: 0, zIndex: 50, background: BV.charcoal, borderBottom: `3px solid ${BV.orange}`, boxShadow: "0 6px 20px rgba(18,20,26,0.18)" }}>
+      <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "10px 20px", display: "flex", alignItems: "center", gap: "16px" }}>
+        {/* Left: official MY VIZZION logo (top-left). The BioVerse tile + wordmark were removed (Patch 3a). */}
+        <MyVizzionLogo height={isMobile ? 34 : 44} />
 
         {/* Center: nav links -- desktop only */}
         {!isMobile && (
@@ -26347,14 +26574,9 @@ function BioVisionNav({ page, isMobile, user, onNav, mobileNavOpen, onToggleMobi
             {BIOVISION_NAV_ITEMS.map(item => {
               const active = item.isActive(page);
               return (
-                <button key={item.key} type="button" aria-current={active ? "page" : undefined}
+                <button key={item.key} type="button" className="bvx-nav" aria-current={active ? "page" : undefined}
                   onClick={() => onNav(item.navKey)}
-                  style={{
-                    padding: "7px 13px", borderRadius: 9, border: "none", cursor: "pointer",
-                    fontSize: 12.5, fontWeight: 600,
-                    background: active ? T.g50 : "transparent",
-                    color: active ? T.g600 : T.textLight,
-                  }}>
+                  style={navBtnStyle(active, false)}>
                   {item.label}
                 </button>
               );
@@ -26367,25 +26589,25 @@ function BioVisionNav({ page, isMobile, user, onNav, mobileNavOpen, onToggleMobi
             just reused via the same handleNav()/setMode() the app already has */}
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginLeft: "auto", flexShrink: 0 }}>
           {isMobile && (
-            <button type="button" aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileNavOpen}
+            <button type="button" className="bvx-nav" aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileNavOpen}
               onClick={onToggleMobileNav}
-              style={{ padding: "6px", background: "transparent", border: "none", cursor: "pointer" }}>
-              <Icon name="menu" size={20} color={T.textLight} />
+              style={{ padding: "6px", background: "transparent", border: "none", cursor: "pointer", borderRadius: 8 }}>
+              <Icon name="menu" size={20} color={BV.onDark} />
             </button>
           )}
           {!isMobile && (
-            <button type="button" onClick={() => onNav("aiTutor")}
-              style={{ padding: "7px 13px", borderRadius: 9, background: "linear-gradient(135deg,#7C3AED,#6D28D9)", color: "#fff", border: "none", cursor: "pointer", fontSize: 12, fontWeight: 600 }}>
+            <button type="button" className="bvx-cta" onClick={() => onNav("aiTutor")}
+              style={{ padding: "8px 14px", borderRadius: 10, background: BV.orange, color: BV.charcoal, border: "none", cursor: "pointer", fontSize: 12, fontWeight: 800 }}>
               🤖 Ask AI
             </button>
           )}
           <XPBadge xp={user?.xp || 0} />
-          <button type="button" aria-label="Admin panel" onClick={() => onNav("admin")}
-            style={{ padding: "5px 10px", borderRadius: 8, background: "#EDE9FE", color: "#7C3AED", border: "none", cursor: "pointer", fontSize: 11, fontWeight: 600 }}>
+          <button type="button" className="bvx-nav" aria-label="Admin panel" onClick={() => onNav("admin")}
+            style={{ padding: "5px 10px", borderRadius: 8, background: "rgba(245,243,238,0.1)", color: BV.onDark, border: "none", cursor: "pointer", fontSize: 11, fontWeight: 600 }}>
             ⚙️
           </button>
-          <button type="button" aria-label="Account" onClick={() => onNav("profile")}
-            style={{ width: 30, height: 30, borderRadius: "50%", background: `linear-gradient(135deg,${T.g600},${T.g400})`, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 700, cursor: "pointer", fontSize: 12, border: "none", padding: 0 }}>
+          <button type="button" className="bvx-nav" aria-label="Account" onClick={() => onNav("profile")}
+            style={{ width: 30, height: 30, borderRadius: "50%", background: BV.green, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 700, cursor: "pointer", fontSize: 12, border: `2px solid ${BV.charcoal3}`, padding: 0 }}>
             {(user?.full_name || user?.name || user?.email || "S")[0].toUpperCase()}
           </button>
         </div>
@@ -26393,18 +26615,13 @@ function BioVisionNav({ page, isMobile, user, onNav, mobileNavOpen, onToggleMobi
 
       {/* Mobile dropdown nav -- real buttons, keyboard accessible, closes after selection */}
       {isMobile && mobileNavOpen && (
-        <nav aria-label="Main navigation" style={{ display: "flex", flexDirection: "column", padding: "6px 14px 14px", gap: 2, borderTop: `1px solid ${T.border}` }}>
+        <nav aria-label="Main navigation" style={{ display: "flex", flexDirection: "column", padding: "8px 14px 14px", gap: 2, borderTop: `1px solid ${BV.borderDark}`, background: BV.charcoal2 }}>
           {BIOVISION_NAV_ITEMS.map(item => {
             const active = item.isActive(page);
             return (
-              <button key={item.key} type="button" aria-current={active ? "page" : undefined}
+              <button key={item.key} type="button" className="bvx-nav" aria-current={active ? "page" : undefined}
                 onClick={() => { onNav(item.navKey); onCloseMobileNav(); }}
-                style={{
-                  textAlign: "left", padding: "11px 12px", borderRadius: 9, border: "none", cursor: "pointer",
-                  fontSize: 13.5, fontWeight: 600,
-                  background: active ? T.g50 : "transparent",
-                  color: active ? T.g600 : T.textLight,
-                }}>
+                style={navBtnStyle(active, true)}>
                 {item.label}
               </button>
             );
@@ -26412,6 +26629,22 @@ function BioVisionNav({ page, isMobile, user, onNav, mobileNavOpen, onToggleMobi
         </nav>
       )}
     </div>
+  );
+}
+
+// Shell footer: charcoal brand band carrying the original MY VIZZION logo and
+// the tagline from the reference PDF. Purely presentational -- no links, no state.
+function BioVisionFooter({ isMobile = false }) {
+  return (
+    <footer role="contentinfo" style={{ background: BV.charcoal, borderTop: `3px solid ${BV.orange}`, marginTop: 40 }}>
+      <div style={{ maxWidth: "1280px", margin: "0 auto", padding: isMobile ? "18px 20px 96px 20px" : "18px 104px 22px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+          <MyVizzionLogo height={isMobile ? 34 : 44} />
+          <div style={{ fontSize: 13, color: BV.onDarkMuted, fontStyle: "italic" }}>Understand the method. Don’t just memorise the answer.</div>
+        </div>
+        <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: BV.orange }}>Karnataka PU · KCET · NEET</div>
+      </div>
+    </footer>
   );
 }
 
@@ -26423,7 +26656,7 @@ function BioVisionShell({ user, page, chapter, syllabusLevel, isMobile, uiMode, 
   useEffect(() => { setMobileNavOpen(false); }, [page]);
 
   return (
-    <div style={{ fontFamily: "'Inter',-apple-system,BlinkMacSystemFont,sans-serif", minHeight: "100vh", background: "#F8FFFE", color: "#0D1F17" }}>
+    <div data-ui="biovizzion" style={{ ...BV_CSS_VARS, fontFamily: BV.font, minHeight: "100vh", display: "flex", flexDirection: "column", background: BV.ivory, color: BV.ink }}>
       <BioVisionNav
         page={page} isMobile={isMobile} user={user}
         onNav={handleNav}
@@ -26435,7 +26668,8 @@ function BioVisionShell({ user, page, chapter, syllabusLevel, isMobile, uiMode, 
       {/* Shell-level container only -- max width + centering. No extra
           padding here: existing pages (S.page) already carry their own
           padding, so adding more would double it. */}
-      <div style={{ maxWidth: "1280px", margin: "0 auto", width: "100%" }}>
+      <div data-diagram-isolated={page === "diagrams" ? "true" : undefined}
+        style={{ maxWidth: "1280px", margin: "0 auto", width: "100%", flex: 1, ...(page === "diagrams" ? BV_LEGACY_RESET_VARS : {}) }}>
         <ActivePage
           page={page} chapter={chapter} syllabusLevel={syllabusLevel} user={user}
           uiMode={uiMode} setUiMode={setUiMode} handleNav={handleNav}
@@ -26443,8 +26677,22 @@ function BioVisionShell({ user, page, chapter, syllabusLevel, isMobile, uiMode, 
         />
       </div>
 
+      <BioVisionFooter isMobile={isMobile} />
       {!["aiTutor", "aiDash"].includes(page) && <FloatingAIButton onClick={() => handleNav("aiTutor")} />}
       <GlobalAppStyles />
+      {/* Scoped to this shell only (bvx- prefix): hover + keyboard-focus states */}
+      <style>{`
+        [data-ui="biovizzion"] input:focus, [data-ui="biovizzion"] select:focus, [data-ui="biovizzion"] textarea:focus { border-color: ${BV.orange} !important; box-shadow: 0 0 0 3px rgba(255,140,0,0.18); }
+        [data-ui="biovizzion"] :is(button, a, [tabindex]):focus-visible { outline: 2px solid ${BV.orange}; outline-offset: 2px; }
+        [data-ui="biovizzion"] [data-diagram-isolated="true"] :is(button, a, [tabindex]):focus-visible { outline: revert; outline-offset: revert; }
+        [data-ui="biovizzion"] [data-diagram-isolated="true"] :is(input, select, textarea):focus { border-color: #10B981 !important; box-shadow: 0 0 0 3px rgba(16,185,129,0.11); }
+        [data-ui="biovizzion"] ::-webkit-scrollbar-track { background: ${BV.ivoryDeep}; }
+        [data-ui="biovizzion"] ::-webkit-scrollbar-thumb { background: #CFC7B8; border-radius: 99px; }
+        .bvx-nav:hover:not([aria-current="page"]) { background: rgba(245,243,238,0.12) !important; color: #fff !important; }
+        .bvx-cta:hover { background: ${BV.orangeDark} !important; }
+        .bvx-btn-secondary:hover { border-color: ${BV.orange} !important; }
+        .bvx-nav:focus-visible, .bvx-cta:focus-visible, .bvx-btn-secondary:focus-visible { outline: 2px solid ${BV.orange}; outline-offset: 2px; }
+      `}</style>
     </div>
   );
 }
@@ -26460,8 +26708,10 @@ function CurrentShell({ user, page, chapter, syllabusLevel, isMobile, sidebarOpe
 
       <div style={{ flex: 1, paddingLeft: isMobile ? 0 : "256px", minHeight: "100vh" }}>
         {/* Topbar */}
-        <div style={{ background: "rgba(255,255,255,0.93)", backdropFilter: "blur(16px)", borderBottom: `1px solid #E5F7EF`, padding: "12px 26px", display: "flex", alignItems: "center", justifyContent: "space-between", position: "sticky", top: 0, zIndex: 50 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
+        <div style={{ background: "rgba(255,255,255,0.93)", backdropFilter: "blur(16px)", borderBottom: `1px solid #E5F7EF`, padding: isMobile ? "12px 14px" : "12px 26px", display: "flex", alignItems: "center", flexWrap: isMobile ? "wrap" : "nowrap", rowGap: 8, position: "sticky", top: 0, zIndex: 50 }}>
+          {/* Phones: official MY VIZZION logo at the top-left of the horizontal topbar (the sidebar is a drawer here). Desktop/tablet: the logo is at the top of the sidebar. */}
+          {isMobile && <div style={{ order: 0, marginRight: 12, display: "flex" }}><MyVizzionLogo height={34} /></div>}
+          <div style={{ display: "flex", alignItems: "center", gap: 9, marginRight: "auto", order: 1 }}>
             {isMobile && <button onClick={() => setSidebarOpen(true)} style={{ padding: "5px", background: "transparent", border: "none", cursor: "pointer" }}><Icon name="menu" size={20} color="#374151" /></button>}
             <div>
               <div style={{ fontSize: "13.5px", fontWeight: "700", color: "#0D1F17" }}>{pageTitles[page] || page}</div>
@@ -26470,7 +26720,7 @@ function CurrentShell({ user, page, chapter, syllabusLevel, isMobile, sidebarOpe
               </div>
             </div>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, order: isMobile ? 3 : 2, ...(isMobile ? { flexBasis: "100%", justifyContent: "flex-end" } : {}) }}>
             <button onClick={() => handleNav("aiTutor")} style={{ padding: "7px 13px", borderRadius: "9px", background: "linear-gradient(135deg,#7C3AED,#6D28D9)", color: "#fff", border: "none", cursor: "pointer", fontSize: "12px", fontWeight: "600" }}>🤖 Ask AI</button>
             <button onClick={() => handleNav("challenge")} style={{ padding: "6px 12px", borderRadius: "9px", background: "#FEF3C7", color: "#D97706", border: "none", cursor: "pointer", fontSize: "11.5px", fontWeight: "600" }}>🔥 Daily</button>
             <XPBadge xp={user?.xp || 0} />

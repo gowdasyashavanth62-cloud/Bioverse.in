@@ -1,0 +1,10 @@
+UI-2  1280: identical: 54 | with unexpected differences: 0 | baseline-skipped (not comparable): 0
+UI-2  1024: identical: 54 | with unexpected differences: 0 | baseline-skipped (not comparable): 0
+UI-2   768: identical: 54 | with unexpected differences: 0 | baseline-skipped (not comparable): 0
+UI-2   390: identical: 54 | with unexpected differences: 0 | baseline-skipped (not comparable): 0
+UI-2   360: identical: 54 | with unexpected differences: 0 | baseline-skipped (not comparable): 0
+UI-1  1280: identical: 35 | with unexpected differences: 0 | baseline-skipped (not comparable): 0
+UI-1  1024: identical: 35 | with unexpected differences: 0 | baseline-skipped (not comparable): 0
+UI-1   768: identical: 35 | with unexpected differences: 0 | baseline-skipped (not comparable): 0
+UI-1   390: identical: 35 | with unexpected differences: 0 | baseline-skipped (not comparable): 0
+UI-1   360: identical: 35 | with unexpected differences: 0 | baseline-skipped (not comparable): 0

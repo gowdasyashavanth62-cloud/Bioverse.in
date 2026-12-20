@@ -84,62 +84,62 @@ describe("ProfileView -- Appearance / Interface Style selector", () => {
     render(<ProfileView user={{}} uiMode="biovision" onUiModeChange={noop} />);
     expect(screen.getByText("Appearance")).toBeInTheDocument();
     expect(screen.getByText("Interface Style")).toBeInTheDocument();
-    expect(screen.getByText("BioVision-style UI")).toBeInTheDocument();
-    expect(screen.getByText("Current BioVerse UI")).toBeInTheDocument();
+    expect(screen.getByText("BioVizzion-style UI")).toBeInTheDocument();
+    expect(screen.getByText("BioVizzion-style UI-2")).toBeInTheDocument();
     expect(screen.getByText("Default")).toBeInTheDocument();
   });
 
   it("shows BioVision as selected when uiMode is 'biovision'", () => {
     render(<ProfileView user={{}} uiMode="biovision" onUiModeChange={noop} />);
-    const bioBtn = screen.getByRole("button", { name: /BioVision-style UI/ });
-    const curBtn = screen.getByRole("button", { name: /Current BioVerse UI/ });
+    const bioBtn = screen.getByRole("button", { name: /BioVizzion-style UI(?!-2)/ });
+    const curBtn = screen.getByRole("button", { name: /BioVizzion-style UI-2/ });
     expect(bioBtn).toHaveAttribute("aria-pressed", "true");
     expect(curBtn).toHaveAttribute("aria-pressed", "false");
   });
 
   it("shows Current as selected when uiMode is 'current'", () => {
     render(<ProfileView user={{}} uiMode="current" onUiModeChange={noop} />);
-    const bioBtn = screen.getByRole("button", { name: /BioVision-style UI/ });
-    const curBtn = screen.getByRole("button", { name: /Current BioVerse UI/ });
+    const bioBtn = screen.getByRole("button", { name: /BioVizzion-style UI(?!-2)/ });
+    const curBtn = screen.getByRole("button", { name: /BioVizzion-style UI-2/ });
     expect(bioBtn).toHaveAttribute("aria-pressed", "false");
     expect(curBtn).toHaveAttribute("aria-pressed", "true");
   });
 
   it("treats a missing/undefined uiMode prop as BioVision selected (safe default in the view itself)", () => {
     render(<ProfileView user={{}} onUiModeChange={noop} />);
-    const bioBtn = screen.getByRole("button", { name: /BioVision-style UI/ });
+    const bioBtn = screen.getByRole("button", { name: /BioVizzion-style UI(?!-2)/ });
     expect(bioBtn).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("clicking 'Current BioVerse UI' calls onUiModeChange with 'current'", () => {
+  it("clicking 'BioVizzion-style UI-2' calls onUiModeChange with 'current'", () => {
     const onChange = vi.fn();
     render(<ProfileView user={{}} uiMode="biovision" onUiModeChange={onChange} />);
-    fireEvent.click(screen.getByRole("button", { name: /Current BioVerse UI/ }));
+    fireEvent.click(screen.getByRole("button", { name: /BioVizzion-style UI-2/ }));
     expect(onChange).toHaveBeenCalledWith("current");
     expect(onChange).toHaveBeenCalledTimes(1);
   });
 
-  it("clicking 'BioVision-style UI' calls onUiModeChange with 'biovision'", () => {
+  it("clicking 'BioVizzion-style UI' calls onUiModeChange with 'biovision'", () => {
     const onChange = vi.fn();
     render(<ProfileView user={{}} uiMode="current" onUiModeChange={onChange} />);
-    fireEvent.click(screen.getByRole("button", { name: /BioVision-style UI/ }));
+    fireEvent.click(screen.getByRole("button", { name: /BioVizzion-style UI(?!-2)/ }));
     expect(onChange).toHaveBeenCalledWith("biovision");
   });
 
   it("does not crash or throw when onUiModeChange is not provided", () => {
     render(<ProfileView user={{}} uiMode="biovision" />);
-    expect(() => fireEvent.click(screen.getByRole("button", { name: /Current BioVerse UI/ }))).not.toThrow();
+    expect(() => fireEvent.click(screen.getByRole("button", { name: /BioVizzion-style UI-2/ }))).not.toThrow();
   });
 
   it("the selector uses real, keyboard-reachable <button> elements, not clickable divs", () => {
     render(<ProfileView user={{}} uiMode="biovision" onUiModeChange={noop} />);
-    expect(screen.getByRole("button", { name: /BioVision-style UI/ }).tagName.toLowerCase()).toBe("button");
-    expect(screen.getByRole("button", { name: /Current BioVerse UI/ }).tagName.toLowerCase()).toBe("button");
+    expect(screen.getByRole("button", { name: /BioVizzion-style UI(?!-2)/ }).tagName.toLowerCase()).toBe("button");
+    expect(screen.getByRole("button", { name: /BioVizzion-style UI-2/ }).tagName.toLowerCase()).toBe("button");
   });
 
   it("selection state is exposed via a real 'aria-pressed' attribute and visible text, not color alone", () => {
     render(<ProfileView user={{}} uiMode="biovision" onUiModeChange={noop} />);
-    const bioBtn = screen.getByRole("button", { name: /BioVision-style UI/ });
+    const bioBtn = screen.getByRole("button", { name: /BioVizzion-style UI(?!-2)/ });
     expect(bioBtn).toHaveAttribute("aria-pressed", "true");
     expect(bioBtn.textContent).toContain("✓ Selected");
   });

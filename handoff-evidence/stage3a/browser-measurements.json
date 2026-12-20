@@ -1,0 +1,461 @@
+[
+ {
+  "viewport": 1280,
+  "logos": [
+   {
+    "region": "header/topbar",
+    "stripX": 20,
+    "stripY": 10,
+    "stripW": 58,
+    "stripH": 48,
+    "imgH": 44,
+    "imgW": 46,
+    "ratio": 1.0526,
+    "naturalRatio": 1.0526,
+    "natural": [
+     1220,
+     1159
+    ],
+    "loaded": true,
+    "filter": "none",
+    "transform": "none",
+    "objectFit": "fill",
+    "bg": "rgb(0, 0, 0)",
+    "rightGap": 1202
+   },
+   {
+    "region": "footer",
+    "stripX": 20,
+    "stripY": 1020,
+    "stripW": 58,
+    "stripH": 48,
+    "imgH": 44,
+    "imgW": 46,
+    "ratio": 1.0526,
+    "naturalRatio": 1.0526,
+    "natural": [
+     1220,
+     1159
+    ],
+    "loaded": true,
+    "filter": "none",
+    "transform": "none",
+    "objectFit": "fill",
+    "bg": "rgb(0, 0, 0)",
+    "rightGap": 1202
+   }
+  ],
+  "scrollW": 1280,
+  "text": {
+   "brandInHeader": "HomeChaptersPracticePYQ'sFlashcardsQuizProgressProfile\ud83e\udd16 Ask AI\u26a1 2,750 XP\u2699\ufe0fT"
+  },
+  "mode": "biovision",
+  "width": 1280,
+  "pageErrors": []
+ },
+ {
+  "viewport": 1024,
+  "logos": [
+   {
+    "region": "header/topbar",
+    "stripX": 20,
+    "stripY": 10,
+    "stripW": 58,
+    "stripH": 48,
+    "imgH": 44,
+    "imgW": 46,
+    "ratio": 1.0526,
+    "naturalRatio": 1.0526,
+    "natural": [
+     1220,
+     1159
+    ],
+    "loaded": true,
+    "filter": "none",
+    "transform": "none",
+    "objectFit": "fill",
+    "bg": "rgb(0, 0, 0)",
+    "rightGap": 946
+   },
+   {
+    "region": "footer",
+    "stripX": 20,
+    "stripY": 1196,
+    "stripW": 58,
+    "stripH": 48,
+    "imgH": 44,
+    "imgW": 46,
+    "ratio": 1.0526,
+    "naturalRatio": 1.0526,
+    "natural": [
+     1220,
+     1159
+    ],
+    "loaded": true,
+    "filter": "none",
+    "transform": "none",
+    "objectFit": "fill",
+    "bg": "rgb(0, 0, 0)",
+    "rightGap": 946
+   }
+  ],
+  "scrollW": 1024,
+  "text": {
+   "brandInHeader": "HomeChaptersPracticePYQ'sFlashcardsQuizProgressProfile\ud83e\udd16 Ask AI\u26a1 2,750 XP\u2699\ufe0fT"
+  },
+  "mode": "biovision",
+  "width": 1024,
+  "pageErrors": []
+ },
+ {
+  "viewport": 768,
+  "logos": [
+   {
+    "region": "header/topbar",
+    "stripX": 20,
+    "stripY": 18,
+    "stripW": 58,
+    "stripH": 48,
+    "imgH": 44,
+    "imgW": 46,
+    "ratio": 1.0526,
+    "naturalRatio": 1.0526,
+    "natural": [
+     1220,
+     1159
+    ],
+    "loaded": true,
+    "filter": "none",
+    "transform": "none",
+    "objectFit": "fill",
+    "bg": "rgb(0, 0, 0)",
+    "rightGap": 690
+   },
+   {
+    "region": "footer",
+    "stripX": 20,
+    "stripY": 1300,
+    "stripW": 58,
+    "stripH": 48,
+    "imgH": 44,
+    "imgW": 46,
+    "ratio": 1.0526,
+    "naturalRatio": 1.0526,
+    "natural": [
+     1220,
+     1159
+    ],
+    "loaded": true,
+    "filter": "none",
+    "transform": "none",
+    "objectFit": "fill",
+    "bg": "rgb(0, 0, 0)",
+    "rightGap": 690
+   }
+  ],
+  "scrollW": 768,
+  "text": {
+   "brandInHeader": "HomeChaptersPracticePYQ'sFlashcardsQuizProgressProfile\ud83e\udd16 Ask AI\u26a1 2,750 XP\u2699\ufe0fT"
+  },
+  "mode": "biovision",
+  "width": 768,
+  "pageErrors": []
+ },
+ {
+  "viewport": 390,
+  "logos": [
+   {
+    "region": "header/topbar",
+    "stripX": 20,
+    "stripY": 10,
+    "stripW": 48,
+    "stripH": 38,
+    "imgH": 34,
+    "imgW": 36,
+    "ratio": 1.0524,
+    "naturalRatio": 1.0526,
+    "natural": [
+     1220,
+     1159
+    ],
+    "loaded": true,
+    "filter": "none",
+    "transform": "none",
+    "objectFit": "fill",
+    "bg": "rgb(0, 0, 0)",
+    "rightGap": 322
+   },
+   {
+    "region": "footer",
+    "stripX": 20,
+    "stripY": 2086,
+    "stripW": 48,
+    "stripH": 38,
+    "imgH": 34,
+    "imgW": 36,
+    "ratio": 1.0524,
+    "naturalRatio": 1.0526,
+    "natural": [
+     1220,
+     1159
+    ],
+    "loaded": true,
+    "filter": "none",
+    "transform": "none",
+    "objectFit": "fill",
+    "bg": "rgb(0, 0, 0)",
+    "rightGap": 322
+   }
+  ],
+  "scrollW": 390,
+  "text": {
+   "brandInHeader": "\u26a1 2,750 XP\u2699\ufe0fT"
+  },
+  "mode": "biovision",
+  "width": 390,
+  "pageErrors": []
+ },
+ {
+  "viewport": 360,
+  "logos": [
+   {
+    "region": "header/topbar",
+    "stripX": 20,
+    "stripY": 10,
+    "stripW": 48,
+    "stripH": 38,
+    "imgH": 34,
+    "imgW": 36,
+    "ratio": 1.0524,
+    "naturalRatio": 1.0526,
+    "natural": [
+     1220,
+     1159
+    ],
+    "loaded": true,
+    "filter": "none",
+    "transform": "none",
+    "objectFit": "fill",
+    "bg": "rgb(0, 0, 0)",
+    "rightGap": 292
+   },
+   {
+    "region": "footer",
+    "stripX": 20,
+    "stripY": 2354,
+    "stripW": 48,
+    "stripH": 38,
+    "imgH": 34,
+    "imgW": 36,
+    "ratio": 1.0524,
+    "naturalRatio": 1.0526,
+    "natural": [
+     1220,
+     1159
+    ],
+    "loaded": true,
+    "filter": "none",
+    "transform": "none",
+    "objectFit": "fill",
+    "bg": "rgb(0, 0, 0)",
+    "rightGap": 292
+   }
+  ],
+  "scrollW": 360,
+  "text": {
+   "brandInHeader": "\u26a1 2,750 XP\u2699\ufe0fT"
+  },
+  "mode": "biovision",
+  "width": 360,
+  "pageErrors": []
+ },
+ {
+  "viewport": 1280,
+  "logos": [
+   {
+    "region": "sidebar",
+    "stripX": 16,
+    "stripY": 16,
+    "stripW": 58,
+    "stripH": 48,
+    "imgH": 44,
+    "imgW": 46,
+    "ratio": 1.0526,
+    "naturalRatio": 1.0526,
+    "natural": [
+     1220,
+     1159
+    ],
+    "loaded": true,
+    "filter": "none",
+    "transform": "none",
+    "objectFit": "fill",
+    "bg": "rgb(0, 0, 0)",
+    "rightGap": 1206
+   }
+  ],
+  "scrollW": 1280,
+  "text": {
+   "brandInHeader": "DashboardBioVerse \u00b7 Karnataka PU Biology\ud83e\udd16 Ask AI\ud83d\udd25 Daily\u26a1 2,750 XP\u2699\ufe0fT"
+  },
+  "mode": "current",
+  "width": 1280,
+  "pageErrors": []
+ },
+ {
+  "viewport": 1024,
+  "logos": [
+   {
+    "region": "sidebar",
+    "stripX": 16,
+    "stripY": 16,
+    "stripW": 58,
+    "stripH": 48,
+    "imgH": 44,
+    "imgW": 46,
+    "ratio": 1.0526,
+    "naturalRatio": 1.0526,
+    "natural": [
+     1220,
+     1159
+    ],
+    "loaded": true,
+    "filter": "none",
+    "transform": "none",
+    "objectFit": "fill",
+    "bg": "rgb(0, 0, 0)",
+    "rightGap": 950
+   }
+  ],
+  "scrollW": 1024,
+  "text": {
+   "brandInHeader": "DashboardBioVerse \u00b7 Karnataka PU Biology\ud83e\udd16 Ask AI\ud83d\udd25 Daily\u26a1 2,750 XP\u2699\ufe0fT"
+  },
+  "mode": "current",
+  "width": 1024,
+  "pageErrors": []
+ },
+ {
+  "viewport": 768,
+  "logos": [
+   {
+    "region": "sidebar",
+    "stripX": 16,
+    "stripY": 16,
+    "stripW": 58,
+    "stripH": 48,
+    "imgH": 44,
+    "imgW": 46,
+    "ratio": 1.0526,
+    "naturalRatio": 1.0526,
+    "natural": [
+     1220,
+     1159
+    ],
+    "loaded": true,
+    "filter": "none",
+    "transform": "none",
+    "objectFit": "fill",
+    "bg": "rgb(0, 0, 0)",
+    "rightGap": 694
+   }
+  ],
+  "scrollW": 768,
+  "text": {
+   "brandInHeader": "DashboardBioVerse \u00b7 Karnataka PU Biology\ud83e\udd16 Ask AI\ud83d\udd25 Daily\u26a1 2,750 XP\u2699\ufe0fT"
+  },
+  "mode": "current",
+  "width": 768,
+  "pageErrors": []
+ },
+ {
+  "viewport": 390,
+  "logos": [
+   {
+    "region": "header/topbar",
+    "stripX": 14,
+    "stripY": 12,
+    "stripW": 48,
+    "stripH": 38,
+    "imgH": 34,
+    "imgW": 36,
+    "ratio": 1.0524,
+    "naturalRatio": 1.0526,
+    "natural": [
+     1220,
+     1159
+    ],
+    "loaded": true,
+    "filter": "none",
+    "transform": "none",
+    "objectFit": "fill",
+    "bg": "rgb(0, 0, 0)",
+    "rightGap": 328
+   }
+  ],
+  "scrollW": 390,
+  "text": {
+   "brandInHeader": "DashboardBioVerse \u00b7 Karnataka PU Biology\ud83e\udd16 Ask AI\ud83d\udd25 Daily\u26a1 2,750 XP\u2699\ufe0fT"
+  },
+  "mode": "current",
+  "width": 390,
+  "pageErrors": []
+ },
+ {
+  "viewport": 360,
+  "logos": [
+   {
+    "region": "header/topbar",
+    "stripX": 14,
+    "stripY": 12,
+    "stripW": 48,
+    "stripH": 38,
+    "imgH": 34,
+    "imgW": 36,
+    "ratio": 1.0524,
+    "naturalRatio": 1.0526,
+    "natural": [
+     1220,
+     1159
+    ],
+    "loaded": true,
+    "filter": "none",
+    "transform": "none",
+    "objectFit": "fill",
+    "bg": "rgb(0, 0, 0)",
+    "rightGap": 298
+   }
+  ],
+  "scrollW": 363,
+  "text": {
+   "brandInHeader": "DashboardBioVerse \u00b7 Karnataka PU Biology\ud83e\udd16 Ask AI\ud83d\udd25 Daily\u26a1 2,750 XP\u2699\ufe0fT"
+  },
+  "mode": "current",
+  "width": 360,
+  "pageErrors": []
+ },
+ {
+  "drawer": 390,
+  "opened": true,
+  "header": {
+   "text": "",
+   "buttons": 1,
+   "imgs": 0
+  },
+  "closedByX": true,
+  "reopened": true,
+  "closedByBackdrop": true
+ },
+ {
+  "drawer": 360,
+  "opened": true,
+  "header": {
+   "text": "",
+   "buttons": 1,
+   "imgs": 0
+  },
+  "closedByX": true,
+  "reopened": true,
+  "closedByBackdrop": true
+ }
+]

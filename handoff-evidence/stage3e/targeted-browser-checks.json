@@ -1,0 +1,98 @@
+{
+  "UI-1_aiTutor_overflow": {
+    "chat_1280": 0,
+    "chat_1024": 0,
+    "chat_768": 0,
+    "chat_390": 0,
+    "chat_360": 0,
+    "notes_1280": 0,
+    "notes_1024": 0,
+    "notes_768": 0,
+    "notes_390": 0,
+    "notes_360": 0,
+    "question_1280": 0,
+    "question_1024": 0,
+    "question_768": 0,
+    "question_390": 0,
+    "question_360": 0,
+    "test_1280": 0,
+    "test_1024": 0,
+    "test_768": 0,
+    "test_390": 0,
+    "test_360": 0
+  },
+  "UI-1_other_overflow": {
+    "progress_1280": 0,
+    "progress_768": 0,
+    "progress_390": 0,
+    "progress_360": 0,
+    "profile_1280": 0,
+    "profile_768": 0,
+    "profile_390": 0,
+    "profile_360": 0
+  },
+  "UI-1_styles": {
+    "aiTutor_coach": {
+      "bgImage": "linear-gradient(135deg, rgb(18, 20, 26), rgb(39, 42, 51))",
+      "border": "2px solid rgb(255, 140, 0)"
+    },
+    "aiTutor_active_tab": {
+      "color": "rgb(18, 20, 26)",
+      "bg": "rgb(255, 140, 0)"
+    },
+    "aiTutor_send_btn": {
+      "color": "rgb(18, 20, 26)",
+      "bg": "rgb(255, 140, 0)"
+    },
+    "aiTutor_quick_minW": "auto",
+    "profile_selected_mode": {
+      "bg": "rgb(255, 241, 220)",
+      "border": "1px solid rgb(255, 140, 0)"
+    }
+  },
+  "UI-1_diagram_iso": {
+    "h1Color": "rgb(13, 31, 23)",
+    "count": 27,
+    "vars": {
+      "--bv-ai-minw": "auto",
+      "--bv-ai-msg-user-bg": "linear-gradient(135deg,#0A5C36,#059669)",
+      "--bv-ai-msg-user-c": "#fff",
+      "--bv-ai-coach-bg": "linear-gradient(135deg,#7C3AED,#6D28D9)",
+      "--bv-ai-coach-border": "1px solid #E5F7EF",
+      "--bv-ai-avatar-bg": "linear-gradient(135deg,#7C3AED,#6D28D9)",
+      "--bv-3e-purple-bg": "#EDE9FE",
+      "--bv-3e-purple-c": "#7C3AED",
+      "--bv-3e-indigo-bg": "#EEF2FF",
+      "--bv-3e-indigo-c": "#6366F1",
+      "--bv-3e-indigo-banner": "linear-gradient(135deg,#1E1B4B,#3730A3)",
+      "--bv-3e-indigo-plan": "linear-gradient(135deg,#1E1B4B,#312E81)",
+      "--bv-3e-indigo-card": "linear-gradient(135deg,#6366F1,#4338CA)",
+      "--bv-3e-amber-c": "#D97706",
+      "--bv-3e-ring-avg": "#7C3AED",
+      "--bv-3e-ring-tests": "#D97706",
+      "--bv-3e-mem-flip-bg": "linear-gradient(135deg,#7C3AED,#6D28D9)",
+      "--bv-3e-mem-flip-border": "none",
+      "--bv-3e-mem-match-bg": "linear-gradient(135deg,#0A5C36,#10B981)",
+      "--bv-3e-ai-reply-bg": "linear-gradient(135deg,rgba(124,58,237,0.05),rgba(109,40,217,0.08))",
+      "--bv-3e-ai-reply-border": "rgba(124,58,237,0.2)",
+      "--bv-3e-cta-inv-c": "#7C3AED",
+      "--bv-3e-profile-avatar": "linear-gradient(135deg,#0A5C36,#10B981)",
+      "--bv-3e-profile-avatar-border": "none",
+      "--bv-3e-speed-active-bg": "linear-gradient(135deg,#059669,#0A5C36)",
+      "--bv-3e-speed-active-c": "#fff",
+      "--bv-3e-speed-active-border": "#0A5C36"
+    }
+  },
+  "UI-2_legacy": {
+    "hasUi1Root": false,
+    "aiTutor_coach": "linear-gradient(135deg, rgb(124, 58, 237), rgb(109, 40, 217))",
+    "aiTutor_overflow_1280": 148,
+    "aiDash_banner": "linear-gradient(135deg, rgb(124, 58, 237), rgb(76, 29, 149))",
+    "community_tag": "rgb(124, 58, 237) / rgb(237, 233, 254)",
+    "memory_moves_c": "rgb(124, 58, 237)",
+    "rewards_content_chip": "rgb(124, 58, 237) / rgb(237, 233, 254)",
+    "profile_selected_mode": "rgb(236, 253, 245) / rgb(10, 92, 54)"
+  },
+  "errors": [],
+  "browser": "chrome (160.0.8195.44)"
+}

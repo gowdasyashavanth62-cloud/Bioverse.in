@@ -1,0 +1,352 @@
+﻿
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.0[39m [90mC:/Users/yasha/OneDrive/Desktop/BIOVIZZION(Antigravity)/BIOVERSE_handoff_stage3a/Bioverse.in-main[39m
+
+node.exe : [90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bio
+verse.in-main\node_modules\three\build\three.module.js:54145:11[22m[39m
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([90mstderr[2m...45:11[22m[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/diagramTouch.test.jsx [2m ([22m[2m45 tests[22m[2m)[22m[33m 6366[2mms[22m[39m
+ [32m✓[39m test-src/bioVisionHome.test.jsx [2m ([22m[2m29 tests[22m[2m)[22m[33m 7633[2mms[22m[39m
+ [32m✓[39m test-src/dicotRootLabel.test.jsx [2m ([22m[2m30 tests[22m[2m)[22m[33m 11598[2mms[22m[39m
+[90mstderr[2m | test-src/bioVisionShell.test.jsx[2m > [22m[2mBioVision mobile navigation[2m > 
+[22m[2mBioVisionShell closes its own mobile drawer automatically whenever the page changes[22m[39m
+Dashboard load error: Error: The request took too long and timed out. Check your connection and try again.
+    at Object._safeFetch [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Biovers
+e.in-main\[39mtest-src\AppUnderTest.jsx:1371:15[90m)[39m
+    at Object._get [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-m
+ain\[39mtest-src\AppUnderTest.jsx:1484:15[90m)[39m
+    at Object.getUnits [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.
+in-main\[39mtest-src\AppUnderTest.jsx:1601:18[90m)[39m
+    at async Promise.all (index 1)
+    at load [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\[3
+9mtest-src\AppUnderTest.jsx:2435:24[90m)[39m
+
+[90mstderr[2m | test-src/bioVisionShell.test.jsx[2m > [22m[2mBioVisionShell[2m > [22m[2mrenders the BioVision 
+top nav and the shared ActivePage content, and does NOT render the Current shell's sidebar[22m[39m
+Dashboard load error: Error: The request took too long and timed out. Check your connection and try again.
+    at Object._safeFetch [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Biovers
+e.in-main\[39mtest-src\AppUnderTest.jsx:1371:15[90m)[39m
+    at Object._get [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-m
+ain\[39mtest-src\AppUnderTest.jsx:1484:15[90m)[39m
+    at Object.getUnits [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.
+in-main\[39mtest-src\AppUnderTest.jsx:1601:18[90m)[39m
+    at async Promise.all (index 1)
+    at load [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\[3
+9mtest-src\AppUnderTest.jsx:2435:24[90m)[39m
+
+[90mstderr[2m | test-src/bioVisionShell.test.jsx[2m > [22m[2mBioVisionShell[2m > [22m[2mshows the floating AI 
+button except on the AI Tutor/AI Dashboard pages, matching existing behavior[22m[39m
+Dashboard load error: Error: The request took too long and timed out. Check your connection and try again.
+    at Object._safeFetch [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Biovers
+e.in-main\[39mtest-src\AppUnderTest.jsx:1371:15[90m)[39m
+    at Object._get [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-m
+ain\[39mtest-src\AppUnderTest.jsx:1484:15[90m)[39m
+    at Object.getUnits [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.
+in-main\[39mtest-src\AppUnderTest.jsx:1601:18[90m)[39m
+    at async Promise.all (index 1)
+    at load [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\[3
+9mtest-src\AppUnderTest.jsx:2435:24[90m)[39m
+
+[90mstderr[2m | test-src/bioVisionShell.test.jsx[2m > [22m[2mCurrentShell -- unchanged rendered shell[2m > 
+[22m[2mstill renders the existing topbar tagline and does NOT render BioVision's top nav[22m[39m
+Dashboard load error: Error: The request took too long and timed out. Check your connection and try again.
+    at Object._safeFetch [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Biovers
+e.in-main\[39mtest-src\AppUnderTest.jsx:1371:15[90m)[39m
+    at Object._get [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-m
+ain\[39mtest-src\AppUnderTest.jsx:1484:15[90m)[39m
+    at Object.getUnits [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.
+in-main\[39mtest-src\AppUnderTest.jsx:1601:18[90m)[39m
+    at async Promise.all (index 1)
+    at load [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\[3
+9mtest-src\AppUnderTest.jsx:2435:24[90m)[39m
+
+[90mstderr[2m | test-src/bioVisionShell.test.jsx[2m > [22m[2mCurrentShell -- unchanged rendered shell[2m > 
+[22m[2mstill calls setMode('admin') from the topbar gear, exactly as before[22m[39m
+Dashboard load error: Error: The request took too long and timed out. Check your connection and try again.
+    at Object._safeFetch [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Biovers
+e.in-main\[39mtest-src\AppUnderTest.jsx:1371:15[90m)[39m
+    at Object._get [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-m
+ain\[39mtest-src\AppUnderTest.jsx:1484:15[90m)[39m
+    at Object.getUnits [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.
+in-main\[39mtest-src\AppUnderTest.jsx:1601:18[90m)[39m
+    at async Promise.all (index 1)
+    at load [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\[3
+9mtest-src\AppUnderTest.jsx:2435:24[90m)[39m
+
+[90mstderr[2m | test-src/bioVisionShell.test.jsx[2m > [22m[2mBioVisionShell -- responsive at named 
+breakpoints[2m > [22m[2m390px: renders without horizontal overflow, nav stays usable (mobile hamburger vs desktop 
+links)[22m[39m
+Dashboard load error: Error: The request took too long and timed out. Check your connection and try again.
+    at Object._safeFetch [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Biovers
+e.in-main\[39mtest-src\AppUnderTest.jsx:1371:15[90m)[39m
+    at Object._get [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-m
+ain\[39mtest-src\AppUnderTest.jsx:1484:15[90m)[39m
+    at Object.getUnits [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.
+in-main\[39mtest-src\AppUnderTest.jsx:1601:18[90m)[39m
+    at async Promise.all (index 1)
+    at load [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\[3
+9mtest-src\AppUnderTest.jsx:2435:24[90m)[39m
+
+[90mstderr[2m | test-src/bioVisionShell.test.jsx[2m > [22m[2mBioVisionShell -- responsive at named 
+breakpoints[2m > [22m[2m412px: renders without horizontal overflow, nav stays usable (mobile hamburger vs desktop 
+links)[22m[39m
+Dashboard load error: Error: The request took too long and timed out. Check your connection and try again.
+    at Object._safeFetch [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Biovers
+e.in-main\[39mtest-src\AppUnderTest.jsx:1371:15[90m)[39m
+    at Object._get [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-m
+ain\[39mtest-src\AppUnderTest.jsx:1484:15[90m)[39m
+    at Object.getUnits [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.
+in-main\[39mtest-src\AppUnderTest.jsx:1601:18[90m)[39m
+    at async Promise.all (index 1)
+    at load [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\[3
+9mtest-src\AppUnderTest.jsx:2435:24[90m)[39m
+
+[90mstderr[2m | test-src/bioVisionShell.test.jsx[2m > [22m[2mBioVisionShell -- responsive at named 
+breakpoints[2m > [22m[2m1024px: renders without horizontal overflow, nav stays usable (mobile hamburger vs desktop 
+links)[22m[39m
+Dashboard load error: Error: The request took too long and timed out. Check your connection and try again.
+    at Object._safeFetch [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Biovers
+e.in-main\[39mtest-src\AppUnderTest.jsx:1371:15[90m)[39m
+    at Object._get [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-m
+ain\[39mtest-src\AppUnderTest.jsx:1484:15[90m)[39m
+    at Object.getUnits [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.
+in-main\[39mtest-src\AppUnderTest.jsx:1601:18[90m)[39m
+    at async Promise.all (index 1)
+    at load [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\[3
+9mtest-src\AppUnderTest.jsx:2435:24[90m)[39m
+
+[90mstderr[2m | test-src/bioVisionShell.test.jsx[2m > [22m[2mBioVisionShell -- responsive at named 
+breakpoints[2m > [22m[2m1440px: renders without horizontal overflow, nav stays usable (mobile hamburger vs desktop 
+links)[22m[39m
+Dashboard load error: Error: The request took too long and timed out. Check your connection and try again.
+    at Object._safeFetch [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Biovers
+e.in-main\[39mtest-src\AppUnderTest.jsx:1371:15[90m)[39m
+    at Object._get [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-m
+ain\[39mtest-src\AppUnderTest.jsx:1484:15[90m)[39m
+    at Object.getUnits [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.
+in-main\[39mtest-src\AppUnderTest.jsx:1601:18[90m)[39m
+    at async Promise.all (index 1)
+    at load [90m(C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\[3
+9mtest-src\AppUnderTest.jsx:2435:24[90m)[39m
+
+ [32m✓[39m test-src/dicotRootMismatch.test.jsx [2m ([22m[2m31 tests[22m[2m)[22m[33m 15397[2mms[22m[39m
+ [32m✓[39m test-src/dicotLeafLabel.test.jsx [2m ([22m[2m30 tests[22m[2m)[22m[33m 15883[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/bioVisionShell.test.jsx [2m ([22m[2m30 tests[22m[2m)[22m[33m 17020[2mms[22m[39m
+ [32m✓[39m test-src/dicotRootExam.test.jsx [2m ([22m[2m50 tests[22m[2m)[22m[33m 17049[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/dicotRootFoundation.test.jsx [2m ([22m[2m78 tests[22m[2m)[22m[33m 717[2mms[22m[39m
+ [32m✓[39m test-src/dicotLeafExam.test.jsx [2m ([22m[2m50 tests[22m[2m)[22m[33m 20718[2mms[22m[39m
+ [32m✓[39m test-src/dicotLeafMismatch.test.jsx [2m ([22m[2m31 tests[22m[2m)[22m[33m 20920[2mms[22m[39m
+ [32m✓[39m test-src/dicotRootExplore.test.jsx [2m ([22m[2m22 tests[22m[2m)[22m[33m 4796[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/dicotLeafExplore.test.jsx [2m ([22m[2m22 tests[22m[2m)[22m[33m 6455[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/dicotRootIdentify.test.jsx [2m ([22m[2m30 tests[22m[2m)[22m[33m 25196[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/diagramEngineFrozen.test.jsx [2m ([22m[2m6 tests[22m[2m)[22m[33m 1523[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/aiTutorEdgeSecurity.test.jsx [2m ([22m[2m45 tests[22m[2m)[22m[90m 252[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/dicotLeafFoundation.test.jsx [2m ([22m[2m12 tests[22m[2m)[22m[33m 725[2mms[22m[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/bioVizzionShellDesign.test.jsx [2m ([22m[2m18 tests[22m[2m)[22m[33m 5269[2mms[22m[39m
+ [32m✓[39m test-src/contentHydration.test.jsx [2m ([22m[2m6 tests[22m[2m)[22m[33m 477[2mms[22m[39m
+[90mstderr[2m | test-src/backNavigationSession.test.jsx[2m > [22m[2mApp-level Back behaviour (real App, mocked 
+network)[2m > [22m[2mlog out then log in again: Back does not land on the earlier session's entries[22m[39m
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead 
+to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace 
+the shorthand with separate values.
+    at div
+    at Dashboard (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\tes
+t-src\AppUnderTest.jsx:3888:22)
+    at ActivePage (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\te
+st-src\AppUnderTest.jsx:51006:23)
+    at div
+    at div
+    at CurrentShell (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\
+test-src\AppUnderTest.jsx:51568:25)
+    at App (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\test-src\
+AppUnderTest.jsx:51978:27)
+
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/diagramThumbnails.test.jsx [2m ([22m[2m3 tests[22m[2m)[22m[33m 1647[2mms[22m[39m
+[90mstderr[2m | test-src/backNavigationSession.test.jsx[2m > [22m[2mApp-level Back behaviour (real App, mocked 
+network)[2m > [22m[2mlog out then log in again: Back does not land on the earlier session's entries[22m[39m
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead 
+to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace 
+the shorthand with separate values.
+    at div
+    at Dashboard (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\tes
+t-src\AppUnderTest.jsx:3888:22)
+    at ActivePage (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\te
+st-src\AppUnderTest.jsx:51006:23)
+    at div
+    at div
+    at CurrentShell (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\
+test-src\AppUnderTest.jsx:51568:25)
+    at App (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\test-src\
+AppUnderTest.jsx:51978:27)
+
+ [32m✓[39m test-src/aiTutorClientAuth.test.jsx [2m ([22m[2m10 tests[22m[2m)[22m[33m 1248[2mms[22m[39m
+ [33m❯[39m test-src/backNavigation.test.jsx [2m ([22m[2m19 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[33m 6618[2mms[22m[39m
+[31m   [33m❯[31m test-src/backNavigation.test.jsx[2m > [22mBack navigation -- overlays[2m > [22mBack closes an open overlay first and keeps the parent screen[39m
+[31m     → expected 'notes|-|open' to be 'notes|-|closed' // Object.is equality[39m
+ [32m✓[39m test-src/aiTutorResponsive.test.jsx [2m ([22m[2m4 tests[22m[2m)[22m[33m 700[2mms[22m[39m
+[90mstderr[2m | test-src/backNavigationSession.test.jsx[2m > [22m[2mApp-level Back behaviour (real App, mocked 
+network)[2m > [22m[2madmin mobile drawer: Back closes the drawer first and stays in the admin panel[22m[39m
+Warning: Removing a style property during rerender (paddingTop) when a conflicting property is set (padding) can lead 
+to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace 
+the shorthand with separate values.
+    at div
+    at AdminDashboard (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-mai
+n\test-src\AppUnderTest.jsx:38616:27)
+    at div
+    at div
+    at AdminPanelFull (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-mai
+n\test-src\AppUnderTest.jsx:47596:27)
+    at App (C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-main\test-src\
+AppUnderTest.jsx:51978:27)
+
+ [33m❯[39m test-src/backNavigationSession.test.jsx [2m ([22m[2m7 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[33m 5816[2mms[22m[39m
+[31m   [33m❯[31m test-src/backNavigationSession.test.jsx[2m > [22mhistory isolation between sign-in sessions[2m > [22mBack never restores screens from a previous session[39m
+[31m     → expected 1 to be +0 // Object.is equality[39m
+[90mstderr[2m | file:\C:\Users\yasha\OneDrive\Desktop\BIOVIZZION(Antigravity)\BIOVERSE_handoff_stage3a\Bioverse.in-ma
+in\node_modules\three\build\three.module.js:54145:11[22m[39m
+WARNING: Multiple instances of Three.js being imported.
+
+ [32m✓[39m test-src/dicotLeafIdentify.test.jsx [2m ([22m[2m30 tests[22m[2m)[22m[33m 33127[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m test-src/backNavigation.test.jsx[2m > [22mBack navigation -- overlays[2m > 
+[22mBack closes an open overlay first and keeps the parent screen
+[31m[1mAssertionError[22m: expected 'notes|-|open' to be 'notes|-|closed' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- notes|-|closed[39m
+[31m+ notes|-|open[39m
+
+[36m [2m❯[22m test-src/backNavigation.test.jsx:[2m70:34[22m[39m
+    [90m 68| [39m    [35mawait[39m [34mclick[39m([34mbtn[39m([32m"open-drawer"[39m))[33m;[39m
+    [90m 69| [39m    [34mexpect[39m([34mst[39m())[33m.[39m[34mtoBe[39m([32m"notes|-|open"[39m)[33m;[39m
+    [90m 70| [39m    [35mawait[39m [34mgoBack[39m()[33m;[39m 
+[34mexpect[39m([34mst[39m())[33m.[39m[34mtoBe[39m([32m"notes|-|closed"[39m)[33m;[39m
+    [90m   | [39m                                 [31m^[39m
+    [90m 71| [39m    [35mawait[39m [34mgoBack[39m()[33m;[39m 
+[34mexpect[39m([34mst[39m())[33m.[39m[34mtoBe[39m([32m"dashboard|-|closed"[39m)[33m;[39m
+    [90m 72| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m test-src/backNavigationSession.test.jsx[2m > [22mhistory isolation between 
+sign-in sessions[2m > [22mBack never restores screens from a previous session
+[31m[1mAssertionError[22m: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m test-src/backNavigationSession.test.jsx:[2m46:25[22m[39m
+    [90m 44| [39m    [34mexpect[39m([34mst[39m())[33m.[39m[34mtoBe[39m([32m"dashboard"[39m)[33m;[39m
+    [90m 45| [39m    [35mawait[39m [34mgoBack[39m()[33m;[39m                                         [90m// 
+old ent[39m…
+    [90m 46| [39m    
+[34mexpect[39m([33mBackNav[39m[33m.[39midx)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m   | [39m                        [31m^[39m
+    [90m 47| [39m    [34mexpect[39m([34mst[39m())[33m.[39m[34mtoBe[39m([32m"dashboard"[39m)[33m;[39m     
+                    [90m// not "te[39m…
+    [90m 48| [39m    [34mexpect[39m([34mhint[39m())[33m.[39m[34mtoBeTruthy[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m22 passed[39m[22m[90m (24)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m636 passed[39m[22m[90m (638)[39m
+[2m   Start at [22m 14:33:40
+[2m   Duration [22m 43.63s[2m (transform 9.14s, setup 12.30s, collect 97.81s, tests 227.15s, environment 80.48s, prepare 10.35s)[22m
+

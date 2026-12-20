@@ -1,0 +1,1160 @@
+{
+  "bvCssVarsRange": "L26423-L26446",
+  "bvLegacyResetVarsRange": "L1122-L1147",
+  "counts": {
+    "BV_CSS_VARS": 46,
+    "BV_LEGACY_RESET_VARS": 46,
+    "distinct_var_refs_in_App_jsx": 31,
+    "total_distinct_bv_names": 46,
+    "base_bv_keys_Patch2": 16,
+    "stage3b_token_role_keys": 22,
+    "stage3c_newly_introduced_keys": 8
+  },
+  "missingInReset_from_BV_CSS_VARS": [],
+  "missingInReset_from_var_refs": [],
+  "extraInReset_not_in_BV_CSS_VARS": [],
+  "fallbackVsResetMismatches": [
+    {
+      "var": "--bv-serif",
+      "varFallback": "inherit",
+      "resetVal": "initial"
+    }
+  ],
+  "allVariables": [
+    {
+      "var": "--bv-ai-border",
+      "origin": "Stage 3c (NEW)",
+      "ui1ValueInBV_CSS_VARS": "`1.5px solid ${BV.orange}`",
+      "legacyResetValue": "\"none\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 24687,
+          "fallback": "none"
+        }
+      ]
+    },
+    {
+      "var": "--bv-border",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.border",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": []
+    },
+    {
+      "var": "--bv-charcoal",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.charcoal",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": []
+    },
+    {
+      "var": "--bv-charcoal-2",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.charcoal2",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": []
+    },
+    {
+      "var": "--bv-charcoal-3",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.charcoal3",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": []
+    },
+    {
+      "var": "--bv-green",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.green",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": []
+    },
+    {
+      "var": "--bv-green-dark",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.greenDark",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": []
+    },
+    {
+      "var": "--bv-green-soft",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.greenSoft",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": []
+    },
+    {
+      "var": "--bv-ink",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.ink",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": []
+    },
+    {
+      "var": "--bv-ink-mid",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.inkMid",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": []
+    },
+    {
+      "var": "--bv-ink-soft",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.inkSoft",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": []
+    },
+    {
+      "var": "--bv-ivory",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.ivory",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": []
+    },
+    {
+      "var": "--bv-ivory-deep",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.ivoryDeep",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": []
+    },
+    {
+      "var": "--bv-level4-bg",
+      "origin": "Stage 3c (NEW)",
+      "ui1ValueInBV_CSS_VARS": "BV.orangeSoft",
+      "legacyResetValue": "\"#EDE9FE\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 25002,
+          "fallback": "#EDE9FE"
+        }
+      ]
+    },
+    {
+      "var": "--bv-level4-color",
+      "origin": "Stage 3c (NEW)",
+      "ui1ValueInBV_CSS_VARS": "\"#9A4B00\"",
+      "legacyResetValue": "\"#7C3AED\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 25003,
+          "fallback": "#7C3AED"
+        }
+      ]
+    },
+    {
+      "var": "--bv-orange",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.orange",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 26412,
+          "fallback": null
+        }
+      ]
+    },
+    {
+      "var": "--bv-orange-dark",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.orangeDark",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": []
+    },
+    {
+      "var": "--bv-orange-soft",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.orangeSoft",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": []
+    },
+    {
+      "var": "--bv-role-accent",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "BV.orange",
+      "legacyResetValue": "\"#0A5C36\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1109,
+          "fallback": "#0A5C36"
+        }
+      ]
+    },
+    {
+      "var": "--bv-role-accent-soft",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "BV.orangeSoft",
+      "legacyResetValue": "\"#ECFDF5\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1110,
+          "fallback": "#ECFDF5"
+        }
+      ]
+    },
+    {
+      "var": "--bv-role-accent-text",
+      "origin": "Stage 3c (NEW)",
+      "ui1ValueInBV_CSS_VARS": "\"#9A4B00\"",
+      "legacyResetValue": "\"#0A5C36\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1111,
+          "fallback": "#0A5C36"
+        }
+      ]
+    },
+    {
+      "var": "--bv-role-ai-accent",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "BV.orange",
+      "legacyResetValue": "\"#7C3AED\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1115,
+          "fallback": "#7C3AED"
+        }
+      ]
+    },
+    {
+      "var": "--bv-role-ai-bg",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "`linear-gradient(135deg,${BV.charcoal},${BV.charcoal3})`",
+      "legacyResetValue": "\"linear-gradient(135deg,#7C3AED,#6D28D9)\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1114,
+          "fallback": "linear-gradient(135deg,#7C3AED,#6D28D9)"
+        }
+      ]
+    },
+    {
+      "var": "--bv-role-ai-ripple",
+      "origin": "Stage 3c (NEW)",
+      "ui1ValueInBV_CSS_VARS": "\"rgba(255,140,0,0.28)\"",
+      "legacyResetValue": "\"rgba(124,58,237,0.2)\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1117,
+          "fallback": "rgba(124,58,237,0.2)"
+        }
+      ]
+    },
+    {
+      "var": "--bv-role-ai-shadow",
+      "origin": "Stage 3c (NEW)",
+      "ui1ValueInBV_CSS_VARS": "\"0 6px 20px rgba(18,20,26,0.35)\"",
+      "legacyResetValue": "\"0 6px 20px rgba(124,58,237,0.45)\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1116,
+          "fallback": "0 6px 20px rgba(124,58,237,0.45)"
+        }
+      ]
+    },
+    {
+      "var": "--bv-role-bio-green",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "\"#166534\"",
+      "legacyResetValue": "\"#059669\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1112,
+          "fallback": "#059669"
+        }
+      ]
+    },
+    {
+      "var": "--bv-role-bio-green-soft",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "BV.greenSoft",
+      "legacyResetValue": "\"#ECFDF5\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1113,
+          "fallback": "#ECFDF5"
+        }
+      ]
+    },
+    {
+      "var": "--bv-role-input-bg",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "BV.surface",
+      "legacyResetValue": "\"#F0FDF4\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1118,
+          "fallback": "#F0FDF4"
+        }
+      ]
+    },
+    {
+      "var": "--bv-role-primary-bg",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "BV.orange",
+      "legacyResetValue": "\"linear-gradient(135deg,#0A5C36,#10B981)\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1107,
+          "fallback": "linear-gradient(135deg,#0A5C36,#10B981)"
+        }
+      ]
+    },
+    {
+      "var": "--bv-role-primary-text",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "BV.charcoal",
+      "legacyResetValue": "\"#fff\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1108,
+          "fallback": "#fff"
+        }
+      ]
+    },
+    {
+      "var": "--bv-serif",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "\"Georgia,'Times New Roman',Times,serif\"",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1119,
+          "fallback": "inherit"
+        }
+      ]
+    },
+    {
+      "var": "--bv-surface",
+      "origin": "Patch 2 (BV)",
+      "ui1ValueInBV_CSS_VARS": "BV.surface",
+      "legacyResetValue": "\"initial\"",
+      "refLinesAndFallbacks": []
+    },
+    {
+      "var": "--bv-t-border",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "BV.border",
+      "legacyResetValue": "\"#E5F7EF\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1102,
+          "fallback": "#E5F7EF"
+        },
+        {
+          "line": 1227,
+          "fallback": "#E5F7EF"
+        }
+      ]
+    },
+    {
+      "var": "--bv-t-g600",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "BV.greenDark",
+      "legacyResetValue": "\"#0A5C36\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1096,
+          "fallback": "#0A5C36"
+        }
+      ]
+    },
+    {
+      "var": "--bv-t-g600-13",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "\"rgba(255, 140, 0, 0.25)\"",
+      "legacyResetValue": "\"#0A5C3622\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 20346,
+          "fallback": "#0A5C3622"
+        }
+      ]
+    },
+    {
+      "var": "--bv-t-g600-80",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "\"rgba(21, 128, 61, 0.8)\"",
+      "legacyResetValue": "\"rgba(10, 92, 54, 0.8)\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 16402,
+          "fallback": "rgba(10, 92, 54, 0.8)"
+        }
+      ]
+    },
+    {
+      "var": "--bv-t-g700",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "BV.charcoal3",
+      "legacyResetValue": "\"#065F46\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1096,
+          "fallback": "#065F46"
+        }
+      ]
+    },
+    {
+      "var": "--bv-t-g800",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "BV.charcoal2",
+      "legacyResetValue": "\"#064E3B\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1095,
+          "fallback": "#064E3B"
+        }
+      ]
+    },
+    {
+      "var": "--bv-t-g900",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "BV.charcoal",
+      "legacyResetValue": "\"#022C22\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1095,
+          "fallback": "#022C22"
+        }
+      ]
+    },
+    {
+      "var": "--bv-t-surface",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "BV.surface",
+      "legacyResetValue": "\"#FFFFFF\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1099,
+          "fallback": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "var": "--bv-t-text",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "BV.ink",
+      "legacyResetValue": "\"#0D1F17\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1100,
+          "fallback": "#0D1F17"
+        }
+      ]
+    },
+    {
+      "var": "--bv-t-text-faint",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "\"#5B616E\"",
+      "legacyResetValue": "\"#9CA3AF\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1101,
+          "fallback": "#9CA3AF"
+        }
+      ]
+    },
+    {
+      "var": "--bv-t-text-light",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "\"#525763\"",
+      "legacyResetValue": "\"#6B7280\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1101,
+          "fallback": "#6B7280"
+        }
+      ]
+    },
+    {
+      "var": "--bv-t-text-mid",
+      "origin": "Stage 3b",
+      "ui1ValueInBV_CSS_VARS": "BV.inkMid",
+      "legacyResetValue": "\"#374151\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1100,
+          "fallback": "#374151"
+        }
+      ]
+    },
+    {
+      "var": "--bv-xp-bg",
+      "origin": "Stage 3c (NEW)",
+      "ui1ValueInBV_CSS_VARS": "BV.orangeSoft",
+      "legacyResetValue": "\"#FEF3C7\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1224,
+          "fallback": "#FEF3C7"
+        }
+      ]
+    },
+    {
+      "var": "--bv-xp-color",
+      "origin": "Stage 3c (NEW)",
+      "ui1ValueInBV_CSS_VARS": "\"#9A4B00\"",
+      "legacyResetValue": "\"#D97706\"",
+      "refLinesAndFallbacks": [
+        {
+          "line": 1224,
+          "fallback": "#D97706"
+        }
+      ]
+    }
+  ],
+  "staticPairings": [
+    {
+      "pairing": "1. [Previously checked] Hero h1 (28px bold)",
+      "fg": "#12141A",
+      "bg": "#F5F3EE",
+      "contrastRatio": 16.602,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": true,
+      "type": "large/normal"
+    },
+    {
+      "pairing": "2. [Previously checked] Hero subtitle (14px)",
+      "fg": "#525763",
+      "bg": "#F5F3EE",
+      "contrastRatio": 6.525,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": true,
+      "type": "normal"
+    },
+    {
+      "pairing": "3. [Previously checked] Primary CTA 'Continue Learning \u2192' (13.5px bold)",
+      "fg": "#12141A",
+      "bg": "#FF8C00",
+      "contrastRatio": 7.893,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": true,
+      "type": "normal"
+    },
+    {
+      "pairing": "4. [Previously checked] Secondary CTA 'Take a Quiz' (13.5px semi)",
+      "fg": "#12141A",
+      "bg": "#FFFFFF",
+      "contrastRatio": 18.41,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": true,
+      "type": "normal"
+    },
+    {
+      "pairing": "5. [Previously checked] XPBadge (12.5px bold)",
+      "fg": "#9A4B00",
+      "bg": "#FFF1DC",
+      "contrastRatio": 5.581,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": true,
+      "type": "normal"
+    },
+    {
+      "pairing": "6. [Previously checked] Quick-action link 'Browse \u2192' (12px bold)",
+      "fg": "#9A4B00",
+      "bg": "#FFFFFF",
+      "contrastRatio": 6.212,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": true,
+      "type": "normal"
+    },
+    {
+      "pairing": "7. [Previously checked] Footer tagline rgba(245,243,238,0.72) on charcoal",
+      "fg": "#B5B5B3",
+      "bg": "#12141A",
+      "contrastRatio": 8.964,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": true,
+      "type": "normal"
+    },
+    {
+      "pairing": "8. [Previously checked] Footer 'Karnataka PU \u00b7 KCET \u00b7 NEET' (11.5px bold)",
+      "fg": "#FF8C00",
+      "bg": "#12141A",
+      "contrastRatio": 7.893,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": true,
+      "type": "normal"
+    },
+    {
+      "pairing": "9. [Previously checked] BioVisionHome Level pill (Level 3) #166534 on #E8F6EC",
+      "fg": "#166534",
+      "bg": "#E8F6EC",
+      "contrastRatio": 6.392,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": true,
+      "type": "normal"
+    },
+    {
+      "pairing": "10. [NEW] Primary CTA hover state (#12141A on #E67E00)",
+      "fg": "#12141A",
+      "bg": "#E67E00",
+      "contrastRatio": 6.442,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "11. [NEW] BioVisionHome stat value (#12141A on #FFFFFF, 22px bold)",
+      "fg": "#12141A",
+      "bg": "#FFFFFF",
+      "contrastRatio": 18.41,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "large/normal"
+    },
+    {
+      "pairing": "12. [NEW] BioVisionHome stat label (--bv-t-text-light #525763 on #FFFFFF)",
+      "fg": "#525763",
+      "bg": "#FFFFFF",
+      "contrastRatio": 7.236,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "13. [NEW] BioVisionHome chapter/action card title (#12141A on #FFFFFF)",
+      "fg": "#12141A",
+      "bg": "#FFFFFF",
+      "contrastRatio": 18.41,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "14. [NEW] BioVisionHome chapter/action subtitle (#525763 on #FFFFFF)",
+      "fg": "#525763",
+      "bg": "#FFFFFF",
+      "contrastRatio": 7.236,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "15. [NEW] BioVisionHome Level 1 card title (#525763 on #F3F4F6)",
+      "fg": "#525763",
+      "bg": "#F3F4F6",
+      "contrastRatio": 6.575,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "16. [NEW] BioVisionHome Level 1 card title (#525763 on #FFFFFF gradient end)",
+      "fg": "#525763",
+      "bg": "#FFFFFF",
+      "contrastRatio": 7.236,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "17. [NEW] BioVisionHome Level 2 card title (#166534 on #ECFDF5)",
+      "fg": "#166534",
+      "bg": "#ECFDF5",
+      "contrastRatio": 6.769,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "18. [NEW] BioVisionHome Level 2 card title (#166534 on #FFFFFF)",
+      "fg": "#166534",
+      "bg": "#FFFFFF",
+      "contrastRatio": 7.13,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "19. [NEW] BioVisionHome Level 3 card title (#2563EB on #EFF6FF) [PRE-EXISTING XP_LEVELS]",
+      "fg": "#2563EB",
+      "bg": "#EFF6FF",
+      "contrastRatio": 4.749,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "20. [NEW] BioVisionHome Level 3 card title (#2563EB on #FFFFFF) [PRE-EXISTING XP_LEVELS]",
+      "fg": "#2563EB",
+      "bg": "#FFFFFF",
+      "contrastRatio": 5.169,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "21. [NEW] BioVisionHome Level 4 card title (#9A4B00 on #FFF1DC)",
+      "fg": "#9A4B00",
+      "bg": "#FFF1DC",
+      "contrastRatio": 5.581,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "22. [NEW] BioVisionHome Level 4 card title (#9A4B00 on #FFFFFF)",
+      "fg": "#9A4B00",
+      "bg": "#FFFFFF",
+      "contrastRatio": 6.212,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "23. [NEW] BioVisionHome Level 5 card title (#92400E on #FEF3C7)",
+      "fg": "#92400E",
+      "bg": "#FEF3C7",
+      "contrastRatio": 6.367,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "24. [NEW] BioVisionHome Level 5 card title (#92400E on #FFFFFF)",
+      "fg": "#92400E",
+      "bg": "#FFFFFF",
+      "contrastRatio": 7.09,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "25. [NEW] BioVisionHome Recent result score >=75% (#166534 on #FFFFFF)",
+      "fg": "#166534",
+      "bg": "#FFFFFF",
+      "contrastRatio": 7.13,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "26. [NEW] BioVisionHome Recent result score 50-74% (#92400E on #FFFFFF)",
+      "fg": "#92400E",
+      "bg": "#FFFFFF",
+      "contrastRatio": 7.09,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "27. [NEW] BioVisionHome Recent result score <50% (#DC2626 on #FFFFFF)",
+      "fg": "#DC2626",
+      "bg": "#FFFFFF",
+      "contrastRatio": 4.829,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "28. [NEW] S.btnOutline text (#9A4B00 on #FFFFFF card)",
+      "fg": "#9A4B00",
+      "bg": "#FFFFFF",
+      "contrastRatio": 6.212,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "29. [NEW] S.btnOutline text (#9A4B00 on #F5F3EE ivory)",
+      "fg": "#9A4B00",
+      "bg": "#F5F3EE",
+      "contrastRatio": 5.602,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "30. [NEW] S.btnPrimary 'Browse Tests' / global (#12141A on #FF8C00)",
+      "fg": "#12141A",
+      "bg": "#FF8C00",
+      "contrastRatio": 7.893,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "31. [NEW] S.input text (#12141A on #FFFFFF)",
+      "fg": "#12141A",
+      "bg": "#FFFFFF",
+      "contrastRatio": 18.41,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "32. [NEW] T.textMid (--bv-t-text-mid #3F4350 on #FFFFFF)",
+      "fg": "#3F4350",
+      "bg": "#FFFFFF",
+      "contrastRatio": 9.859,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "33. [NEW] T.textMid (--bv-t-text-mid #3F4350 on #F5F3EE ivory)",
+      "fg": "#3F4350",
+      "bg": "#F5F3EE",
+      "contrastRatio": 8.891,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "34. [NEW] T.textLight (--bv-t-text-light #525763 on #FFFFFF)",
+      "fg": "#525763",
+      "bg": "#FFFFFF",
+      "contrastRatio": 7.236,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "35. [NEW] T.textLight (--bv-t-text-light #525763 on #F5F3EE ivory)",
+      "fg": "#525763",
+      "bg": "#F5F3EE",
+      "contrastRatio": 6.525,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "36. [NEW] T.textFaint (--bv-t-text-faint #5B616E on #FFFFFF)",
+      "fg": "#5B616E",
+      "bg": "#FFFFFF",
+      "contrastRatio": 6.213,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "37. [NEW] T.textFaint (--bv-t-text-faint #5B616E on #F5F3EE ivory)",
+      "fg": "#5B616E",
+      "bg": "#F5F3EE",
+      "contrastRatio": 5.603,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "38. [NEW] T.textFaint (--bv-t-text-faint #5B616E on #F9FAFB profile readonly field)",
+      "fg": "#5B616E",
+      "bg": "#F9FAFB",
+      "contrastRatio": 5.946,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "39. [NEW] T.textFaint (--bv-t-text-faint #5B616E on #ECFDF5 T.g50 soft green)",
+      "fg": "#5B616E",
+      "bg": "#ECFDF5",
+      "contrastRatio": 5.898,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "40. [NEW] T.textFaint (--bv-t-text-faint #5B616E on #F0FDF4 T.g25)",
+      "fg": "#5B616E",
+      "bg": "#F0FDF4",
+      "contrastRatio": 5.936,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "41. [NEW] T.g600 (--bv-t-g600 #15803D on #FFFFFF)",
+      "fg": "#15803D",
+      "bg": "#FFFFFF",
+      "contrastRatio": 5.016,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "42. [NEW] T.g600 (--bv-t-g600 #15803D on #F5F3EE ivory)",
+      "fg": "#15803D",
+      "bg": "#F5F3EE",
+      "contrastRatio": 4.523,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "43. [NEW] T.g600 (--bv-t-g600 #15803D on #ECFDF5 T.g50)",
+      "fg": "#15803D",
+      "bg": "#ECFDF5",
+      "contrastRatio": 4.761,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "44. [NEW] T.g600 (--bv-t-g600 #15803D on #F0FDF4 T.g25)",
+      "fg": "#15803D",
+      "bg": "#F0FDF4",
+      "contrastRatio": 4.791,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "45. [NEW] T.g600 (--bv-t-g600 #15803D on #E8F6EC BV.greenSoft)",
+      "fg": "#15803D",
+      "bg": "#E8F6EC",
+      "contrastRatio": 4.496,
+      "passesAA_4_5": false,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "46. [NEW] White text on T.g600 (#FFFFFF on #15803D)",
+      "fg": "#FFFFFF",
+      "bg": "#15803D",
+      "contrastRatio": 5.016,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "47. [NEW] White text on T.g700 (#FFFFFF on #272A33)",
+      "fg": "#FFFFFF",
+      "bg": "#272A33",
+      "contrastRatio": 14.332,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "48. [NEW] White text on T.g800 (#FFFFFF on #1E2028)",
+      "fg": "#FFFFFF",
+      "bg": "#1E2028",
+      "contrastRatio": 16.248,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "49. [NEW] White text on T.g900 (#FFFFFF on #12141A)",
+      "fg": "#FFFFFF",
+      "bg": "#12141A",
+      "contrastRatio": 18.41,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "50. [NEW] T.g600 text on T.g100 (#15803D on #A7F3D0)",
+      "fg": "#15803D",
+      "bg": "#A7F3D0",
+      "contrastRatio": 3.911,
+      "passesAA_4_5": false,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "51. [NEW] BioVisionNav active item (#12141A on #FF8C00)",
+      "fg": "#12141A",
+      "bg": "#FF8C00",
+      "contrastRatio": 7.893,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "52. [NEW] BioVisionNav inactive item rgba(245,243,238,0.72) on #12141A",
+      "fg": "#B5B5B3",
+      "bg": "#12141A",
+      "contrastRatio": 8.964,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "53. [NEW] BioVisionNav mobile drawer inactive rgba(245,243,238,0.72) on #1E2028",
+      "fg": "#B9B8B7",
+      "bg": "#1E2028",
+      "contrastRatio": 8.204,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "54. [NEW] BioVisionNav Ask AI CTA (#12141A on #FF8C00)",
+      "fg": "#12141A",
+      "bg": "#FF8C00",
+      "contrastRatio": 7.893,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "55. [NEW] BioVisionNav Account avatar (#FFFFFF on #16A34A) [PRE-EXISTING Patch 2]",
+      "fg": "#FFFFFF",
+      "bg": "#16A34A",
+      "contrastRatio": 3.296,
+      "passesAA_4_5": false,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "56. [NEW] LevelBadge Level 4 (#9A4B00 on #FFF1DC)",
+      "fg": "#9A4B00",
+      "bg": "#FFF1DC",
+      "contrastRatio": 5.581,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "57. [NEW] BioVisionHome gradient end white text on #15803D\u2192#10B981 (worst end #10B981, e.g. unrefactored pages)",
+      "fg": "#FFFFFF",
+      "bg": "#10B981",
+      "contrastRatio": 2.537,
+      "passesAA_4_5": false,
+      "passesAA_large_3_0": false,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "58. [NEW] S.btnGhost (--bv-t-text-light #525763 on #FFFFFF)",
+      "fg": "#525763",
+      "bg": "#FFFFFF",
+      "contrastRatio": 7.236,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "59. [NEW] S.btnGhost (--bv-t-text-light #525763 on #F5F3EE)",
+      "fg": "#525763",
+      "bg": "#F5F3EE",
+      "contrastRatio": 6.525,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "60. [NEW] S.label (--bv-t-text-mid #3F4350 on #FFFFFF)",
+      "fg": "#3F4350",
+      "bg": "#FFFFFF",
+      "contrastRatio": 9.859,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "61. [NEW] T.g600 text on BioVisionHome/Profile selected card #ECFDF5 (#15803D on #ECFDF5)",
+      "fg": "#15803D",
+      "bg": "#ECFDF5",
+      "contrastRatio": 4.761,
+      "passesAA_4_5": true,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    }
+  ],
+  "staticFailuresBelow4_5": [
+    {
+      "pairing": "45. [NEW] T.g600 (--bv-t-g600 #15803D on #E8F6EC BV.greenSoft)",
+      "fg": "#15803D",
+      "bg": "#E8F6EC",
+      "contrastRatio": 4.496,
+      "passesAA_4_5": false,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "50. [NEW] T.g600 text on T.g100 (#15803D on #A7F3D0)",
+      "fg": "#15803D",
+      "bg": "#A7F3D0",
+      "contrastRatio": 3.911,
+      "passesAA_4_5": false,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "55. [NEW] BioVisionNav Account avatar (#FFFFFF on #16A34A) [PRE-EXISTING Patch 2]",
+      "fg": "#FFFFFF",
+      "bg": "#16A34A",
+      "contrastRatio": 3.296,
+      "passesAA_4_5": false,
+      "passesAA_large_3_0": true,
+      "inOriginal9": false,
+      "type": "normal"
+    },
+    {
+      "pairing": "57. [NEW] BioVisionHome gradient end white text on #15803D\u2192#10B981 (worst end #10B981, e.g. unrefactored pages)",
+      "fg": "#FFFFFF",
+      "bg": "#10B981",
+      "contrastRatio": 2.537,
+      "passesAA_4_5": false,
+      "passesAA_large_3_0": false,
+      "inOriginal9": false,
+      "type": "normal"
+    }
+  ]
+}

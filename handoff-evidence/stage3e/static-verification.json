@@ -1,0 +1,63 @@
+{
+  "BV_CSS_VARS_count": 124,
+  "BV_LEGACY_RESET_VARS_count": 124,
+  "missingInReset": [],
+  "extraInReset": [],
+  "aiMinwSites": [
+    [
+      1168,
+      "\"--bv-ai-minw\": \"auto\","
+    ],
+    [
+      24027,
+      "<div style={{ minWidth:\"var(--bv-ai-minw, auto)\" }}>"
+    ],
+    [
+      24029,
+      "<div style={{ ...S.card, minWidth:\"var(--bv-ai-minw, auto)\", maxWidth:\"100%\", padding:0, overflow:\"h"
+    ],
+    [
+      24065,
+      "<div style={{ minWidth:\"var(--bv-ai-minw, auto)\", maxWidth:\"100%\", padding:\"10px 16px\", borderTop:`1"
+    ],
+    [
+      24079,
+      "style={{ ...S.input, marginBottom:0, flex:1, minWidth:\"var(--bv-ai-minw, auto)\", borderRadius:\"99px\""
+    ],
+    [
+      24090,
+      "<div style={{ display:\"flex\", flexDirection:\"column\", gap:12, minWidth:\"var(--bv-ai-minw, auto)\" }}>"
+    ],
+    [
+      26530,
+      "\"--bv-ai-minw\": \"0\","
+    ]
+  ],
+  "virtualLabAlphaSitesCount": 6,
+  "virtualLabAlphaSiteLines": [
+    9770,
+    9776,
+    10411,
+    15597,
+    15603,
+    15680
+  ],
+  "contrastChecks": {
+    "AI user bubble (#F5F3EE on #12141A)": 16.602,
+    "AI coach/avatar (#FFF on #12141A / #272A33)": [
+      18.41,
+      14.332
+    ],
+    "Stage 3e purple/indigo chip (#9A4B00 on #FFF1DC)": 5.581,
+    "Stage 3e inverted CTA (#9A4B00 on #FFFFFF)": 6.212,
+    "Stage 3e amber on white (#92400E on #FFFFFF)": 7.09,
+    "Stage 3e amber on cream (#92400E on #FEF3C7)": 6.367,
+    "Stage 3e speed active (#12141A on #FF8C00)": 7.893,
+    "MemoryGame matched (#FFF on #15803D / #166534)": [
+      5.016,
+      7.13
+    ],
+    "Profile avatar (#FFF on #12141A)": 18.41,
+    "Community AI reply text (#3F4350 on #FFF1DC)": 8.858
+  }
+}

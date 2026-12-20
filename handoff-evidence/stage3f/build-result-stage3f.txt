@@ -1,0 +1,20 @@
+# Stage 3f Production Build Result
+
+Command:
+```
+VITE_SUPABASE_URL=https://fixture.test VITE_SUPABASE_ANON_KEY=fixture-anon-key npx vite build --outDir <scratch>/dist_3f --emptyOutDir
+```
+
+Output:
+- `vite v5.4.21 building for production...`
+- `✓ 628 modules transformed.`
+- `dist_3f/registerSW.js                          0.13 kB`
+- `dist_3f/manifest.webmanifest                   0.73 kB`
+- `dist_3f/index.html                             0.91 kB │ gzip:   0.47 kB`
+- `dist_3f/assets/pdf.worker.min-SzY6Yteu.js  1,133.66 kB`
+- `dist_3f/assets/pdf.worker.min-D70SwKZ7.js      0.07 kB │ gzip:   0.09 kB`
+- `dist_3f/assets/pdf-Ads3ti0_.js               390.86 kB │ gzip: 117.61 kB`
+- `dist_3f/assets/index-CQ4nZquk.js           2,180.27 kB │ gzip: 545.40 kB`
+- `✓ built in 7.10s`
+- `PWA v1.3.0` (`mode: generateSW`, `precache 16 entries (4097.47 KiB)`)
+- Exit code: `0`
