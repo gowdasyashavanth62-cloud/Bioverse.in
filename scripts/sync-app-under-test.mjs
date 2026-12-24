@@ -35,6 +35,7 @@ const TEST_ONLY_EXPORTS = [
   "sb", "ConnectedNotesTab", "NotesView", "PdfPageRenderer", "ConnectedQuestionsTab",
   "ConnectedTestsTab", "QuestionsView", "QuizPlayer", "useAnswerReveal", "ANSWER_LOCKED_MSG",
   "SyllabusView", "ChapterPage", "AITutor", "StudyPlanner", "ProfileView", "useIsNarrow",
+  "PYQCenter", "PYQManager", "PYQ_BUCKET", "PYQ_MAX_BYTES", "PYQ_EXAMS", "PYQ_SECTIONS", "PYQ_KEY_VERSIONS", "PYQ_VERIFICATION_STATUSES", "computeFileSha256", "validatePyqPdfFile", "buildPyqStoragePath",
   "useUiMode", "UI_MODES", "UI_MODE_STORAGE_KEY",
   "BioVisionShell", "CurrentShell", "ActivePage", "BioVisionNav", "BioVisionFooter", "BV", "BV_CSS_VARS", "BIOVISION_NAV_ITEMS", "GlobalAppStyles",
   "Modal", "Confirm", "ContentCMS", "Visualizer", "Biology3DViewer", "VISUALIZER_CONFIGS", "PROCEDURAL_3D_MODELS", "LAB_REGISTRY_PROJECT_REF", "LAB_CHAPTER_UUID_PAIRS", "LAB_CHAPTER_REGISTRIES", "LAB_UUID_RE", "getSupabaseProjectRef", "validateLabRegistry", "resolveLabForChapter", "labChapterDeleteGuard", "labUnitDeleteGuard", "CMS_CHAPTER_DEPENDENTS", "CMS_RLS_FULLY_VISIBLE", "bnReadSid", "bnNewSid", "BackNav", "useBackLayer", "useAppBackSync", "bnMakeSnap", "BioVisionHome", "Dashboard", "useDashboardData", "callBioAI", "TestsView", "RewardsStore", "RoleSelect", "resolveStructureTap", "useStructureTouchHandlers", "LabelMode", "ExploreMode", "MismatchMode", "DG_TAP_SLOP_PX", "DG_CLICK_SUPPRESS_MS",

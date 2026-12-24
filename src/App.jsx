@@ -1596,20 +1596,28 @@ const sb = {
   // bucket name prefixed — e.g. path="chapterId/1699999_notes.pdf" for
   // bucket="notes-pdfs"). Throws on failure so callers can show a real
   // error instead of silently swallowing it.
-  async uploadFile(bucket, path, file) {
+  _storageUrl(bucket, path) {
+    const encodedPath = String(path || "")
+      .split("/")
+      .map(seg => encodeURIComponent(seg))
+      .join("/");
+    return `${this._url}/storage/v1/object/${encodeURIComponent(bucket)}/${encodedPath}`;
+  },
+
+  async uploadFile(bucket, path, file, { upsert = true } = {}) {
     if (!this._session?.access_token) throw new Error("You must be signed in to upload files.");
     await this._ensureFreshSession();
     // Uploads need much more time than a normal API call — scale the
     // timeout with file size (roughly 60s per 10MB) with a 30s floor,
     // instead of reusing the 15s default meant for small JSON requests.
     const timeoutMs = Math.max(30000, Math.ceil(file.size / (10 * 1024 * 1024)) * 60000);
-    const r = await this._safeFetch(`${this._url}/storage/v1/object/${bucket}/${path}`, {
+    const r = await this._safeFetch(this._storageUrl(bucket, path), {
       method: "POST",
       headers: {
         "apikey": this._key,
         "Authorization": `Bearer ${this._session.access_token}`,
         "Content-Type": file.type || "application/octet-stream",
-        "x-upsert": "true",
+        "x-upsert": upsert ? "true" : "false",
       },
       body: file,
     }, timeoutMs);
@@ -1621,12 +1629,30 @@ const sb = {
     return path; // store this path in the DB row; it's not a public URL
   },
 
+  async deleteFile(bucket, path) {
+    if (!this._session?.access_token) throw new Error("You must be signed in to delete files.");
+    await this._ensureFreshSession();
+    const r = await this._safeFetch(this._storageUrl(bucket, path), {
+      method: "DELETE",
+      headers: {
+        "apikey": this._key,
+        "Authorization": `Bearer ${this._session.access_token}`,
+      },
+    });
+    if (!r.ok) {
+      let msg = `Delete file failed (HTTP ${r.status})`;
+      try { const d = await r.json(); msg = d.message || d.error || msg; } catch {}
+      throw new Error(msg);
+    }
+    return true;
+  },
+
   // Fetches a private file as an authenticated request and returns a
   // temporary blob: URL for viewing/downloading in the browser.
   async fetchFileBlobUrl(bucket, path) {
     if (!this._session?.access_token) throw new Error("You must be signed in to view this file.");
     await this._ensureFreshSession();
-    const r = await this._safeFetch(`${this._url}/storage/v1/object/${bucket}/${path}`, {
+    const r = await this._safeFetch(this._storageUrl(bucket, path), {
       headers: { "apikey": this._key, "Authorization": `Bearer ${this._session.access_token}` },
     }, 60000);
     if (!r.ok) throw new Error(`Could not load file (HTTP ${r.status})`);
@@ -1983,7 +2009,231 @@ const sb = {
       return { totalStudents: 0, activeStudents: 0, premiumStudents: 0, totalVideos: 0, totalQuestions: 0, totalTests: 0, activeSubscriptions: 0 };
     }
   },
+
+  // ── Biology PYQ PDF Library (public.pyq_papers, pyq_answer_keys, pyq-pdfs) ──
+  async getPublishedPyqPapers() {
+    const rows = await this._get(
+      "pyq_papers",
+      "is_published=eq.true&verification_status=eq.Verified&order=exam_year.desc,created_at.desc&select=id,exam_name,exam_other_label,exam_year,biology_section,title,storage_path,original_filename,file_size_bytes,verification_status,verified_at,verification_notes,is_published,created_at"
+    );
+    return Array.isArray(rows) ? rows : [];
+  },
+  async getPublishedCurrentAnswerKeys() {
+    const rows = await this._get(
+      "pyq_answer_keys",
+      "is_current=eq.true&is_published=eq.true&verification_status=eq.Verified&order=created_at.desc&select=id,paper_id,version_type,version_number,label,storage_path,original_filename,file_size_bytes,verification_status,verified_at,verification_notes,is_current,is_published,created_at"
+    );
+    return Array.isArray(rows) ? rows : [];
+  },
+  async getAllPyqPapers() {
+    const rows = await this._get("pyq_papers", "order=exam_year.desc,created_at.desc&select=*");
+    return Array.isArray(rows) ? rows : [];
+  },
+  async getAllPyqAnswerKeys() {
+    const rows = await this._get("pyq_answer_keys", "order=paper_id.asc,version_number.desc,created_at.desc&select=*");
+    return Array.isArray(rows) ? rows : [];
+  },
+  async createPyqPaper(data) {
+    const r = await this._post("pyq_papers", data);
+    if (!Array.isArray(r) || r.length === 0) throw new Error("Could not save question paper record.");
+    return r[0];
+  },
+  async updatePyqPaper(id, data) {
+    const {
+      storage_path, original_filename, file_size_bytes, file_sha256, mime_type,
+      id: _id, created_at, uploaded_by, ...mutable
+    } = data || {};
+    const r = await this._patch("pyq_papers", `id=eq.${encodeURIComponent(id)}`, mutable);
+    if (!Array.isArray(r) || r.length === 0) throw new Error("Could not update question paper.");
+    return r[0];
+  },
+  async deletePyqPaper(paper) {
+    const r = await this._deleteStrict("pyq_papers", `id=eq.${encodeURIComponent(paper.id)}`);
+    if (r.length === 0) throw new Error("Could not delete question paper (ensure all attached answer keys are deleted first).");
+    let storageDeleted = true;
+    let storageError = null;
+    if (paper.storage_path) {
+      try {
+        await this.deleteFile(PYQ_BUCKET, paper.storage_path);
+      } catch (err) {
+        storageDeleted = false;
+        storageError = err?.message || "Storage object deletion failed.";
+      }
+    }
+    return {
+      deleted: r[0],
+      storageDeleted,
+      storageError,
+      orphanPath: storageDeleted ? null : (paper.storage_path || null),
+    };
+  },
+  // NOTE: Client-sequenced demote-then-promote respects uq_pyq_answer_keys_one_current_per_paper
+  // without adding a DB RPC; safe for single-admin sequential operations, NOT multi-admin atomic.
+  async createPyqAnswerKey(data) {
+    let demotedId = null;
+    if (data?.is_current) {
+      const existingCurrent = await this._get(
+        "pyq_answer_keys",
+        `paper_id=eq.${encodeURIComponent(data.paper_id)}&is_current=eq.true&select=id`
+      );
+      if (Array.isArray(existingCurrent) && existingCurrent.length > 0) {
+        demotedId = existingCurrent[0].id;
+        await this._patch("pyq_answer_keys", `id=eq.${encodeURIComponent(demotedId)}`, { is_current: false });
+      }
+    }
+    try {
+      const r = await this._post("pyq_answer_keys", data);
+      if (!Array.isArray(r) || r.length === 0) throw new Error("Could not save answer key record.");
+      return r[0];
+    } catch (err) {
+      if (demotedId) {
+        try {
+          await this._patch("pyq_answer_keys", `id=eq.${encodeURIComponent(demotedId)}`, { is_current: true });
+        } catch (restoreErr) {
+          throw new Error(
+            `Could not create/promote new answer key (${err?.message || "save failed"}), AND restoring the previous current key (${demotedId}) failed (${restoreErr?.message || "restore failed"}). Verify the paper's current answer key immediately.`
+          );
+        }
+      }
+      throw err;
+    }
+  },
+  async updatePyqAnswerKey(keyRow, data) {
+    const {
+      storage_path, original_filename, file_size_bytes, file_sha256, mime_type,
+      id: _id, paper_id: _pid, created_at, uploaded_by, ...mutable
+    } = data || {};
+    let demotedId = null;
+    if (mutable.is_current === true && !keyRow.is_current) {
+      const existingCurrent = await this._get(
+        "pyq_answer_keys",
+        `paper_id=eq.${encodeURIComponent(keyRow.paper_id)}&id=neq.${encodeURIComponent(keyRow.id)}&is_current=eq.true&select=id`
+      );
+      if (Array.isArray(existingCurrent) && existingCurrent.length > 0) {
+        demotedId = existingCurrent[0].id;
+        await this._patch("pyq_answer_keys", `id=eq.${encodeURIComponent(demotedId)}`, { is_current: false });
+      }
+    }
+    try {
+      const r = await this._patch("pyq_answer_keys", `id=eq.${encodeURIComponent(keyRow.id)}`, mutable);
+      if (!Array.isArray(r) || r.length === 0) throw new Error("Could not update answer key.");
+      return r[0];
+    } catch (err) {
+      if (demotedId) {
+        try {
+          await this._patch("pyq_answer_keys", `id=eq.${encodeURIComponent(demotedId)}`, { is_current: true });
+        } catch (restoreErr) {
+          throw new Error(
+            `Could not promote answer key (${err?.message || "update failed"}), AND restoring the previous current key (${demotedId}) failed (${restoreErr?.message || "restore failed"}). Verify the paper's current answer key immediately.`
+          );
+        }
+      }
+      throw err;
+    }
+  },
+  async deletePyqAnswerKey(keyRow) {
+    const r = await this._deleteStrict("pyq_answer_keys", `id=eq.${encodeURIComponent(keyRow.id)}`);
+    if (r.length === 0) throw new Error("Could not delete answer key record.");
+    let storageDeleted = true;
+    let storageError = null;
+    if (keyRow.storage_path) {
+      try {
+        await this.deleteFile(PYQ_BUCKET, keyRow.storage_path);
+      } catch (err) {
+        storageDeleted = false;
+        storageError = err?.message || "Storage object deletion failed.";
+      }
+    }
+    return {
+      deleted: r[0],
+      storageDeleted,
+      storageError,
+      orphanPath: storageDeleted ? null : (keyRow.storage_path || null),
+    };
+  },
 };
+
+const PYQ_BUCKET = "pyq-pdfs";
+const PYQ_MAX_BYTES = 20 * 1024 * 1024;
+const PYQ_EXAMS = ["KCET", "NEET", "PU Board", "Other"];
+const PYQ_SECTIONS = ["Botany", "Zoology", "Combined"];
+const PYQ_VERIFICATION_STATUSES = ["Pending", "Verified", "Disputed"];
+const PYQ_KEY_VERSIONS = ["Provisional", "Final", "Revised"];
+
+function parseStrictInt(raw) {
+  const s = String(raw ?? "").trim();
+  if (!/^-?\d+$/.test(s)) return NaN;
+  const n = Number(s);
+  return Number.isSafeInteger(n) ? n : NaN;
+}
+
+function validatePyqPdfFile(file) {
+  if (!file) return "Please select a PDF file.";
+  if (file.type !== "application/pdf") return "Only PDF files (application/pdf) are allowed.";
+  if (typeof file.size !== "number" || file.size <= 0) return "The selected PDF file is empty.";
+  if (file.size > PYQ_MAX_BYTES) return "File size exceeds the 20 MB maximum limit.";
+  return null;
+}
+
+async function validatePyqPdfMagicBytes(file) {
+  const slice = file?.slice ? file.slice(0, 5) : file;
+  let bytes;
+  if (slice?.arrayBuffer) {
+    bytes = new Uint8Array(await slice.arrayBuffer());
+  } else {
+    bytes = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(new Uint8Array(reader.result));
+      reader.onerror = () => reject(new Error("Could not read PDF file header."));
+      reader.readAsArrayBuffer(slice);
+    });
+  }
+  const magic = String.fromCharCode(...bytes.slice(0, 5));
+  if (magic !== "%PDF-") {
+    return "Invalid PDF file content: missing %PDF- header. Please upload a genuine PDF document.";
+  }
+  return null;
+}
+
+async function computeFileSha256(file) {
+  const bytes = file.arrayBuffer
+    ? new Uint8Array(await file.arrayBuffer())
+    : await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(new Uint8Array(reader.result));
+        reader.onerror = () => reject(new Error("Could not read file bytes for SHA-256 verification."));
+        reader.readAsArrayBuffer(file);
+      });
+  if (globalThis.crypto?.subtle?.digest) {
+    const digest = await globalThis.crypto.subtle.digest("SHA-256", bytes.buffer);
+    return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  throw new Error("Secure SHA-256 hashing (Web Crypto) is unavailable in this browser context.");
+}
+
+function buildPyqStoragePath(prefix, fileName) {
+  const safe = (fileName || "document.pdf").replace(/[^a-zA-Z0-9._-]/g, "_");
+  const uid = globalThis.crypto?.randomUUID
+    ? globalThis.crypto.randomUUID()
+    : `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+  return `${prefix}/${uid}_${safe}`;
+}
+
+function formatPyqFileSize(bytes) {
+  if (!bytes || bytes <= 0) return "—";
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function triggerBlobDownload(blobUrl, filename) {
+  const a = document.createElement("a");
+  a.href = blobUrl;
+  a.download = filename || "document.pdf";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
 
 // ─── GLOBAL AUTH HOOK ─────────────────────────────────────────────────────────
 function useAuth() {
@@ -16079,10 +16329,12 @@ const PdfPageRenderer = {
 
 // Expands directly below a notes card into a vertically-scrolling stack of
 // rendered page images — a lesson/content surface, not a PDF-viewer chrome.
-function NotesPdfPanel({ blobUrl }) {
+function NotesPdfPanel({ blobUrl, docLabel = "notes", onRenderError }) {
   const containerRef = useRef(null);
   const [status, setStatus] = useState("loading"); // loading | ready | error
   const [pages, setPages] = useState([]);
+  const onRenderErrorRef = useRef(onRenderError);
+  onRenderErrorRef.current = onRenderError;
 
   useEffect(() => {
     let cancelled = false;
@@ -16105,6 +16357,9 @@ function NotesPdfPanel({ blobUrl }) {
           // none of which are in scope here, but kept explicit for clarity.
           console.warn("[Notes PDF] render failed", { stage: e?.stage || "unknown", message: e?.message });
           setStatus("error");
+          if (typeof onRenderErrorRef.current === "function") {
+            try { onRenderErrorRef.current(e); } catch {}
+          }
         }
       }
     })();
@@ -16114,11 +16369,11 @@ function NotesPdfPanel({ blobUrl }) {
   return (
     <div ref={containerRef} style={{ marginTop:"16px", paddingTop:"16px", borderTop:`1px solid ${T.border}` }}>
       {status === "loading" && (
-        <div style={{ textAlign:"center", padding:"36px 10px", color:T.textFaint, fontSize:"13px" }}>Loading notes…</div>
+        <div style={{ textAlign:"center", padding:"36px 10px", color:T.textFaint, fontSize:"13px" }}>Loading {docLabel}…</div>
       )}
       {status === "error" && (
         <div role="alert" style={{ textAlign:"center", padding:"36px 10px", color:T.red, fontSize:"13px" }}>
-          Unable to load these notes. Please try again.
+          Unable to load {docLabel === "notes" ? "these notes" : `this ${docLabel}`}. Please try again.
         </div>
       )}
       {status === "ready" && (
@@ -17228,82 +17483,462 @@ function NeetAnalyzer() {
 // ─── PYQ CENTER ───────────────────────────────────────────────────────────────
 
 function PYQCenter() {
+  const [centerTab, setCenterTab] = useState("library"); // "library" | "mcq"
+  const [papers, setPapers] = useState([]);
+  const [currentKeys, setCurrentKeys] = useState([]);
+  const [libLoading, setLibLoading] = useState(true);
+  const [libError, setLibError] = useState("");
+  const [examFilter, setExamFilter] = useState("All");
+  const [libYearFilter, setLibYearFilter] = useState("All");
+  const [sectionFilter, setSectionFilter] = useState("All");
+  const [busyDocKey, setBusyDocKey] = useState(null);
+  const [docErrors, setDocErrors] = useState({});
+  const [expandedPdfs, setExpandedPdfs] = useState(() => new Set());
+  const [blobUrls, setBlobUrls] = useState({});
+  const blobUrlsRef = useRef({});
+  const isCompact = useIsNarrow(640);
+
+  // Legacy MCQ PYQ state (preserved intact in Practice MCQs tab)
   const [activeType, setActiveType] = useState("KCET");
   const [chapterFilter, setChapterFilter] = useState("All");
   const [yearFilter, setYearFilter] = useState("All");
   const [showAns, setShowAns] = useState({});
-  const years=["All","2023","2022","2021","2020"];
-  const chapters=["All",...[...new Set(MOCK_QUESTIONS.map(q=>q.chapter))]];
-  const filtered=MOCK_QUESTIONS
-    .filter(q=>q.type===activeType)
-    .filter(q=>chapterFilter==="All"||q.chapter===chapterFilter)
-    .filter(q=>yearFilter==="All"||q.year===yearFilter);
+  const years = ["All", "2023", "2022", "2021", "2020"];
+  const chapters = ["All", ...[...new Set(MOCK_QUESTIONS.map(q => q.chapter))]];
+  const filtered = MOCK_QUESTIONS
+    .filter(q => q.type === activeType)
+    .filter(q => chapterFilter === "All" || q.chapter === chapterFilter)
+    .filter(q => yearFilter === "All" || q.year === yearFilter);
+
+  useEffect(() => {
+    blobUrlsRef.current = blobUrls;
+  }, [blobUrls]);
+
+  useEffect(() => () => {
+    new Set(Object.values(blobUrlsRef.current)).forEach(url => {
+      try { URL.revokeObjectURL?.(url); } catch {}
+    });
+  }, []);
+
+  const loadLibrary = async () => {
+    setLibLoading(true);
+    setLibError("");
+    try {
+      const [pRows, kRows] = await Promise.all([
+        sb.getPublishedPyqPapers(),
+        sb.getPublishedCurrentAnswerKeys(),
+      ]);
+      // Defense-in-depth mirror of RLS rules (Supabase RLS + query filters remain authoritative).
+      const safePapers = (Array.isArray(pRows) ? pRows : []).filter(
+        p => p && p.is_published === true && p.verification_status === "Verified"
+      );
+      const safePaperIds = new Set(safePapers.map(p => p.id));
+      const safeKeys = (Array.isArray(kRows) ? kRows : []).filter(
+        k => k && safePaperIds.has(k.paper_id) && k.is_current === true && k.is_published === true && k.verification_status === "Verified"
+      );
+      setPapers(safePapers);
+      setCurrentKeys(safeKeys);
+    } catch (e) {
+      setLibError(e?.message || "Could not load Biology PYQ papers. Check your connection and try again.");
+    } finally {
+      setLibLoading(false);
+    }
+  };
+
+  useEffect(() => { loadLibrary(); }, []);
+
+  const currentKeyByPaper = {};
+  currentKeys.forEach(k => {
+    if (!currentKeyByPaper[k.paper_id]) currentKeyByPaper[k.paper_id] = k;
+  });
+
+  const fetchFreshDocBlob = async (docKey, storagePath) => {
+    if (blobUrls[docKey]) return blobUrls[docKey];
+    const url = await sb.fetchFileBlobUrl(PYQ_BUCKET, storagePath);
+    setBlobUrls(prev => ({ ...prev, [docKey]: url }));
+    return url;
+  };
+
+  const clearDocBlob = (docKey) => {
+    setBlobUrls(prev => {
+      const url = prev[docKey];
+      if (!url) return prev;
+      const next = { ...prev };
+      delete next[docKey];
+      if (!Object.values(next).includes(url)) {
+        try { URL.revokeObjectURL?.(url); } catch {}
+      }
+      return next;
+    });
+  };
+
+  const handlePdfRenderError = (docKey) => {
+    setExpandedPdfs(prev => {
+      if (!prev.has(docKey)) return prev;
+      const next = new Set(prev);
+      next.delete(docKey);
+      return next;
+    });
+    clearDocBlob(docKey);
+    setDocErrors(prev => ({
+      ...prev,
+      [docKey]: "Unable to render this PDF. Click Retry to fetch a fresh copy.",
+    }));
+  };
+
+  const togglePdf = async (docKey, storagePath) => {
+    if (expandedPdfs.has(docKey)) {
+      setExpandedPdfs(prev => { const next = new Set(prev); next.delete(docKey); return next; });
+      return;
+    }
+    setDocErrors(prev => { const next = { ...prev }; delete next[docKey]; return next; });
+    if (busyDocKey) return;
+    setBusyDocKey(docKey);
+    try {
+      await fetchFreshDocBlob(docKey, storagePath);
+      setExpandedPdfs(prev => new Set(prev).add(docKey));
+    } catch (e) {
+      clearDocBlob(docKey);
+      setDocErrors(prev => ({
+        ...prev,
+        [docKey]: e?.message || "Could not open this private PDF. Your session may have expired — try again.",
+      }));
+    } finally {
+      setBusyDocKey(null);
+    }
+  };
+
+  const downloadPdf = async (docKey, storagePath, filename) => {
+    setDocErrors(prev => { const next = { ...prev }; delete next[docKey]; return next; });
+    if (busyDocKey) return;
+    setBusyDocKey(docKey);
+    try {
+      const url = await fetchFreshDocBlob(docKey, storagePath);
+      triggerBlobDownload(url, filename);
+    } catch (e) {
+      clearDocBlob(docKey);
+      setDocErrors(prev => ({
+        ...prev,
+        [docKey]: e?.message || "Could not download this PDF. Please sign in again and retry.",
+      }));
+    } finally {
+      setBusyDocKey(null);
+    }
+  };
+
+  const availableYears = [...new Set(papers.map(p => String(p.exam_year)))].sort((a, b) => Number(b) - Number(a));
+  const visiblePapers = papers
+    .filter(p => examFilter === "All" || p.exam_name === examFilter)
+    .filter(p => libYearFilter === "All" || String(p.exam_year) === libYearFilter)
+    .filter(p => sectionFilter === "All" || p.biology_section === sectionFilter);
+
+  const examBadgeStyle = (examName) => {
+    if (examName === "KCET") return { bg: "var(--bv-tag-kcet-bg, #EEF2FF)", c: "var(--bv-tag-kcet-c, #6366F1)" };
+    if (examName === "NEET") return { bg: "var(--bv-tag-neet-bg, #FEF3C7)", c: "var(--bv-tag-neet-c, #D97706)" };
+    if (examName === "PU Board") return { bg: "var(--bv-tag-pu-bg, #ECFDF5)", c: "var(--bv-tag-pu-c, #059669)" };
+    return { bg: BV_ROLES.accentSoft, c: BV_ROLES.accentText };
+  };
+
   return (
     <div style={S.page}>
-      <div style={{ marginBottom:"22px" }}>
-        <h1 style={{ ...S.h1, marginBottom:"3px" }}>📄 PYQ Center</h1>
-        <p style={S.sub}>Previous Year Questions from PU Board, KCET, and NEET with full solutions</p>
+      <div style={{ marginBottom: "18px" }}>
+        <h1 style={{ ...S.h1, marginBottom: "3px" }}>📄 Biology PYQ Center</h1>
+        <p style={S.sub}>Verified Previous Year Question Papers, official answer keys, and Biology MCQ practice</p>
       </div>
-      <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:"12px", marginBottom:"18px" }}>
-        {[{k:"PU",label:"PU Board",qs:"300+",icon:"📚",c:BV_ROLES.bioGreen,bg:BV_ROLES.bioGreenSoft},{k:"KCET",label:"KCET",qs:"400+",icon:"🎯",c:"var(--bv-kcet-card-c, #7C3AED)",bg:"var(--bv-kcet-card-bg, #EDE9FE)"},{k:"NEET",label:"NEET",qs:"500+",icon:"🏆",c:"var(--bv-neet-card-c, #DC2626)",bg:"#FEF2F2"}].map(t=>(
-          <div key={t.k} onClick={()=>setActiveType(t.k)}
-            style={{ ...S.card, cursor:"pointer", textAlign:"center", padding:"16px", border:`2px solid ${activeType===t.k?t.c:T.border}`, background:activeType===t.k?t.bg:T.surface }}>
-            <div style={{ fontSize:"26px", marginBottom:"6px" }}>{t.icon}</div>
-            <div style={{ fontSize:"17px", fontWeight:"800", color:t.c }}>{t.qs}</div>
-            <div style={{ fontSize:"13px", fontWeight:"600" }}>{t.label} Questions</div>
-          </div>
-        ))}
+
+      <div style={{ display: "flex", gap: 8, marginBottom: "18px", flexWrap: "wrap" }}>
+        <button
+          type="button"
+          onClick={() => setCenterTab("library")}
+          style={{
+            ...S.btn, ...S.btnSm,
+            background: centerTab === "library" ? BV_ROLES.primaryBg : T.surface,
+            color: centerTab === "library" ? BV_ROLES.primaryText : T.textMid,
+            border: `1.5px solid ${centerTab === "library" ? BV_ROLES.accent : T.border}`,
+          }}
+        >
+          📚 Question Papers &amp; Answer Keys
+        </button>
+        <button
+          type="button"
+          onClick={() => setCenterTab("mcq")}
+          style={{
+            ...S.btn, ...S.btnSm,
+            background: centerTab === "mcq" ? BV_ROLES.primaryBg : T.surface,
+            color: centerTab === "mcq" ? BV_ROLES.primaryText : T.textMid,
+            border: `1.5px solid ${centerTab === "mcq" ? BV_ROLES.accent : T.border}`,
+          }}
+        >
+          ❓ Practice MCQs
+        </button>
       </div>
-      <div style={{ ...S.card, padding:"13px 16px", marginBottom:"14px" }}>
-        <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"13px" }}>
-          <div>
-            <label style={S.label}>Chapter</label>
-            <select style={{ ...S.input, marginBottom:0 }} value={chapterFilter} onChange={e=>setChapterFilter(e.target.value)}>
-              {chapters.map(c=><option key={c}>{c}</option>)}
-            </select>
-          </div>
-          <div>
-            <label style={S.label}>Year</label>
-            <select style={{ ...S.input, marginBottom:0 }} value={yearFilter} onChange={e=>setYearFilter(e.target.value)}>
-              {years.map(y=><option key={y}>{y}</option>)}
-            </select>
-          </div>
-        </div>
-      </div>
-      <div style={{ display:"flex", justifyContent:"space-between", marginBottom:"11px" }}>
-        <span style={{ fontSize:"12.5px", color:T.textLight }}>{filtered.length} questions found</span>
-        <span style={S.badge(BV_ROLES.bioGreen,BV_ROLES.bioGreenSoft)}>Showing {activeType} PYQs</span>
-      </div>
-      <div style={{ display:"flex", flexDirection:"column", gap:"11px" }}>
-        {filtered.length===0&&<div style={{ ...S.card, textAlign:"center", padding:"32px", color:T.textLight }}>No questions match this filter. Try changing the year or chapter.</div>}
-        {filtered.map((q,qi)=>(
-          <div key={q.id} style={S.card}>
-            <div style={{ display:"flex", gap:7, marginBottom:"9px", flexWrap:"wrap", alignItems:"center" }}>
-              <span style={{ fontSize:"12px", fontWeight:"700", background:"var(--bv-qnum-bg, transparent)", color:"var(--bv-qnum-color, #9CA3AF)", padding:"var(--bv-qnum-pad, 0)", borderRadius:"99px" }}>Q{qi+1}.</span>
-              <span style={S.tag(q.type)}>{q.type}</span>
-              <span style={S.tag(q.difficulty)}>{q.difficulty}</span>
-              {q.year&&<span style={S.badge(T.textFaint,"#F3F4F6")}>{q.year}</span>}
-              {q.chapter&&<span style={{ fontSize:"11.5px", color:T.textFaint }}>📖 {q.chapter}</span>}
+
+      {centerTab === "library" && (
+        <>
+          <div style={{ ...S.card, padding: "14px 16px", marginBottom: "16px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: isCompact ? "1fr" : "repeat(3,1fr)", gap: "12px" }}>
+              <div>
+                <label htmlFor="pyq-stu-exam" style={S.label}>Examination</label>
+                <select id="pyq-stu-exam" style={{ ...S.input, marginBottom: 0 }} value={examFilter} onChange={e => setExamFilter(e.target.value)}>
+                  <option value="All">All Exams</option>
+                  {PYQ_EXAMS.map(ex => <option key={ex} value={ex}>{ex}</option>)}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="pyq-stu-year" style={S.label}>Year</label>
+                <select id="pyq-stu-year" style={{ ...S.input, marginBottom: 0 }} value={libYearFilter} onChange={e => setLibYearFilter(e.target.value)}>
+                  <option value="All">All Years</option>
+                  {availableYears.map(y => <option key={y} value={y}>{y}</option>)}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="pyq-stu-section" style={S.label}>Biology Section</label>
+                <select id="pyq-stu-section" style={{ ...S.input, marginBottom: 0 }} value={sectionFilter} onChange={e => setSectionFilter(e.target.value)}>
+                  <option value="All">All Sections</option>
+                  {PYQ_SECTIONS.map(sec => <option key={sec} value={sec}>{sec}</option>)}
+                </select>
+              </div>
             </div>
-            <p style={{ fontFamily:BV_ROLES.serif, fontSize:"14px", fontWeight:"500", marginBottom:"11px", lineHeight:"1.55" }}>{q.text}</p>
-            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"6px", marginBottom:"11px" }}>
-              {q.options.map((opt,oi)=>{
-                const rev=showAns[q.id], ok=oi===q.correct;
+          </div>
+
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: "12px" }}>
+            <span style={{ fontSize: "12.5px", color: T.textLight }}>
+              {visiblePapers.length} verified paper{visiblePapers.length === 1 ? "" : "s"} available
+            </span>
+            <span style={S.badge(BV_ROLES.bioGreen, BV_ROLES.bioGreenSoft)}>Verified Biology PYQs</span>
+          </div>
+
+          {libLoading && (
+            <div style={{ ...S.card, textAlign: "center", padding: "36px", color: T.textLight }}>
+              Loading Biology PYQ Library…
+            </div>
+          )}
+
+          {!libLoading && libError && (
+            <div role="alert" style={{ ...S.card, textAlign: "center", padding: "32px" }}>
+              <div style={{ color: T.red, fontWeight: "600", marginBottom: "10px" }}>{libError}</div>
+              <button type="button" onClick={loadLibrary} style={{ ...S.btn, ...S.btnOutline, ...S.btnSm }}>Retry</button>
+            </div>
+          )}
+
+          {!libLoading && !libError && visiblePapers.length === 0 && (
+            <div style={{ ...S.card, textAlign: "center", padding: "36px", color: T.textLight }}>
+              <div style={{ fontSize: "14px", fontWeight: "600", color: T.text, marginBottom: "6px" }}>
+                {papers.length === 0 ? "No verified Biology question papers published yet" : "No papers match the selected filters"}
+              </div>
+              <div style={{ fontSize: "12.5px", marginBottom: papers.length > 0 ? "12px" : 0 }}>
+                {papers.length === 0 ? "Verified papers and official answer keys will appear here once published." : "Try clearing the exam, year, or section filters."}
+              </div>
+              {papers.length > 0 && (
+                <button type="button" onClick={() => { setExamFilter("All"); setLibYearFilter("All"); setSectionFilter("All"); }} style={{ ...S.btn, ...S.btnOutline, ...S.btnSm }}>
+                  Clear Filters
+                </button>
+              )}
+            </div>
+          )}
+
+          {!libLoading && !libError && visiblePapers.length > 0 && (
+            <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+              {visiblePapers.map(paper => {
+                const paperDocKey = `paper:${paper.id}`;
+                const paperOpen = expandedPdfs.has(paperDocKey);
+                const curKey = currentKeyByPaper[paper.id] || null;
+                const keyDocKey = curKey ? `key:${curKey.id}` : null;
+                const keyOpen = keyDocKey ? expandedPdfs.has(keyDocKey) : false;
+                const exStyle = examBadgeStyle(paper.exam_name);
+                const examDisplay = paper.exam_name === "Other" ? (paper.exam_other_label || "Other") : paper.exam_name;
+
                 return (
-                  <div key={oi} style={{ fontFamily:BV_ROLES.serif, padding:"8px 12px", borderRadius:"8px", border:`1.5px solid ${rev?(ok?"#10B981":T.border):T.border}`, background:rev?(ok?BV_ROLES.bioGreenSoft:"#F9FAFB"):"#F9FAFB", fontSize:"13px", display:"flex", gap:6, alignItems:"center" }}>
-                    <span style={{ fontWeight:"700", color:T.textFaint }}>{String.fromCharCode(65+oi)}.</span>{opt}
-                    {rev&&ok&&<span style={{ marginLeft:"auto", color:BV_ROLES.bioGreen, fontWeight:"700" }}>✓</span>}
+                  <div key={paper.id} style={S.card}>
+                    <div style={{ display: "flex", gap: 7, flexWrap: "wrap", alignItems: "center", marginBottom: "9px" }}>
+                      <span style={{ background: exStyle.bg, color: exStyle.c, padding: "3px 9px", borderRadius: "99px", fontSize: "11.5px", fontWeight: "700" }}>
+                        {examDisplay}
+                      </span>
+                      <span style={S.badge(T.textMid, "#F3F4F6")}>{paper.exam_year}</span>
+                      <span style={S.badge(BV_ROLES.bioGreen, BV_ROLES.bioGreenSoft)}>{paper.biology_section}</span>
+                      <span style={S.badge(BV_ROLES.bioGreen, BV_ROLES.bioGreenSoft)}>Verified</span>
+                      {curKey ? (
+                        <span style={S.badge(BV_ROLES.accentText, BV_ROLES.accentSoft)}>
+                          Key Ready · {curKey.version_type} v{curKey.version_number}
+                        </span>
+                      ) : (
+                        <span style={S.badge("#92400E", "#FEF3C7")}>Answer Key Pending</span>
+                      )}
+                    </div>
+
+                    <h2 style={{ ...S.h3, fontSize: "16px", marginBottom: "4px" }}>{paper.title}</h2>
+                    <div style={{ fontSize: "12px", color: T.textLight, marginBottom: "10px" }}>
+                      📄 {paper.original_filename} · {formatPyqFileSize(paper.file_size_bytes)}
+                    </div>
+                    {paper.verification_notes && (
+                      <div style={{ fontSize: "12.5px", color: T.textMid, marginBottom: "10px" }}>
+                        {paper.verification_notes}
+                      </div>
+                    )}
+
+                    <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                      <button
+                        type="button"
+                        onClick={() => togglePdf(paperDocKey, paper.storage_path)}
+                        disabled={busyDocKey === paperDocKey}
+                        aria-expanded={paperOpen}
+                        aria-label={`${paperOpen ? "Close" : "Open"} question paper PDF: ${paper.title}`}
+                        style={{
+                          ...S.btn, ...S.btnSm,
+                          background: "var(--bv-note-btn-bg, #F0FDF4)",
+                          color: "var(--bv-note-btn-c, #0A5C36)",
+                          border: "1px solid var(--bv-note-btn-border, #6EE7B7)",
+                        }}
+                      >
+                        {busyDocKey === paperDocKey ? "⏳ Opening…" : paperOpen ? "Close Question Paper" : "👁 View Question Paper"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => downloadPdf(paperDocKey, paper.storage_path, paper.original_filename)}
+                        disabled={busyDocKey === paperDocKey}
+                        style={{ ...S.btn, ...S.btnOutline, ...S.btnSm }}
+                      >
+                        ⬇ Download Paper
+                      </button>
+                    </div>
+
+                    {docErrors[paperDocKey] && (
+                      <div role="alert" style={{ fontSize: "12px", color: T.red, marginTop: "8px", display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                        <span>❌ {docErrors[paperDocKey]}</span>
+                        <button type="button" onClick={() => togglePdf(paperDocKey, paper.storage_path)} style={{ ...S.btn, ...S.btnOutline, ...S.btnSm }}>Retry</button>
+                      </div>
+                    )}
+
+                    {paperOpen && blobUrls[paperDocKey] && (
+                      <NotesPdfPanel blobUrl={blobUrls[paperDocKey]} docLabel="question paper PDF" onRenderError={() => handlePdfRenderError(paperDocKey)} />
+                    )}
+
+                    <div style={{ marginTop: "12px", paddingTop: "12px", borderTop: `1px solid ${T.border}` }}>
+                      {!curKey ? (
+                        <div style={{ fontSize: "12.5px", color: T.textLight }}>
+                          🔑 <strong>Answer Key Pending</strong> — Official verified answer key will appear here once published.
+                        </div>
+                      ) : (
+                        <div>
+                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                            <div>
+                              <div style={{ fontSize: "13px", fontWeight: "700", color: T.text }}>
+                                🔑 Current Answer Key: {curKey.label} ({curKey.version_type} v{curKey.version_number})
+                              </div>
+                              <div style={{ fontSize: "11.5px", color: T.textLight, marginTop: "2px" }}>
+                                {curKey.original_filename} · {formatPyqFileSize(curKey.file_size_bytes)}
+                              </div>
+                            </div>
+                            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                              <button
+                                type="button"
+                                onClick={() => togglePdf(keyDocKey, curKey.storage_path)}
+                                disabled={busyDocKey === keyDocKey}
+                                aria-expanded={keyOpen}
+                                aria-label={`${keyOpen ? "Close" : "Open"} answer key PDF: ${curKey.label}`}
+                                style={{
+                                  ...S.btn, ...S.btnSm,
+                                  background: BV_ROLES.accentSoft,
+                                  color: BV_ROLES.accentText,
+                                  border: `1px solid ${BV_ROLES.accent}`,
+                                }}
+                              >
+                                {busyDocKey === keyDocKey ? "⏳ Opening…" : keyOpen ? "Close Answer Key" : "👁 View Answer Key"}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => downloadPdf(keyDocKey, curKey.storage_path, curKey.original_filename)}
+                                disabled={busyDocKey === keyDocKey}
+                                style={{ ...S.btn, ...S.btnOutline, ...S.btnSm }}
+                              >
+                                ⬇ Download Key
+                              </button>
+                            </div>
+                          </div>
+                          {docErrors[keyDocKey] && (
+                            <div role="alert" style={{ fontSize: "12px", color: T.red, marginTop: "8px", display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                              <span>❌ {docErrors[keyDocKey]}</span>
+                              <button type="button" onClick={() => togglePdf(keyDocKey, curKey.storage_path)} style={{ ...S.btn, ...S.btnOutline, ...S.btnSm }}>Retry</button>
+                            </div>
+                          )}
+                          {keyOpen && blobUrls[keyDocKey] && (
+                            <NotesPdfPanel blobUrl={blobUrls[keyDocKey]} docLabel="answer key PDF" onRenderError={() => handlePdfRenderError(keyDocKey)} />
+                          )}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 );
               })}
             </div>
-            {showAns[q.id]&&<div style={{ background:BV_ROLES.bioGreenSoft, borderRadius:"8px", padding:"10px 12px", marginBottom:"9px", fontSize:"13px", color:T.g700 }}>💡 <strong>Explanation:</strong> {q.explanation}</div>}
-            <button onClick={()=>setShowAns(s=>({...s,[q.id]:!s[q.id]}))} style={{ ...S.btn, ...S.btnOutline, ...S.btnSm }}>
-              {showAns[q.id]?"Hide Solution":"Show Solution"}
-            </button>
+          )}
+        </>
+      )}
+
+      {centerTab === "mcq" && (
+        <>
+          <div style={{ display: "grid", gridTemplateColumns: isCompact ? "1fr" : "repeat(3,1fr)", gap: "12px", marginBottom: "18px" }}>
+            {[{ k: "PU", label: "PU Board", qs: "300+", icon: "📚", c: BV_ROLES.bioGreen, bg: BV_ROLES.bioGreenSoft }, { k: "KCET", label: "KCET", qs: "400+", icon: "🎯", c: "var(--bv-kcet-card-c, #7C3AED)", bg: "var(--bv-kcet-card-bg, #EDE9FE)" }, { k: "NEET", label: "NEET", qs: "500+", icon: "🏆", c: "var(--bv-neet-card-c, #DC2626)", bg: "#FEF2F2" }].map(t => (
+              <div key={t.k} onClick={() => setActiveType(t.k)}
+                style={{ ...S.card, cursor: "pointer", textAlign: "center", padding: "16px", border: `2px solid ${activeType === t.k ? t.c : T.border}`, background: activeType === t.k ? t.bg : T.surface }}>
+                <div style={{ fontSize: "26px", marginBottom: "6px" }}>{t.icon}</div>
+                <div style={{ fontSize: "17px", fontWeight: "800", color: t.c }}>{t.qs}</div>
+                <div style={{ fontSize: "13px", fontWeight: "600" }}>{t.label} Questions</div>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+          <div style={{ ...S.card, padding: "13px 16px", marginBottom: "14px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: isCompact ? "1fr" : "1fr 1fr", gap: "13px" }}>
+              <div>
+                <label style={S.label}>Chapter</label>
+                <select style={{ ...S.input, marginBottom: 0 }} value={chapterFilter} onChange={e => setChapterFilter(e.target.value)}>
+                  {chapters.map(c => <option key={c}>{c}</option>)}
+                </select>
+              </div>
+              <div>
+                <label style={S.label}>Year</label>
+                <select style={{ ...S.input, marginBottom: 0 }} value={yearFilter} onChange={e => setYearFilter(e.target.value)}>
+                  {years.map(y => <option key={y}>{y}</option>)}
+                </select>
+              </div>
+            </div>
+          </div>
+          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "11px" }}>
+            <span style={{ fontSize: "12.5px", color: T.textLight }}>{filtered.length} questions found</span>
+            <span style={S.badge(BV_ROLES.bioGreen, BV_ROLES.bioGreenSoft)}>Showing {activeType} PYQs</span>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "11px" }}>
+            {filtered.length === 0 && <div style={{ ...S.card, textAlign: "center", padding: "32px", color: T.textLight }}>No questions match this filter. Try changing the year or chapter.</div>}
+            {filtered.map((q, qi) => (
+              <div key={q.id} style={S.card}>
+                <div style={{ display: "flex", gap: 7, marginBottom: "9px", flexWrap: "wrap", alignItems: "center" }}>
+                  <span style={{ fontSize: "12px", fontWeight: "700", background: "var(--bv-qnum-bg, transparent)", color: "var(--bv-qnum-color, #9CA3AF)", padding: "var(--bv-qnum-pad, 0)", borderRadius: "99px" }}>Q{qi + 1}.</span>
+                  <span style={S.tag(q.type)}>{q.type}</span>
+                  <span style={S.tag(q.difficulty)}>{q.difficulty}</span>
+                  {q.year && <span style={S.badge(T.textFaint, "#F3F4F6")}>{q.year}</span>}
+                  {q.chapter && <span style={{ fontSize: "11.5px", color: T.textFaint }}>📖 {q.chapter}</span>}
+                </div>
+                <p style={{ fontFamily: BV_ROLES.serif, fontSize: "14px", fontWeight: "500", marginBottom: "11px", lineHeight: "1.55" }}>{q.text}</p>
+                <div style={{ display: "grid", gridTemplateColumns: isCompact ? "1fr" : "1fr 1fr", gap: "6px", marginBottom: "11px" }}>
+                  {q.options.map((opt, oi) => {
+                    const rev = showAns[q.id], ok = oi === q.correct;
+                    return (
+                      <div key={oi} style={{ fontFamily: BV_ROLES.serif, padding: "8px 12px", borderRadius: "8px", border: `1.5px solid ${rev ? (ok ? "#10B981" : T.border) : T.border}`, background: rev ? (ok ? BV_ROLES.bioGreenSoft : "#F9FAFB") : "#F9FAFB", fontSize: "13px", display: "flex", gap: 6, alignItems: "center" }}>
+                        <span style={{ fontWeight: "700", color: T.textFaint }}>{String.fromCharCode(65 + oi)}.</span>{opt}
+                        {rev && ok && <span style={{ marginLeft: "auto", color: BV_ROLES.bioGreen, fontWeight: "700" }}>✓</span>}
+                      </div>
+                    );
+                  })}
+                </div>
+                {showAns[q.id] && <div style={{ background: BV_ROLES.bioGreenSoft, borderRadius: "8px", padding: "10px 12px", marginBottom: "9px", fontSize: "13px", color: T.g700 }}>💡 <strong>Explanation:</strong> {q.explanation}</div>}
+                <button onClick={() => setShowAns(s => ({ ...s, [q.id]: !s[q.id] }))} style={{ ...S.btn, ...S.btnOutline, ...S.btnSm }}>
+                  {showAns[q.id] ? "Hide Solution" : "Show Solution"}
+                </button>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }
@@ -23722,62 +24357,957 @@ function AdminSettings({ admin }) {
 
 // ─── PYQ ADMIN MANAGER ────────────────────────────────────────────────────────
 
+function pyqStatusTag(status) {
+  if (status === "Verified") return { c: A.green, bg: A.greenLight };
+  if (status === "Disputed") return { c: A.red, bg: A.redLight };
+  return { c: A.amber, bg: A.amberLight };
+}
+
+function resolveVerificationAudit(prevStatus, nextStatus, prevBy, prevAt) {
+  if (nextStatus === "Pending") return { verified_by: null, verified_at: null };
+  if (prevStatus === nextStatus) return { verified_by: prevBy ?? null, verified_at: prevAt ?? null };
+  return { verified_by: sb.userId || prevBy || null, verified_at: new Date().toISOString() };
+}
+
+function UploadPyqPaperModal({ onClose, onSaved }) {
+  const [examName, setExamName] = useState("KCET");
+  const [examOtherLabel, setExamOtherLabel] = useState("");
+  const [examYear, setExamYear] = useState(String(new Date().getFullYear()));
+  const [biologySection, setBiologySection] = useState("Combined");
+  const [title, setTitle] = useState("");
+  const [sourceNotes, setSourceNotes] = useState("");
+  const [verificationStatus, setVerificationStatus] = useState("Pending");
+  const [isPublished, setIsPublished] = useState(false);
+  const [file, setFile] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const submit = async () => {
+    if (busy) return;
+    setError("");
+    const yr = parseStrictInt(examYear);
+    if (!title.trim()) { setError("Please enter a document title."); return; }
+    if (examName === "Other" && !examOtherLabel.trim()) { setError("Please enter a custom exam / source label for 'Other'."); return; }
+    if (!Number.isInteger(yr) || yr < 1990 || yr > 2100) { setError("Examination year must be an integer between 1990 and 2100."); return; }
+    const fileErr = validatePyqPdfFile(file);
+    if (fileErr) { setError(fileErr); return; }
+
+    setBusy(true);
+    let uploadedPath = null;
+    try {
+      const magicErr = await validatePyqPdfMagicBytes(file);
+      if (magicErr) { setError(magicErr); return; }
+      const sha256 = await computeFileSha256(file);
+      const examSlug = (examName === "Other" ? examOtherLabel : examName).trim().toLowerCase().replace(/[^a-z0-9]+/g, "-") || "exam";
+      const candidatePath = buildPyqStoragePath(`papers/${yr}/${examSlug}`, file.name);
+      await sb.uploadFile(PYQ_BUCKET, candidatePath, file, { upsert: false });
+      uploadedPath = candidatePath;
+
+      const created = await sb.createPyqPaper({
+        exam_name: examName,
+        exam_other_label: examName === "Other" ? examOtherLabel.trim() : null,
+        exam_year: yr,
+        biology_section: biologySection,
+        title: title.trim(),
+        storage_path: uploadedPath,
+        original_filename: file.name,
+        file_size_bytes: file.size,
+        file_sha256: sha256,
+        mime_type: "application/pdf",
+        verification_status: verificationStatus,
+        verified_by: verificationStatus !== "Pending" ? (sb.userId || null) : null,
+        verified_at: verificationStatus !== "Pending" ? new Date().toISOString() : null,
+        verification_notes: sourceNotes.trim() || null,
+        is_published: Boolean(isPublished),
+        uploaded_by: sb.userId || null,
+      });
+      onSaved(created);
+    } catch (e) {
+      if (uploadedPath) {
+        let rollbackErr = null;
+        try {
+          await sb.deleteFile(PYQ_BUCKET, uploadedPath);
+        } catch (delErr) {
+          rollbackErr = delErr;
+        }
+        if (rollbackErr) {
+          setError(
+            `Database save failed (${e?.message || "unknown error"}), and automatic Storage cleanup of orphaned PDF "${uploadedPath}" in bucket "${PYQ_BUCKET}" also failed (${rollbackErr?.message || "delete error"}). Please remove the orphaned file manually.`
+          );
+          return;
+        }
+      }
+      setError(e?.message || "Failed to upload question paper. No database record was created.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Modal title="Upload Biology PYQ Question Paper" onClose={() => { if (!busy) onClose(); }} width="580px">
+      {error && <div role="alert" style={{ background: A.redLight, border: "1px solid #FCA5A5", borderRadius: "9px", padding: "10px 13px", color: A.red, fontSize: "13px", marginBottom: "13px" }}>{error}</div>}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(160px,1fr))", gap: "10px" }}>
+        <div>
+          <label htmlFor="pyq-paper-exam" style={AS.label}>Examination</label>
+          <select id="pyq-paper-exam" style={AS.input} value={examName} onChange={e => setExamName(e.target.value)} disabled={busy}>
+            {PYQ_EXAMS.map(ex => <option key={ex} value={ex}>{ex}</option>)}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="pyq-paper-year" style={AS.label}>Year</label>
+          <input id="pyq-paper-year" type="number" min={1990} max={2100} style={AS.input} value={examYear} onChange={e => setExamYear(e.target.value)} disabled={busy} />
+        </div>
+        <div>
+          <label htmlFor="pyq-paper-section" style={AS.label}>Biology Section</label>
+          <select id="pyq-paper-section" style={AS.input} value={biologySection} onChange={e => setBiologySection(e.target.value)} disabled={busy}>
+            {PYQ_SECTIONS.map(sec => <option key={sec} value={sec}>{sec}</option>)}
+          </select>
+        </div>
+      </div>
+
+      {examName === "Other" && (
+        <div>
+          <label htmlFor="pyq-paper-other" style={AS.label}>Custom Exam / Source Label *</label>
+          <input id="pyq-paper-other" style={AS.input} value={examOtherLabel} onChange={e => setExamOtherLabel(e.target.value)} placeholder="e.g. KEA Mock / State Model Paper" disabled={busy} />
+        </div>
+      )}
+
+      <label htmlFor="pyq-paper-title" style={AS.label}>Document Title *</label>
+      <input id="pyq-paper-title" style={AS.input} value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. KCET 2024 Biology Question Paper (Set A)" disabled={busy} />
+
+      <label htmlFor="pyq-paper-source" style={AS.label}>Source / Review Notes</label>
+      <textarea id="pyq-paper-source" style={{ ...AS.input, minHeight: "62px" }} value={sourceNotes} onChange={e => setSourceNotes(e.target.value)} placeholder="Official KEA / NTA / DPUE source details, paper code, or verification notes" disabled={busy} />
+
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", alignItems: "center", marginBottom: "12px" }}>
+        <div>
+          <label htmlFor="pyq-paper-status" style={AS.label}>Verification Status</label>
+          <select id="pyq-paper-status" style={{ ...AS.input, marginBottom: 0 }} value={verificationStatus} onChange={e => setVerificationStatus(e.target.value)} disabled={busy}>
+            {PYQ_VERIFICATION_STATUSES.map(st => <option key={st} value={st}>{st}</option>)}
+          </select>
+        </div>
+        <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", paddingTop: "16px", fontSize: "13px", fontWeight: "600", color: A.navy }}>
+          <input type="checkbox" checked={isPublished} onChange={e => setIsPublished(e.target.checked)} disabled={busy} />
+          Publish to students
+        </label>
+      </div>
+
+      <label htmlFor="pyq-paper-file" style={AS.label}>Question Paper PDF * (Max 20 MB)</label>
+      <div style={{ border: `2px dashed ${A.border}`, borderRadius: "10px", padding: "16px", textAlign: "center", marginBottom: "14px", background: A.bg }}>
+        <input id="pyq-paper-file" type="file" accept="application/pdf,.pdf" onChange={e => setFile(e.target.files?.[0] || null)} disabled={busy} style={{ width: "100%", fontSize: "13px" }} />
+        <div style={{ fontSize: "11.5px", color: A.slateLight, marginTop: "6px" }}>PDF only · Max 20 MB · Stored privately in pyq-pdfs (no overwrite)</div>
+        {file && <div style={{ fontSize: "12px", color: A.green, marginTop: "5px", fontWeight: "600" }}>Selected: {file.name} ({formatPyqFileSize(file.size)})</div>}
+      </div>
+
+      <div style={{ display: "flex", gap: 8 }}>
+        <button onClick={submit} disabled={busy} style={{ ...AS.btn, ...AS.btnPrimary, flex: 1, justifyContent: "center", opacity: busy ? 0.7 : 1 }}>
+          {busy ? "Uploading Question Paper…" : "Upload Question Paper"}
+        </button>
+        <button onClick={onClose} disabled={busy} style={{ ...AS.btn, ...AS.btnOutline }}>Cancel</button>
+      </div>
+    </Modal>
+  );
+}
+
+function UploadPyqAnswerKeyModal({ papers, initialPaperId, answerKeys, onClose, onSaved }) {
+  const nextVersionFor = (pid, vtype) => {
+    const existing = (answerKeys || []).filter(k => k.paper_id === pid && k.version_type === vtype);
+    const maxV = existing.reduce((m, k) => Math.max(m, Number(k.version_number) || 0), 0);
+    return maxV + 1;
+  };
+  const initPid = initialPaperId || papers[0]?.id || "";
+  const initVersionNum = nextVersionFor(initPid, "Provisional");
+  const [paperId, setPaperId] = useState(initPid);
+  const [versionType, setVersionType] = useState("Provisional");
+  const [versionNumber, setVersionNumber] = useState(() => String(initVersionNum));
+  const [label, setLabel] = useState(() => `Provisional Key v${initVersionNum}`);
+  const [sourceNotes, setSourceNotes] = useState("");
+  const [verificationStatus, setVerificationStatus] = useState("Pending");
+  const [isPublished, setIsPublished] = useState(false);
+  const [isCurrent, setIsCurrent] = useState(false);
+  const [file, setFile] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const handlePaperOrTypeChange = (nextPid, nextType) => {
+    const nextNum = nextVersionFor(nextPid, nextType);
+    setPaperId(nextPid);
+    setVersionType(nextType);
+    setVersionNumber(String(nextNum));
+    setLabel(`${nextType} Key v${nextNum}`);
+  };
+
+  const submit = async () => {
+    if (busy) return;
+    setError("");
+    if (!paperId) { setError("Select a question paper to attach this answer key to."); return; }
+    const vNum = parseStrictInt(versionNumber);
+    if (!Number.isInteger(vNum) || vNum < 1) { setError("Version number must be a positive integer."); return; }
+    if (!label.trim()) { setError("Please enter a label for this answer key version."); return; }
+    const fileErr = validatePyqPdfFile(file);
+    if (fileErr) { setError(fileErr); return; }
+
+    setBusy(true);
+    let uploadedPath = null;
+    try {
+      const magicErr = await validatePyqPdfMagicBytes(file);
+      if (magicErr) { setError(magicErr); return; }
+      const sha256 = await computeFileSha256(file);
+      const candidatePath = buildPyqStoragePath(`answer-keys/${paperId}/${versionType.toLowerCase()}_v${vNum}`, file.name);
+      await sb.uploadFile(PYQ_BUCKET, candidatePath, file, { upsert: false });
+      uploadedPath = candidatePath;
+
+      const created = await sb.createPyqAnswerKey({
+        paper_id: paperId,
+        version_type: versionType,
+        version_number: vNum,
+        label: label.trim(),
+        storage_path: uploadedPath,
+        original_filename: file.name,
+        file_size_bytes: file.size,
+        file_sha256: sha256,
+        mime_type: "application/pdf",
+        verification_status: verificationStatus,
+        verified_by: verificationStatus !== "Pending" ? (sb.userId || null) : null,
+        verified_at: verificationStatus !== "Pending" ? new Date().toISOString() : null,
+        verification_notes: sourceNotes.trim() || null,
+        is_current: Boolean(isCurrent),
+        is_published: Boolean(isPublished),
+        uploaded_by: sb.userId || null,
+      });
+      onSaved(created);
+    } catch (e) {
+      if (uploadedPath) {
+        let rollbackErr = null;
+        try {
+          await sb.deleteFile(PYQ_BUCKET, uploadedPath);
+        } catch (delErr) {
+          rollbackErr = delErr;
+        }
+        if (rollbackErr) {
+          setError(
+            `Database save failed (${e?.message || "unknown error"}), and automatic Storage cleanup of orphaned PDF "${uploadedPath}" in bucket "${PYQ_BUCKET}" also failed (${rollbackErr?.message || "delete error"}). Please remove the orphaned file manually.`
+          );
+          return;
+        }
+      }
+      setError(e?.message || "Failed to upload answer key. No database record was created.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Modal title="Upload Answer Key Version (PDF)" onClose={() => { if (!busy) onClose(); }} width="580px">
+      {error && <div role="alert" style={{ background: A.redLight, border: "1px solid #FCA5A5", borderRadius: "9px", padding: "10px 13px", color: A.red, fontSize: "13px", marginBottom: "13px" }}>{error}</div>}
+      <label htmlFor="pyq-key-paper" style={AS.label}>Question Paper *</label>
+      {papers.length === 0 ? (
+        <div style={{ fontSize: "12.5px", color: A.red, marginBottom: "12px" }}>Upload a question paper first before attaching an answer key.</div>
+      ) : (
+        <select id="pyq-key-paper" style={AS.input} value={paperId} onChange={e => handlePaperOrTypeChange(e.target.value, versionType)} disabled={busy}>
+          {papers.map(p => (
+            <option key={p.id} value={p.id}>{p.exam_name === "Other" ? p.exam_other_label : p.exam_name} {p.exam_year} · {p.biology_section} — {p.title}</option>
+          ))}
+        </select>
+      )}
+
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 120px", gap: "10px" }}>
+        <div>
+          <label htmlFor="pyq-key-type" style={AS.label}>Version Type</label>
+          <select id="pyq-key-type" style={AS.input} value={versionType} onChange={e => handlePaperOrTypeChange(paperId, e.target.value)} disabled={busy}>
+            {PYQ_KEY_VERSIONS.map(vt => <option key={vt} value={vt}>{vt}</option>)}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="pyq-key-num" style={AS.label}>Version #</label>
+          <input id="pyq-key-num" type="number" min={1} style={AS.input} value={versionNumber} onChange={e => setVersionNumber(e.target.value)} disabled={busy} />
+        </div>
+      </div>
+
+      <label htmlFor="pyq-key-label" style={AS.label}>Version Label *</label>
+      <input id="pyq-key-label" style={AS.input} value={label} onChange={e => setLabel(e.target.value)} placeholder="e.g. Official Final Answer Key (KEA)" disabled={busy} />
+
+      <label htmlFor="pyq-key-notes" style={AS.label}>Source / Revision Notes</label>
+      <textarea id="pyq-key-notes" style={{ ...AS.input, minHeight: "56px" }} value={sourceNotes} onChange={e => setSourceNotes(e.target.value)} placeholder="Source authority, grace mark clarifications, or objection summary" disabled={busy} />
+
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "10px", alignItems: "center", marginBottom: "12px" }}>
+        <div>
+          <label htmlFor="pyq-key-status" style={AS.label}>Verification Status</label>
+          <select id="pyq-key-status" style={{ ...AS.input, marginBottom: 0 }} value={verificationStatus} onChange={e => setVerificationStatus(e.target.value)} disabled={busy}>
+            {PYQ_VERIFICATION_STATUSES.map(st => <option key={st} value={st}>{st}</option>)}
+          </select>
+        </div>
+        <label style={{ display: "flex", alignItems: "center", gap: 6, cursor: "pointer", paddingTop: "16px", fontSize: "12.5px", fontWeight: "600", color: A.navy }}>
+          <input type="checkbox" checked={isPublished} onChange={e => setIsPublished(e.target.checked)} disabled={busy} />
+          Publish
+        </label>
+        <label style={{ display: "flex", alignItems: "center", gap: 6, cursor: "pointer", paddingTop: "16px", fontSize: "12.5px", fontWeight: "600", color: A.purple }}>
+          <input type="checkbox" checked={isCurrent} onChange={e => setIsCurrent(e.target.checked)} disabled={busy} />
+          Mark as Current
+        </label>
+      </div>
+
+      <label htmlFor="pyq-key-file" style={AS.label}>Answer Key PDF * (Max 20 MB)</label>
+      <div style={{ border: `2px dashed ${A.border}`, borderRadius: "10px", padding: "16px", textAlign: "center", marginBottom: "14px", background: A.bg }}>
+        <input id="pyq-key-file" type="file" accept="application/pdf,.pdf" onChange={e => setFile(e.target.files?.[0] || null)} disabled={busy} style={{ width: "100%", fontSize: "13px" }} />
+        <div style={{ fontSize: "11.5px", color: A.slateLight, marginTop: "6px" }}>Original answer-key versions remain preserved historically (upsert: false)</div>
+        {file && <div style={{ fontSize: "12px", color: A.green, marginTop: "5px", fontWeight: "600" }}>Selected: {file.name} ({formatPyqFileSize(file.size)})</div>}
+      </div>
+
+      <div style={{ display: "flex", gap: 8 }}>
+        <button onClick={submit} disabled={busy || papers.length === 0} style={{ ...AS.btn, ...AS.btnPrimary, flex: 1, justifyContent: "center", opacity: busy ? 0.7 : 1 }}>
+          {busy ? "Uploading Answer Key…" : "Upload Answer Key"}
+        </button>
+        <button onClick={onClose} disabled={busy} style={{ ...AS.btn, ...AS.btnOutline }}>Cancel</button>
+      </div>
+    </Modal>
+  );
+}
+
+function EditPyqPaperModal({ paper, onClose, onSaved }) {
+  const [examName, setExamName] = useState(paper.exam_name);
+  const [examOtherLabel, setExamOtherLabel] = useState(paper.exam_other_label || "");
+  const [examYear, setExamYear] = useState(String(paper.exam_year));
+  const [biologySection, setBiologySection] = useState(paper.biology_section);
+  const [title, setTitle] = useState(paper.title);
+  const [sourceNotes, setSourceNotes] = useState(paper.verification_notes || "");
+  const [verificationStatus, setVerificationStatus] = useState(paper.verification_status || "Pending");
+  const [isPublished, setIsPublished] = useState(Boolean(paper.is_published));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const submit = async () => {
+    if (busy) return;
+    setError("");
+    const yr = parseStrictInt(examYear);
+    if (!title.trim()) { setError("Document title is required."); return; }
+    if (examName === "Other" && !examOtherLabel.trim()) { setError("Custom exam / source label is required for 'Other'."); return; }
+    if (!Number.isInteger(yr) || yr < 1990 || yr > 2100) { setError("Examination year must be an integer between 1990 and 2100."); return; }
+
+    setBusy(true);
+    try {
+      const auditFields = resolveVerificationAudit(
+        paper.verification_status,
+        verificationStatus,
+        paper.verified_by,
+        paper.verified_at
+      );
+      const updated = await sb.updatePyqPaper(paper.id, {
+        exam_name: examName,
+        exam_other_label: examName === "Other" ? examOtherLabel.trim() : null,
+        exam_year: yr,
+        biology_section: biologySection,
+        title: title.trim(),
+        verification_status: verificationStatus,
+        ...auditFields,
+        verification_notes: sourceNotes.trim() || null,
+        is_published: Boolean(isPublished),
+      });
+      onSaved(updated);
+    } catch (e) {
+      setError(e?.message || "Could not update paper metadata.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Modal title="Review & Edit Question Paper" onClose={() => { if (!busy) onClose(); }} width="560px">
+      {error && <div role="alert" style={{ background: A.redLight, border: "1px solid #FCA5A5", borderRadius: "9px", padding: "10px 13px", color: A.red, fontSize: "13px", marginBottom: "13px" }}>{error}</div>}
+      <div style={{ background: A.bg, borderRadius: "9px", padding: "10px 12px", marginBottom: "13px", fontSize: "12px", color: A.slate }}>
+        🔒 Original PDF preserved & immutable: <strong>{paper.original_filename}</strong> ({formatPyqFileSize(paper.file_size_bytes)})
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(160px,1fr))", gap: "10px" }}>
+        <div>
+          <label style={AS.label}>Examination</label>
+          <select style={AS.input} value={examName} onChange={e => setExamName(e.target.value)} disabled={busy}>
+            {PYQ_EXAMS.map(ex => <option key={ex} value={ex}>{ex}</option>)}
+          </select>
+        </div>
+        <div>
+          <label style={AS.label}>Year</label>
+          <input type="number" min={1990} max={2100} style={AS.input} value={examYear} onChange={e => setExamYear(e.target.value)} disabled={busy} />
+        </div>
+        <div>
+          <label style={AS.label}>Biology Section</label>
+          <select style={AS.input} value={biologySection} onChange={e => setBiologySection(e.target.value)} disabled={busy}>
+            {PYQ_SECTIONS.map(sec => <option key={sec} value={sec}>{sec}</option>)}
+          </select>
+        </div>
+      </div>
+      {examName === "Other" && (
+        <div>
+          <label style={AS.label}>Custom Exam / Source Label *</label>
+          <input style={AS.input} value={examOtherLabel} onChange={e => setExamOtherLabel(e.target.value)} disabled={busy} />
+        </div>
+      )}
+      <label style={AS.label}>Document Title *</label>
+      <input style={AS.input} value={title} onChange={e => setTitle(e.target.value)} disabled={busy} />
+      <label style={AS.label}>Source / Verification Notes</label>
+      <textarea style={{ ...AS.input, minHeight: "62px" }} value={sourceNotes} onChange={e => setSourceNotes(e.target.value)} disabled={busy} />
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", alignItems: "center", marginBottom: "14px" }}>
+        <div>
+          <label style={AS.label}>Verification Status</label>
+          <select style={{ ...AS.input, marginBottom: 0 }} value={verificationStatus} onChange={e => setVerificationStatus(e.target.value)} disabled={busy}>
+            {PYQ_VERIFICATION_STATUSES.map(st => <option key={st} value={st}>{st}</option>)}
+          </select>
+        </div>
+        <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", paddingTop: "16px", fontSize: "13px", fontWeight: "600", color: A.navy }}>
+          <input type="checkbox" checked={isPublished} onChange={e => setIsPublished(e.target.checked)} disabled={busy} />
+          Published to students
+        </label>
+      </div>
+      <div style={{ display: "flex", gap: 8 }}>
+        <button onClick={submit} disabled={busy} style={{ ...AS.btn, ...AS.btnPrimary, flex: 1, justifyContent: "center", opacity: busy ? 0.7 : 1 }}>
+          {busy ? "Saving…" : "Save Changes"}
+        </button>
+        <button onClick={onClose} disabled={busy} style={{ ...AS.btn, ...AS.btnOutline }}>Cancel</button>
+      </div>
+    </Modal>
+  );
+}
+
+function EditPyqAnswerKeyModal({ keyRow, onClose, onSaved }) {
+  const [label, setLabel] = useState(keyRow.label || "");
+  const [sourceNotes, setSourceNotes] = useState(keyRow.verification_notes || "");
+  const [verificationStatus, setVerificationStatus] = useState(keyRow.verification_status || "Pending");
+  const [isPublished, setIsPublished] = useState(Boolean(keyRow.is_published));
+  const [isCurrent, setIsCurrent] = useState(Boolean(keyRow.is_current));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const submit = async () => {
+    if (busy) return;
+    setError("");
+    if (!label.trim()) { setError("Label is required."); return; }
+    setBusy(true);
+    try {
+      const auditFields = resolveVerificationAudit(
+        keyRow.verification_status,
+        verificationStatus,
+        keyRow.verified_by,
+        keyRow.verified_at
+      );
+      const updated = await sb.updatePyqAnswerKey(keyRow, {
+        label: label.trim(),
+        verification_status: verificationStatus,
+        ...auditFields,
+        verification_notes: sourceNotes.trim() || null,
+        is_published: Boolean(isPublished),
+        is_current: Boolean(isCurrent),
+      });
+      onSaved(updated);
+    } catch (e) {
+      setError(e?.message || "Could not update answer key.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Modal title={`Edit ${keyRow.version_type} v${keyRow.version_number} Answer Key`} onClose={() => { if (!busy) onClose(); }} width="520px">
+      {error && <div role="alert" style={{ background: A.redLight, border: "1px solid #FCA5A5", borderRadius: "9px", padding: "10px 13px", color: A.red, fontSize: "13px", marginBottom: "13px" }}>{error}</div>}
+      <div style={{ background: A.bg, borderRadius: "9px", padding: "10px 12px", marginBottom: "13px", fontSize: "12px", color: A.slate }}>
+        🔒 Original PDF preserved: <strong>{keyRow.original_filename}</strong> ({formatPyqFileSize(keyRow.file_size_bytes)})
+      </div>
+      <label style={AS.label}>Version Label *</label>
+      <input style={AS.input} value={label} onChange={e => setLabel(e.target.value)} disabled={busy} />
+      <label style={AS.label}>Source / Revision Notes</label>
+      <textarea style={{ ...AS.input, minHeight: "56px" }} value={sourceNotes} onChange={e => setSourceNotes(e.target.value)} disabled={busy} />
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "10px", alignItems: "center", marginBottom: "14px" }}>
+        <div>
+          <label style={AS.label}>Verification Status</label>
+          <select style={{ ...AS.input, marginBottom: 0 }} value={verificationStatus} onChange={e => setVerificationStatus(e.target.value)} disabled={busy}>
+            {PYQ_VERIFICATION_STATUSES.map(st => <option key={st} value={st}>{st}</option>)}
+          </select>
+        </div>
+        <label style={{ display: "flex", alignItems: "center", gap: 6, cursor: "pointer", paddingTop: "16px", fontSize: "12.5px", fontWeight: "600", color: A.navy }}>
+          <input type="checkbox" checked={isPublished} onChange={e => setIsPublished(e.target.checked)} disabled={busy} />
+          Published
+        </label>
+        <label style={{ display: "flex", alignItems: "center", gap: 6, cursor: "pointer", paddingTop: "16px", fontSize: "12.5px", fontWeight: "600", color: A.purple }}>
+          <input type="checkbox" checked={isCurrent} onChange={e => setIsCurrent(e.target.checked)} disabled={busy} />
+          Current Version
+        </label>
+      </div>
+      <div style={{ display: "flex", gap: 8 }}>
+        <button onClick={submit} disabled={busy} style={{ ...AS.btn, ...AS.btnPrimary, flex: 1, justifyContent: "center", opacity: busy ? 0.7 : 1 }}>
+          {busy ? "Saving…" : "Save Changes"}
+        </button>
+        <button onClick={onClose} disabled={busy} style={{ ...AS.btn, ...AS.btnOutline }}>Cancel</button>
+      </div>
+    </Modal>
+  );
+}
+
 function PYQManager() {
+  const [activeTab, setActiveTab] = useState("library"); // "library" | "mcq"
+  const [papers, setPapers] = useState([]);
+  const [answerKeys, setAnswerKeys] = useState([]);
+  const [libLoading, setLibLoading] = useState(true);
+  const [libError, setLibError] = useState("");
+  const [libFilter, setLibFilter] = useState({ exam: "All", year: "All", section: "All", status: "All" });
+  const [busyDocId, setBusyDocId] = useState(null);
+  const [expandedPdfs, setExpandedPdfs] = useState(() => new Set());
+  const [blobUrls, setBlobUrls] = useState({});
+  const blobUrlsRef = useRef({});
+  const [confirm, setConfirm] = useState(null);
+
+  // Legacy MCQ PYQ state (preserved intact in "MCQ PYQs" tab)
   const [modal, setModal] = useState(null);
   const [filter, setFilter] = useState({ type:"All", year:"All" });
   const [toast, setToast] = useState("");
-  const showToast = msg => { setToast(msg); setTimeout(()=>setToast(""),2500); };
+  const showToast = msg => { setToast(msg); setTimeout(()=>setToast(""),3000); };
+  const isNarrow = useIsNarrow(640);
+
+  useEffect(() => {
+    blobUrlsRef.current = blobUrls;
+  }, [blobUrls]);
+
+  useEffect(() => () => {
+    new Set(Object.values(blobUrlsRef.current)).forEach(url => {
+      try { URL.revokeObjectURL?.(url); } catch {}
+    });
+  }, []);
+
+  const loadLibrary = async () => {
+    setLibLoading(true);
+    setLibError("");
+    try {
+      const [pRows, kRows] = await Promise.all([sb.getAllPyqPapers(), sb.getAllPyqAnswerKeys()]);
+      setPapers(Array.isArray(pRows) ? pRows : []);
+      setAnswerKeys(Array.isArray(kRows) ? kRows : []);
+    } catch (e) {
+      setLibError(e?.message || "Could not load Biology PYQ Library from the server.");
+    } finally {
+      setLibLoading(false);
+    }
+  };
+
+  useEffect(() => { loadLibrary(); }, []);
+
+  const getKeysForPaper = (paperId) => answerKeys.filter(k => k.paper_id === paperId);
+  const hasEligibleCurrentKey = (paperId) => getKeysForPaper(paperId).some(
+    k => k.is_current === true && k.is_published === true && k.verification_status === "Verified"
+  );
+
+  const ensureDocBlobUrl = async (docKey, storagePath) => {
+    if (blobUrls[docKey]) return blobUrls[docKey];
+    const url = await sb.fetchFileBlobUrl(PYQ_BUCKET, storagePath);
+    setBlobUrls(prev => ({ ...prev, [docKey]: url }));
+    return url;
+  };
+
+  const releaseDocBlob = (docKey) => {
+    setExpandedPdfs(prev => {
+      if (!prev.has(docKey)) return prev;
+      const next = new Set(prev);
+      next.delete(docKey);
+      return next;
+    });
+    setBlobUrls(prev => {
+      const url = prev[docKey];
+      if (!url) return prev;
+      const next = { ...prev };
+      delete next[docKey];
+      if (!Object.values(next).includes(url)) {
+        try { URL.revokeObjectURL?.(url); } catch {}
+      }
+      return next;
+    });
+  };
+
+  const togglePdfPreview = async (docKey, storagePath) => {
+    if (expandedPdfs.has(docKey)) {
+      setExpandedPdfs(prev => { const n = new Set(prev); n.delete(docKey); return n; });
+      return;
+    }
+    if (busyDocId) return;
+    setBusyDocId(docKey);
+    try {
+      await ensureDocBlobUrl(docKey, storagePath);
+      setExpandedPdfs(prev => new Set(prev).add(docKey));
+    } catch (e) {
+      releaseDocBlob(docKey);
+      showToast(`❌ ${e?.message || "Could not load PDF."}`);
+    } finally {
+      setBusyDocId(null);
+    }
+  };
+
+  const downloadPdf = async (docKey, storagePath, filename) => {
+    if (busyDocId) return;
+    setBusyDocId(docKey);
+    try {
+      const url = await ensureDocBlobUrl(docKey, storagePath);
+      triggerBlobDownload(url, filename);
+    } catch (e) {
+      releaseDocBlob(docKey);
+      showToast(`❌ ${e?.message || "Could not download PDF."}`);
+    } finally {
+      setBusyDocId(null);
+    }
+  };
+
+  const markKeyCurrent = async (keyRow) => {
+    if (busyDocId) return;
+    setBusyDocId(keyRow.id);
+    try {
+      await sb.updatePyqAnswerKey(keyRow, { is_current: true });
+      await loadLibrary();
+      showToast("Marked as current answer key version.");
+    } catch (e) {
+      await loadLibrary().catch(() => {});
+      showToast(`❌ ${e?.message || "Could not update current version."}`);
+    } finally {
+      setBusyDocId(null);
+    }
+  };
+
+  const handleDeletePaper = async (paper) => {
+    setConfirm(null);
+    try {
+      const res = await sb.deletePyqPaper(paper);
+      releaseDocBlob(`paper:${paper.id}`);
+      setPapers(ps => ps.filter(p => p.id !== paper.id));
+      if (res && res.storageDeleted === false) {
+        showToast(
+          `❌ Question paper record deleted, but Storage cleanup failed for "${res.orphanPath}" (${res.storageError}). Remove the orphaned PDF manually.`
+        );
+      } else {
+        showToast("Question paper deleted.");
+      }
+    } catch (e) {
+      showToast(`❌ ${e?.message || "Could not delete paper."}`);
+    }
+  };
+
+  const handleDeleteKey = async (keyRow) => {
+    setConfirm(null);
+    try {
+      const res = await sb.deletePyqAnswerKey(keyRow);
+      releaseDocBlob(`key:${keyRow.id}`);
+      setAnswerKeys(ks => ks.filter(k => k.id !== keyRow.id));
+      if (res && res.storageDeleted === false) {
+        showToast(
+          `❌ Answer key record deleted, but Storage cleanup failed for "${res.orphanPath}" (${res.storageError}). Remove the orphaned PDF manually.`
+        );
+      } else {
+        showToast("Answer key deleted.");
+      }
+    } catch (e) {
+      showToast(`❌ ${e?.message || "Could not delete answer key."}`);
+    }
+  };
+
+  const distinctYears = [...new Set(papers.map(p => String(p.exam_year)))].sort((a, b) => Number(b) - Number(a));
+  const filteredPapers = papers
+    .filter(p => libFilter.exam === "All" || p.exam_name === libFilter.exam)
+    .filter(p => libFilter.year === "All" || String(p.exam_year) === libFilter.year)
+    .filter(p => libFilter.section === "All" || p.biology_section === libFilter.section)
+    .filter(p => libFilter.status === "All" || p.verification_status === libFilter.status);
+
+  const verifiedPublishedCount = papers.filter(p => p.verification_status === "Verified" && p.is_published).length;
+  const pendingPapersCount = papers.filter(p => p.verification_status === "Pending").length;
+  const keyPendingCount = papers.filter(p => !hasEligibleCurrentKey(p.id)).length;
+  const disputedCount = papers.filter(p => p.verification_status === "Disputed").length;
+
   const filtered = MOCK_QUESTIONS
     .filter(q=>filter.type==="All"||q.type===filter.type)
     .filter(q=>filter.year==="All"||q.year===filter.year);
 
   return (
     <div style={AS.page}>
-      {toast&&<div style={{ position:"fixed", bottom:"24px", right:"24px", background:A.navy, color:"#fff", padding:"12px 20px", borderRadius:"10px", fontSize:"13px", fontWeight:"600", zIndex:500 }}>✅ {toast}</div>}
-      <div style={{ ...AS.flexB, marginBottom:"20px" }}>
-        <div><h1 style={{ ...AS.h1, marginBottom:"3px" }}>📄 PYQ Manager</h1><p style={AS.sub}>Manage Previous Year Questions for PU, KCET, and NEET</p></div>
-        <div style={AS.flex(8)}>
-          <button onClick={()=>setModal({type:"bulk"})} style={{ ...AS.btn, ...AS.btnOutline }}>📥 Bulk Import</button>
-          <button onClick={()=>setModal({type:"add"})} style={{ ...AS.btn, ...AS.btnPrimary }}>+ Add PYQ</button>
+      {toast&&<div style={{ position:"fixed", bottom:"24px", right:"24px", background:A.navy, color:"#fff", padding:"12px 20px", borderRadius:"10px", fontSize:"13px", fontWeight:"600", zIndex:1200, maxWidth:"380px" }}>{toast.startsWith("❌") ? toast : `✅ ${toast}`}</div>}
+      <div style={{ ...AS.flexB, flexWrap:"wrap", gap:12, marginBottom:"16px" }}>
+        <div>
+          <h1 style={{ ...AS.h1, marginBottom:"3px" }}>📄 Biology PYQ Manager</h1>
+          <p style={AS.sub}>Manage Biology PYQ PDFs, versioned answer keys, and legacy MCQ bank</p>
         </div>
-      </div>
-      <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:"11px", marginBottom:"16px" }}>
-        {[{l:"PU Board PYQs",v:MOCK_QUESTIONS.filter(q=>q.type==="PU").length,c:A.green,bg:A.greenLight,ic:"📚"},
-          {l:"KCET PYQs",v:MOCK_QUESTIONS.filter(q=>q.type==="KCET").length,c:"#6366F1",bg:"#EEF2FF",ic:"🎯"},
-          {l:"NEET PYQs",v:MOCK_QUESTIONS.filter(q=>q.type==="NEET").length,c:A.amber,bg:A.amberLight,ic:"🏆"}
-        ].map((s,i)=>(
-          <div key={i} style={{ ...AS.card, display:"flex", gap:11, alignItems:"center" }}>
-            <div style={{ width:"36px", height:"36px", borderRadius:"9px", background:s.bg, display:"flex", alignItems:"center", justifyContent:"center", fontSize:"17px", flexShrink:0 }}>{s.ic}</div>
-            <div><div style={{ fontSize:"20px", fontWeight:"800", color:s.c }}>{s.v}</div><div style={{ fontSize:"11px", color:A.slateLight }}>{s.l}</div></div>
+        {activeTab === "library" ? (
+          <div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
+            <button onClick={()=>setModal({type:"uploadKey"})} disabled={papers.length===0} style={{ ...AS.btn, ...AS.btnOutline, opacity: papers.length===0 ? 0.5 : 1 }}>🔑 + Upload Answer Key</button>
+            <button onClick={()=>setModal({type:"uploadPaper"})} style={{ ...AS.btn, ...AS.btnPrimary }}>+ Upload Question Paper</button>
           </div>
-        ))}
+        ) : (
+          <div style={{ display:"flex", gap:8, flexWrap:"wrap" }}>
+            <button onClick={()=>setModal({type:"bulk"})} style={{ ...AS.btn, ...AS.btnOutline }}>📥 Bulk Import</button>
+            <button onClick={()=>setModal({type:"add"})} style={{ ...AS.btn, ...AS.btnPrimary }}>+ Add PYQ</button>
+          </div>
+        )}
       </div>
-      <div style={{ ...AS.card, padding:"12px 16px", marginBottom:"14px" }}>
-        <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:"11px", alignItems:"end" }}>
-          <div><label style={AS.label}>Exam Type</label><select style={{ ...AS.input, marginBottom:0 }} value={filter.type} onChange={e=>setFilter(f=>({...f,type:e.target.value}))}><option>All</option><option>PU</option><option>KCET</option><option>NEET</option></select></div>
-          <div><label style={AS.label}>Year</label><select style={{ ...AS.input, marginBottom:0 }} value={filter.year} onChange={e=>setFilter(f=>({...f,year:e.target.value}))}><option>All</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option></select></div>
-          <div><label style={AS.label}>&nbsp;</label><button onClick={()=>setFilter({type:"All",year:"All"})} style={{ ...AS.btn, ...AS.btnOutline, marginBottom:0, width:"100%", justifyContent:"center" }}>Clear Filters</button></div>
-        </div>
+
+      <div style={{ display:"flex", gap:8, marginBottom:"18px", flexWrap:"wrap" }}>
+        <button onClick={()=>setActiveTab("library")} style={{ ...AS.btn, ...AS.btnSm, ...(activeTab==="library" ? AS.btnPrimary : AS.btnOutline) }}>
+          📄 PYQ PDF Library ({papers.length})
+        </button>
+        <button onClick={()=>setActiveTab("mcq")} style={{ ...AS.btn, ...AS.btnSm, ...(activeTab==="mcq" ? AS.btnPrimary : AS.btnOutline) }}>
+          ❓ MCQ PYQs ({MOCK_QUESTIONS.length})
+        </button>
       </div>
-      <div style={{ display:"flex", flexDirection:"column", gap:"9px" }}>
-        {filtered.map((q,qi)=>(
-          <div key={q.id} style={{ ...AS.card, padding:"14px 16px" }}>
-            <div style={{ ...AS.flexB }}>
-              <div style={{ display:"flex", gap:7, alignItems:"center" }}>
-                <span style={{ fontSize:"12px", fontWeight:"700", color:A.slateLight }}>Q{qi+1}</span>
-                <span style={AS.tag(q.type)}>{q.type}</span>
-                <span style={AS.badge(A.slateLight,"#F1F5F9")}>{q.year||"2022"}</span>
-                <span style={{ fontSize:"11.5px", color:A.slateLight }}>{q.chapter}</span>
+
+      {activeTab === "library" && (
+        <>
+          <div style={{ display:"grid", gridTemplateColumns:isNarrow ? "1fr 1fr" : "repeat(auto-fit,minmax(165px,1fr))", gap:"11px", marginBottom:"16px" }}>
+            {[
+              { l:"Total Papers", v:papers.length, c:A.purple, bg:A.purpleLight, ic:"📄" },
+              { l:"Verified & Published", v:verifiedPublishedCount, c:A.green, bg:A.greenLight, ic:"✅" },
+              { l:"Pending Review", v:pendingPapersCount, c:A.amber, bg:A.amberLight, ic:"⏳" },
+              { l:"Answer Key Pending", v:keyPendingCount, c:A.blue, bg:A.blueLight, ic:"🔑" },
+              { l:"Disputed", v:disputedCount, c:A.red, bg:A.redLight, ic:"⚠️" },
+            ].map((s,i)=>(
+              <div key={i} style={{ ...AS.card, display:"flex", gap:11, alignItems:"center", padding:"14px 16px" }}>
+                <div style={{ width:"36px", height:"36px", borderRadius:"9px", background:s.bg, display:"flex", alignItems:"center", justifyContent:"center", fontSize:"17px", flexShrink:0 }}>{s.ic}</div>
+                <div><div style={{ fontSize:"20px", fontWeight:"800", color:s.c }}>{s.v}</div><div style={{ fontSize:"11px", color:A.slateLight }}>{s.l}</div></div>
               </div>
-              <div style={AS.flex(6)}>
-                <button onClick={()=>setModal({type:"edit",data:q})} style={{ ...AS.btn, ...AS.btnSm, background:A.purpleLight, color:A.purple, border:"none" }}>✏️</button>
-                <button style={{ ...AS.btn, ...AS.btnSm, background:A.redLight, color:A.red, border:"none" }} onClick={()=>showToast("PYQ deleted.")}>🗑</button>
+            ))}
+          </div>
+
+          <div style={{ ...AS.card, padding:"12px 16px", marginBottom:"14px" }}>
+            <div style={{ display:"grid", gridTemplateColumns:isNarrow ? "1fr" : "repeat(auto-fit,minmax(150px,1fr))", gap:"11px", alignItems:"end" }}>
+              <div>
+                <label style={AS.label}>Examination</label>
+                <select style={{ ...AS.input, marginBottom:0 }} value={libFilter.exam} onChange={e=>setLibFilter(f=>({...f,exam:e.target.value}))}>
+                  <option value="All">All Exams</option>
+                  {PYQ_EXAMS.map(ex => <option key={ex} value={ex}>{ex}</option>)}
+                </select>
+              </div>
+              <div>
+                <label style={AS.label}>Year</label>
+                <select style={{ ...AS.input, marginBottom:0 }} value={libFilter.year} onChange={e=>setLibFilter(f=>({...f,year:e.target.value}))}>
+                  <option value="All">All Years</option>
+                  {distinctYears.map(y => <option key={y} value={y}>{y}</option>)}
+                </select>
+              </div>
+              <div>
+                <label style={AS.label}>Section</label>
+                <select style={{ ...AS.input, marginBottom:0 }} value={libFilter.section} onChange={e=>setLibFilter(f=>({...f,section:e.target.value}))}>
+                  <option value="All">All Sections</option>
+                  {PYQ_SECTIONS.map(sec => <option key={sec} value={sec}>{sec}</option>)}
+                </select>
+              </div>
+              <div>
+                <label style={AS.label}>Verification</label>
+                <select style={{ ...AS.input, marginBottom:0 }} value={libFilter.status} onChange={e=>setLibFilter(f=>({...f,status:e.target.value}))}>
+                  <option value="All">All Statuses</option>
+                  {PYQ_VERIFICATION_STATUSES.map(st => <option key={st} value={st}>{st}</option>)}
+                </select>
+              </div>
+              <div>
+                <button onClick={()=>setLibFilter({ exam:"All", year:"All", section:"All", status:"All" })} style={{ ...AS.btn, ...AS.btnOutline, marginBottom:0, width:"100%", justifyContent:"center" }}>Clear</button>
               </div>
             </div>
-            <p style={{ fontSize:"13px", color:A.navyMid, margin:"8px 0 0", lineHeight:"1.5" }}>{q.text}</p>
           </div>
-        ))}
-      </div>
+
+          {libLoading && <div style={{ ...AS.card, textAlign:"center", padding:"40px", color:A.slateLight }}>Loading Biology PYQ Library…</div>}
+
+          {!libLoading && libError && (
+            <div role="alert" style={{ ...AS.card, textAlign:"center", padding:"30px" }}>
+              <div style={{ color:A.red, fontWeight:"600", marginBottom:"10px" }}>{libError}</div>
+              <button onClick={loadLibrary} style={{ ...AS.btn, ...AS.btnOutline }}>Retry</button>
+            </div>
+          )}
+
+          {!libLoading && !libError && filteredPapers.length === 0 && (
+            <div style={{ ...AS.card, textAlign:"center", padding:"40px", color:A.slateLight }}>
+              {papers.length === 0 ? "No Biology PYQ papers uploaded yet. Click '+ Upload Question Paper' to add one." : "No question papers match the active filters."}
+            </div>
+          )}
+
+          {!libLoading && !libError && filteredPapers.length > 0 && (
+            <div style={{ display:"flex", flexDirection:"column", gap:"14px" }}>
+              {filteredPapers.map(paper => {
+                const paperKeys = getKeysForPaper(paper.id);
+                const keyPending = !hasEligibleCurrentKey(paper.id);
+                const stStyle = pyqStatusTag(paper.verification_status);
+                const paperDocKey = `paper:${paper.id}`;
+                const paperOpen = expandedPdfs.has(paperDocKey);
+                const examLabel = paper.exam_name === "Other" ? (paper.exam_other_label || "Other") : paper.exam_name;
+
+                return (
+                  <div key={paper.id} style={{ ...AS.card, padding:"18px" }}>
+                    <div style={{ display:"flex", justifyContent:"space-between", gap:12, flexWrap:"wrap", alignItems:"flex-start" }}>
+                      <div style={{ flex:1, minWidth:220 }}>
+                        <div style={{ display:"flex", gap:7, flexWrap:"wrap", alignItems:"center", marginBottom:"7px" }}>
+                          <span style={AS.badge(A.purple, A.purpleLight)}>{examLabel}</span>
+                          <span style={AS.badge(A.navyMid, "#F1F5F9")}>{paper.exam_year}</span>
+                          <span style={AS.badge(A.green, A.greenLight)}>{paper.biology_section}</span>
+                          <span style={AS.badge(stStyle.c, stStyle.bg)}>{paper.verification_status}</span>
+                          <span style={AS.tag(paper.is_published ? "Published" : "Draft")}>{paper.is_published ? "Published" : "Draft"}</span>
+                          {keyPending && <span style={AS.badge(A.amber, A.amberLight)}>Answer Key Pending</span>}
+                        </div>
+                        <div style={{ fontSize:"15px", fontWeight:"700", color:A.navy }}>{paper.title}</div>
+                        <div style={{ fontSize:"12px", color:A.slateLight, marginTop:"4px" }}>
+                          📄 {paper.original_filename} · {formatPyqFileSize(paper.file_size_bytes)} · SHA-256: <code>{paper.file_sha256?.slice(0, 12)}…</code>
+                        </div>
+                        {paper.verification_notes && (
+                          <div style={{ fontSize:"12px", color:A.slate, marginTop:"5px" }}>Note / Source: {paper.verification_notes}</div>
+                        )}
+                      </div>
+                      <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
+                        <button onClick={()=>togglePdfPreview(paperDocKey, paper.storage_path)} disabled={busyDocId===paperDocKey} style={{ ...AS.btn, ...AS.btnSm, background:A.blueLight, color:A.blue, border:"none" }}>
+                          {busyDocId===paperDocKey ? "⏳" : paperOpen ? "Hide PDF" : "👁 View PDF"}
+                        </button>
+                        <button onClick={()=>downloadPdf(paperDocKey, paper.storage_path, paper.original_filename)} disabled={busyDocId===paperDocKey} style={{ ...AS.btn, ...AS.btnSm, ...AS.btnOutline }}>
+                          ⬇ Download
+                        </button>
+                        <button onClick={()=>setModal({type:"uploadKey", paperId:paper.id})} style={{ ...AS.btn, ...AS.btnSm, background:A.greenLight, color:A.green, border:"none" }}>
+                          + Answer Key
+                        </button>
+                        <button onClick={()=>setModal({type:"editPaper", data:paper})} style={{ ...AS.btn, ...AS.btnSm, background:A.purpleLight, color:A.purple, border:"none" }}>
+                          ✏️ Review
+                        </button>
+                        <button
+                          onClick={()=>{
+                            if (paperKeys.length > 0) {
+                              showToast("❌ Delete all attached answer keys first before deleting this question paper.");
+                              return;
+                            }
+                            setConfirm({ msg:`Delete question paper "${paper.title}" and remove its PDF from storage?`, onOk:()=>handleDeletePaper(paper) });
+                          }}
+                          style={{ ...AS.btn, ...AS.btnSm, background:A.redLight, color:A.red, border:"none" }}>
+                          🗑
+                        </button>
+                      </div>
+                    </div>
+
+                    {paperOpen && blobUrls[paperDocKey] && <NotesPdfPanel blobUrl={blobUrls[paperDocKey]} docLabel="question paper PDF" onRenderError={() => { releaseDocBlob(paperDocKey); showToast("❌ Could not render question paper PDF; cached preview cleared."); }} />}
+
+                    <div style={{ marginTop:"14px", paddingTop:"12px", borderTop:`1px solid ${A.border}` }}>
+                      <div style={{ fontSize:"11.5px", fontWeight:"700", color:A.slate, textTransform:"uppercase", letterSpacing:"0.06em", marginBottom:"8px" }}>
+                        Answer Key Versions ({paperKeys.length})
+                      </div>
+                      {paperKeys.length === 0 ? (
+                        <div style={{ fontSize:"12.5px", color:A.slateLight }}>No answer keys uploaded yet — students see "Answer Key Pending".</div>
+                      ) : (
+                        <div style={{ display:"flex", flexDirection:"column", gap:"8px" }}>
+                          {paperKeys.map(k => {
+                            const kStyle = pyqStatusTag(k.verification_status);
+                            const kDocKey = `key:${k.id}`;
+                            const kOpen = expandedPdfs.has(kDocKey);
+                            return (
+                              <div key={k.id} style={{ background:A.bg, borderRadius:"10px", padding:"11px 13px", border:`1px solid ${k.is_current ? A.purple : A.border}` }}>
+                                <div style={{ display:"flex", justifyContent:"space-between", gap:8, flexWrap:"wrap", alignItems:"center" }}>
+                                  <div style={{ flex:1, minWidth:200 }}>
+                                    <div style={{ display:"flex", gap:6, flexWrap:"wrap", alignItems:"center", marginBottom:"4px" }}>
+                                      <span style={AS.badge(A.navy, "#E2E8F0")}>{k.version_type} v{k.version_number}</span>
+                                      {k.is_current && <span style={AS.badge("#fff", A.purple)}>Current</span>}
+                                      <span style={AS.badge(kStyle.c, kStyle.bg)}>{k.verification_status}</span>
+                                      <span style={AS.tag(k.is_published ? "Published" : "Draft")}>{k.is_published ? "Published" : "Draft"}</span>
+                                    </div>
+                                    <div style={{ fontSize:"13px", fontWeight:"600", color:A.navy }}>{k.label}</div>
+                                    <div style={{ fontSize:"11.5px", color:A.slateLight, marginTop:"2px" }}>
+                                      {k.original_filename} · {formatPyqFileSize(k.file_size_bytes)} · SHA-256: <code>{k.file_sha256?.slice(0, 12)}…</code>
+                                    </div>
+                                    {k.verification_notes && <div style={{ fontSize:"11.5px", color:A.slate, marginTop:"2px" }}>{k.verification_notes}</div>}
+                                  </div>
+                                  <div style={{ display:"flex", gap:5, flexWrap:"wrap" }}>
+                                    <button onClick={()=>togglePdfPreview(kDocKey, k.storage_path)} disabled={busyDocId===kDocKey} style={{ ...AS.btn, ...AS.btnSm, background:A.blueLight, color:A.blue, border:"none" }}>
+                                      {busyDocId===kDocKey ? "⏳" : kOpen ? "Hide" : "👁 View"}
+                                    </button>
+                                    <button onClick={()=>downloadPdf(kDocKey, k.storage_path, k.original_filename)} disabled={busyDocId===kDocKey} style={{ ...AS.btn, ...AS.btnSm, ...AS.btnOutline }}>
+                                      ⬇
+                                    </button>
+                                    {!k.is_current && (
+                                      <button onClick={()=>markKeyCurrent(k)} disabled={busyDocId===k.id} style={{ ...AS.btn, ...AS.btnSm, background:A.purpleLight, color:A.purple, border:"none" }}>
+                                        Set Current
+                                      </button>
+                                    )}
+                                    <button onClick={()=>setModal({type:"editKey", data:k})} style={{ ...AS.btn, ...AS.btnSm, background:"#E2E8F0", color:A.navy, border:"none" }}>
+                                      ✏️
+                                    </button>
+                                    <button onClick={()=>setConfirm({ msg:`Delete answer key "${k.label}" (${k.version_type} v${k.version_number})?`, onOk:()=>handleDeleteKey(k) })} style={{ ...AS.btn, ...AS.btnSm, background:A.redLight, color:A.red, border:"none" }}>
+                                      🗑
+                                    </button>
+                                  </div>
+                                </div>
+                                {kOpen && blobUrls[kDocKey] && <NotesPdfPanel blobUrl={blobUrls[kDocKey]} docLabel="answer key PDF" onRenderError={() => { releaseDocBlob(kDocKey); showToast("❌ Could not render answer key PDF; cached preview cleared."); }} />}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </>
+      )}
+
+      {activeTab === "mcq" && (
+        <>
+          <div style={{ display:"grid", gridTemplateColumns:isNarrow ? "1fr" : "repeat(3,1fr)", gap:"11px", marginBottom:"16px" }}>
+            {[{l:"PU Board PYQs",v:MOCK_QUESTIONS.filter(q=>q.type==="PU").length,c:A.green,bg:A.greenLight,ic:"📚"},
+              {l:"KCET PYQs",v:MOCK_QUESTIONS.filter(q=>q.type==="KCET").length,c:"#6366F1",bg:"#EEF2FF",ic:"🎯"},
+              {l:"NEET PYQs",v:MOCK_QUESTIONS.filter(q=>q.type==="NEET").length,c:A.amber,bg:A.amberLight,ic:"🏆"}
+            ].map((s,i)=>(
+              <div key={i} style={{ ...AS.card, display:"flex", gap:11, alignItems:"center" }}>
+                <div style={{ width:"36px", height:"36px", borderRadius:"9px", background:s.bg, display:"flex", alignItems:"center", justifyContent:"center", fontSize:"17px", flexShrink:0 }}>{s.ic}</div>
+                <div><div style={{ fontSize:"20px", fontWeight:"800", color:s.c }}>{s.v}</div><div style={{ fontSize:"11px", color:A.slateLight }}>{s.l}</div></div>
+              </div>
+            ))}
+          </div>
+          <div style={{ ...AS.card, padding:"12px 16px", marginBottom:"14px" }}>
+            <div style={{ display:"grid", gridTemplateColumns:isNarrow ? "1fr" : "1fr 1fr 1fr", gap:"11px", alignItems:"end" }}>
+              <div><label style={AS.label}>Exam Type</label><select style={{ ...AS.input, marginBottom:0 }} value={filter.type} onChange={e=>setFilter(f=>({...f,type:e.target.value}))}><option>All</option><option>PU</option><option>KCET</option><option>NEET</option></select></div>
+              <div><label style={AS.label}>Year</label><select style={{ ...AS.input, marginBottom:0 }} value={filter.year} onChange={e=>setFilter(f=>({...f,year:e.target.value}))}><option>All</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option></select></div>
+              <div><label style={AS.label}>&nbsp;</label><button onClick={()=>setFilter({type:"All",year:"All"})} style={{ ...AS.btn, ...AS.btnOutline, marginBottom:0, width:"100%", justifyContent:"center" }}>Clear Filters</button></div>
+            </div>
+          </div>
+          <div style={{ display:"flex", flexDirection:"column", gap:"9px" }}>
+            {filtered.map((q,qi)=>(
+              <div key={q.id} style={{ ...AS.card, padding:"14px 16px" }}>
+                <div style={{ ...AS.flexB }}>
+                  <div style={{ display:"flex", gap:7, alignItems:"center", flexWrap:"wrap" }}>
+                    <span style={{ fontSize:"12px", fontWeight:"700", color:A.slateLight }}>Q{qi+1}</span>
+                    <span style={AS.tag(q.type)}>{q.type}</span>
+                    <span style={AS.badge(A.slateLight,"#F1F5F9")}>{q.year||"2022"}</span>
+                    <span style={{ fontSize:"11.5px", color:A.slateLight }}>{q.chapter}</span>
+                  </div>
+                  <div style={AS.flex(6)}>
+                    <button onClick={()=>setModal({type:"edit",data:q})} style={{ ...AS.btn, ...AS.btnSm, background:A.purpleLight, color:A.purple, border:"none" }}>✏️</button>
+                    <button style={{ ...AS.btn, ...AS.btnSm, background:A.redLight, color:A.red, border:"none" }} onClick={()=>showToast("PYQ deleted.")}>🗑</button>
+                  </div>
+                </div>
+                <p style={{ fontSize:"13px", color:A.navyMid, margin:"8px 0 0", lineHeight:"1.5" }}>{q.text}</p>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {modal?.type === "uploadPaper" && (
+        <UploadPyqPaperModal
+          onClose={()=>setModal(null)}
+          onSaved={(created)=>{ setPapers(ps=>[created, ...ps]); setModal(null); showToast("Question paper uploaded!"); }}
+        />
+      )}
+      {modal?.type === "uploadKey" && (
+        <UploadPyqAnswerKeyModal
+          papers={papers}
+          initialPaperId={modal.paperId}
+          answerKeys={answerKeys}
+          onClose={()=>setModal(null)}
+          onSaved={async ()=>{ await loadLibrary(); setModal(null); showToast("Answer key uploaded!"); }}
+        />
+      )}
+      {modal?.type === "editPaper" && (
+        <EditPyqPaperModal
+          paper={modal.data}
+          onClose={()=>setModal(null)}
+          onSaved={(updated)=>{ setPapers(ps=>ps.map(p=>p.id===updated.id ? updated : p)); setModal(null); showToast("Question paper updated!"); }}
+        />
+      )}
+      {modal?.type === "editKey" && (
+        <EditPyqAnswerKeyModal
+          keyRow={modal.data}
+          onClose={()=>setModal(null)}
+          onSaved={async ()=>{ await loadLibrary(); setModal(null); showToast("Answer key updated!"); }}
+        />
+      )}
+      {confirm && <Confirm message={confirm.msg} onConfirm={confirm.onOk} onCancel={()=>setConfirm(null)}/>}
+
       {(modal?.type==="add"||modal?.type==="edit")&&(
         <Modal title={modal.type==="add"?"Add PYQ":"Edit PYQ"} onClose={()=>setModal(null)} width="580px">
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:"10px" }}>
